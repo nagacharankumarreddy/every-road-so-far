@@ -40,6 +40,13 @@ body.night .lbl.st{color:#9fb7b4}
 .nogl{position:absolute;left:50%;top:40%;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:12px}
 #stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 95% at 50% 55%,transparent 50%,rgba(3,18,23,.55))}
 #clouds i{position:absolute;left:0;top:0;width:520px;height:260px;opacity:0;background:radial-gradient(closest-side at 35% 55%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(closest-side at 62% 45%,rgba(255,255,255,.9),rgba(255,255,255,0)),radial-gradient(closest-side at 50% 60%,rgba(255,255,255,.8),rgba(255,255,255,0));pointer-events:none;will-change:transform}
+#recBtn{margin:0 0 14px;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(251,246,234,.5);display:inline-flex;align-items:center;gap:8px;font-weight:700}
+#recBtn i,#recBar i{width:10px;height:10px;border-radius:50%;background:#ff3b3b;display:inline-block}
+#recBar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:10px;background:rgba(8,39,48,.92);color:var(--paper);padding:8px 8px 8px 14px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+#recBar i{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+#recBar button{border:0;border-radius:999px;background:#ff3b3b;color:#fff;font-weight:700;padding:6px 14px;min-height:32px}
+body.recording #playBtn,body.recording #expBtn{display:none}
 #heroPlay{margin:0 12px 14px 0;padding:12px 22px;font-size:16px;font-weight:700}
 #playBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:5;background:var(--ink);color:var(--paper);box-shadow:0 8px 24px rgba(0,0,0,.35);padding:10px 18px;font-weight:700}
 #playBtn.on{background:var(--paper);color:var(--ink)}
@@ -211,10 +218,11 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 </style>
 
 <div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
+<div id="recBar" hidden><i></i><span id="recTime">Recording 0:00</span><button type="button" id="recStop">Stop</button></div>
 <button class="btn" id="playBtn" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Ride</button>
 <div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
 <header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
-<section id="hero"><h1 id="htitle"></h1><div id="stats"></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><div id="years" role="group" aria-label="Show trips by year"></div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
+<section id="hero"><h1 id="htitle"></h1><div id="stats"></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><button class="btn" id="recBtn" type="button"><i></i> Record video</button><div id="years" role="group" aria-label="Show trips by year"></div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
 <article id="card" class="off" aria-live="polite"><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><a id="gmap" target="_blank" rel="noopener">Open in Maps</a></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
 <div id="track"></div>
@@ -558,7 +566,7 @@ function render(force,dt){
   }else{BIKE.root.visible=false;sun.position.set(-300,900,300);sun.target.position.set(0,0,0)}
   SCN.visible=c.D<DSTOP()*4.5&&!c.fin;
   if(c.flight){const F=c.flight,PS=c.D*.085;PLANE.root.visible=true;PLANE.root.position.set(F.x-W2,LAND_H+F.alt,F.y-H2);PLANE.root.scale.setScalar(PS);const hx=Math.sin(F.h),hz=-Math.cos(F.h);PLANE.root.rotation.set(0,Math.atan2(-hz,hx),0);PLANE.b.rotation.z=F.climb;PLANE.b.rotation.x=RM?0:.05*Math.sin(performance.now()/700)}else PLANE.root.visible=false;
-  renderer.render(scene,camera);
+  renderer.render(scene,camera);if(REC.on)drawRec(c);
   const ch=$('chapter');if(c.jump){ch.textContent=SEG[c.seg].next;ch.style.opacity=Math.min(1,bell(c.f)*1.6).toFixed(3)}else ch.style.opacity=0;
   // letterbox, clouds
   const lbk=c.travel?Math.min(1,Math.sin(Math.PI*c.f)*2.4):0,lbh=lbk*Math.min(sh*.09,80);$('lbT').style.height=lbh+'px';const lbB=$('lbB');lbB.style.height=lbh+'px';lbB.style.bottom=$('bar').offsetHeight+'px';
@@ -600,13 +608,38 @@ function goTop(){if(cur>1.6){cur=.4;target=cur;CAM.init=false}scrollTo({top:0,be
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();goStop(Math.min(stops.length-1,Math.max(0,lastIdx+1)))}if(e.key==='ArrowLeft'){e.preventDefault();lastIdx<=0?scrollTo({top:0,behavior:'smooth'}):goStop(lastIdx-1)}});
 let raf=0;
 function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;if(PLAY.on)playStep(dt);const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;let moving=false;if(EXP.on)moving=expStep(dt);const busy=render(false,dt);if(cur!==target||busy||moving||PLAY.on||CAM.dust)raf=requestAnimationFrame(tick);else lastT=0}
+/* ---------- record the ride as a vertical video (9:16, for Reels / Shorts) ---------- */
+const REC={on:false,cv:null,ctx:null,rec:null,chunks:[],t0:0};
+function recMime(){const c=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];for(const m of c){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return''}
+function startRec(){if(REC.on)return;const mime=recMime();if(!mime||!canvas.captureStream){alertMsg('Video recording is not supported in this browser. Try Chrome on a computer or phone.');return}
+  REC.cv=document.createElement('canvas');REC.cv.width=1080;REC.cv.height=1920;REC.ctx=REC.cv.getContext('2d');REC.chunks=[];REC.mime=mime;
+  let st;try{st=REC.cv.captureStream(30);REC.rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:9e6})}catch(e){alertMsg('Could not start recording here.');return}
+  REC.rec.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};REC.rec.onstop=saveRec;REC.on=true;REC.t0=performance.now();document.body.classList.add('recording');$('recBar').hidden=false;
+  if(EXP.on)exitExplore();cur=target=0;scrollTo(0,0);CAM.init=false;drawRec(camAt(0));REC.rec.start(500);setTimeout(()=>startPlay(),600)}
+function finishRec(){if(!REC.on)return;REC.on=false;$('recBar').hidden=true;document.body.classList.remove('recording');try{REC.rec.stop()}catch(e){}}
+async function saveRec(){const ext=REC.mime.includes('mp4')?'mp4':'webm',blob=new Blob(REC.chunks,{type:REC.mime.split(';')[0]}),name=(T.handle||'ride')+'-'+(YEAR==='all'?'all-trips':YEAR)+'.'+ext;
+  try{const cl=window.claude,dl=cl&&cl.use?await cl.use('downloads'):null;if(dl){await dl.save({filename:name,data:blob});alertMsg('Video ready: '+name);return}}catch(e){if(e&&e.code==='rejected'){alertMsg('Save cancelled.');return}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);alertMsg('Video ready: '+name)}catch(e){alertMsg('Could not save the video here.')}}
+function alertMsg(m){const h=$('expHelp');h.textContent=m;h.hidden=false;clearTimeout(REC.mt);REC.mt=setTimeout(()=>{h.hidden=true},5000)}
+function drawRec(c){const x=REC.ctx,W=1080,H=1920,gw=canvas.width,gh=canvas.height;if(!gw||!gh)return;let sw=gw,sh2=gh;if(gw/gh>W/H)sw=gh*W/H;else sh2=gw*H/W;
+  x.drawImage(canvas,(gw-sw)/2,(gh-sh2)/2,sw,sh2,0,0,W,H);
+  let g=x.createLinearGradient(0,0,0,360);g.addColorStop(0,'rgba(8,39,48,.85)');g.addColorStop(1,'rgba(8,39,48,0)');x.fillStyle=g;x.fillRect(0,0,W,360);
+  g=x.createLinearGradient(0,H-520,0,H);g.addColorStop(0,'rgba(8,39,48,0)');g.addColorStop(1,'rgba(8,39,48,.9)');x.fillStyle=g;x.fillRect(0,H-520,W,520);
+  x.textBaseline='alphabetic';x.fillStyle='#ffc53d';x.font='800 44px Inter,sans-serif';x.fillText(T.handle||'',64,120);
+  x.fillStyle='#fbf6ea';x.font='900 72px Anybody,Inter,sans-serif';x.fillText(YEAR==='all'?(T.title||''):YEAR+' on the road',64,205);
+  const s0=stops[c.idx]||null,ch=c.jump&&SEG[c.seg]?SEG[c.seg].next:'';
+  if(ch){x.textAlign='center';x.font='900 66px Anybody,Inter,sans-serif';x.fillStyle='#fbf6ea';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=24;x.fillText(ch,W/2,H*.42);x.shadowBlur=0;x.textAlign='left'}
+  if(s0&&c.idx>=0){x.fillStyle='#ff8a5c';x.font='700 38px Inter,sans-serif';x.fillText(s0.trip||'',64,H-250);x.fillStyle='#fbf6ea';x.font='900 92px Anybody,Inter,sans-serif';x.fillText(s0.place,64,H-150)}
+  const wh=$('when');x.fillStyle='#ffc53d';x.font='800 44px Inter,sans-serif';x.fillText(wh.firstChild.textContent,64,H-74);x.fillStyle='#b8d0cf';x.font='600 34px Inter,sans-serif';x.textAlign='right';x.fillText(wh.lastChild.textContent,W-64,H-74);x.textAlign='left';
+  const sec=Math.floor((performance.now()-REC.t0)/1000);$('recTime').textContent='Recording '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+$('recBtn').onclick=startRec;$('recStop').onclick=()=>{stopPlay();finishRec()};
 /* ---------- autoplay: the bike rides by itself ---------- */
 const PLAY={on:false};
 function tEnd(){return stops.length+.5+1.1}
 function playStep(dt){const N=stops.length;let r;if(target<1)r=1/3;else{const u=target-1,i=Math.floor(u),f=u-i;if(i>=N-1)r=1/5;else if(f<HOLD)r=HOLD/.45;else{const S=SEG[i];r=(1-HOLD)/(S.jump?(S.mode==='flight'?5:3):Math.max(1.4,Math.min(9,S.L/95)))}}
   target=Math.min(tEnd(),target+r*dt);PLAY.sync=true;scrollTo(0,target*innerHeight*SPAN);if(target>=tEnd())stopPlay()}
 function startPlay(){if(EXP.on)exitExplore();if(target>=tEnd()-.05){cur=target=0;scrollTo(0,0)}PLAY.on=true;$('playBtn').classList.add('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" fill="currentColor"/></svg> Pause';lastT=0;kick()}
-function stopPlay(){if(!PLAY.on)return;PLAY.on=false;lastIdx=-9;kick();$('playBtn').classList.remove('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> '+(target>.05&&target<tEnd()-.05?'Resume ride':'Ride');}
+function stopPlay(){if(!PLAY.on)return;PLAY.on=false;if(REC.on)setTimeout(finishRec,1200);lastIdx=-9;kick();$('playBtn').classList.remove('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> '+(target>.05&&target<tEnd()-.05?'Resume ride':'Ride');}
 $('playBtn').onclick=()=>PLAY.on?stopPlay():startPlay();$('heroPlay').onclick=startPlay;
 ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(PLAY.on&&!(e.target.closest&&e.target.closest('#playBtn,#heroPlay')))stopPlay()},{passive:true}));
 $('stage').addEventListener('pointerdown',()=>stopPlay());
