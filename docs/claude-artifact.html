@@ -611,40 +611,49 @@ function sph(r,c,x,y,z,p,sx,sy,sz){const m=mesh(new THREE.SphereGeometry(r,20,14
 const UPV=new THREE.Vector3(0,1,0);
 function rod(a,b,r,c,p){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),m=mesh(new THREE.CylinderGeometry(r,r,A.distanceTo(B),12),c,p);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(UPV,B.clone().sub(A).normalize());return m}
 function makeBike(){
+  /* roadster in Charan's style: red teardrop tank, black frame and alloys, round headlamp, black tail bag; rider in black-red jacket and red-black helmet */
   const root=new THREE.Group(),lean=new THREE.Group(),wl=new THREE.Group(),body=new THREE.Group();
   root.add(lean);lean.add(wl);wl.position.set(-.72,0,0);body.position.set(.72,0,0);wl.add(body);
+  const RED=0xc8191e,BLK=0x16181a,MET=0x2c2f33,CHR=0xc9cfd4;
+  const chrome=new THREE.MeshStandardMaterial({color:CHR,roughness:.25,metalness:.85});
+  const paint=new THREE.MeshStandardMaterial({color:RED,roughness:.32,metalness:.35});
   const wheels=[];
-  [-.72,.76].forEach(x=>{const w=new THREE.Group();w.position.set(x,.34,0);body.add(w);mesh(new THREE.TorusGeometry(.265,.08,12,30),0x141414,w);mesh(new THREE.TorusGeometry(.19,.02,6,24),0x9aa5ad,w);for(let k=0;k<3;k++){const s=mesh(new THREE.BoxGeometry(.38,.022,.02),0xb8c1c7,w);s.rotation.z=k*Math.PI/3}const h=mesh(new THREE.CylinderGeometry(.05,.05,.13,10),0xd0d6da,w);h.rotation.x=Math.PI/2;wheels.push(w)});
-  rod([-.72,.34,.07],[-.05,.52,.07],.035,0x2a3237,body);rod([-.72,.34,-.07],[-.05,.52,-.07],.035,0x2a3237,body);
-  box(.56,.32,.26,0x2a3237,.05,.53,0,body);
-  rod([.12,.33,.16],[-.78,.5,.2],.045,0xc7ced3,body);
-  sph(.3,0xff5b1f,.28,.86,0,body,1,.5,.64);
-  box(.6,.08,.28,0x1b1f22,-.25,.84,0,body);
-  box(.5,.05,.3,0x2a3237,-.62,.92,0,body);
-  [-.27,.27].forEach(z=>{box(.44,.36,.13,0x59646d,-.62,.68,z,body);box(.13,.04,.14,0xff5b1f,-.62,.6,z*1.01,body)});
-  const bag=mesh(new THREE.CylinderGeometry(.13,.13,.52,16),0xffc53d,body);bag.rotation.x=Math.PI/2;bag.position.set(-.62,1.07,0);
-  [-.12,.12].forEach(z=>{const s=mesh(new THREE.TorusGeometry(.135,.012,6,18),0xc48d14,body);s.position.set(-.62,1.07,z)});
-  rod([.76,.34,.09],[.52,1.03,.09],.03,0xc7ced3,body);rod([.76,.34,-.09],[.52,1.03,-.09],.03,0xc7ced3,body);
-  const mg=mesh(new THREE.TorusGeometry(.33,.025,6,16,Math.PI*.6),0x2a3237,body);mg.position.set(.76,.36,0);mg.rotation.z=Math.PI*.2;
-  const bar=mesh(new THREE.CylinderGeometry(.022,.022,.74,8),0x111111,body);bar.rotation.x=Math.PI/2;bar.position.set(.5,1.09,0);
-  box(.1,.24,.3,0x2a3237,.62,1.0,0,body);
-  const scr=box(.02,.24,.26,new THREE.MeshStandardMaterial({color:0xa9d6e5,transparent:true,opacity:.6}),.6,1.22,0,body);scr.rotation.z=.4;scr.castShadow=false;
-  sph(.075,new THREE.MeshBasicMaterial({color:0xfff3b0}),.69,.98,0,body);
-  box(.04,.05,.13,new THREE.MeshBasicMaterial({color:0xff3b3b}),-.89,.92,0,body);
-  const J=0x20303a,PN=0x2b3a40;
-  const torso=box(.27,.56,.38,J,-.02,1.22,0,body);torso.rotation.z=-.5;
-  box(.05,.4,.39,0xffc53d,.04,1.2,0,body).rotation.z=-.5;
-  const pack=box(.14,.42,.3,0x4b5a52,-.18,1.25,0,body);pack.rotation.z=-.5;
-  [-1,1].forEach(sd=>{const z=.2*sd;sph(.085,0xff5b1f,.12,1.43,z,body);rod([.12,1.43,z],[.36,1.2,z*.95],.055,J,body);rod([.36,1.2,z*.95],[.5,1.1,z*1.55],.05,J,body);sph(.055,0x111111,.5,1.1,z*1.6,body);
-    rod([-.18,.98,z*.6],[.22,1.0,z*.9],.085,PN,body);rod([.22,1.0,z*.9],[.12,.58,z*.95],.07,PN,body);box(.24,.11,.11,0x111111,.16,.52,z*.98,body)});
-  sph(.155,0xf4f1ea,.24,1.63,0,body);
-  sph(.1,0x1d2b33,.33,1.61,0,body,.62,.72,1.15);
-  box(.16,.03,.2,0xf4f1ea,.37,1.74,0,body);
-  const stripe=mesh(new THREE.TorusGeometry(.157,.012,6,24,Math.PI),0xff5b1f,body);stripe.position.set(.24,1.63,0);stripe.rotation.y=Math.PI/2;
-  const spot=new THREE.SpotLight(0xfff1c4,0,90,.42,.55,1.2);spot.position.set(.72,.98,0);const st=new THREE.Object3D();st.position.set(8,-.6,0);body.add(st);spot.target=st;body.add(spot);
-  const cone=new THREE.Mesh(new THREE.ConeGeometry(1.1,5,24,1,true),new THREE.MeshBasicMaterial({color:0xfff1c4,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending,side:DS}));cone.rotation.z=Math.PI/2;cone.position.set(.72+2.5,.8,0);cone.visible=false;body.add(cone);
+  [-.7,.74].forEach(x=>{const w=new THREE.Group();w.position.set(x,.33,0);body.add(w);
+    mesh(new THREE.TorusGeometry(.26,.085,12,30),0x111111,w);mesh(new THREE.TorusGeometry(.2,.022,6,28),MET,w);
+    for(let k=0;k<5;k++){const sp=mesh(new THREE.BoxGeometry(.4,.032,.03),BLK,w);sp.rotation.z=k*Math.PI/5}
+    const hub=mesh(new THREE.CylinderGeometry(.06,.06,.14,12),chrome,w);hub.rotation.x=Math.PI/2;
+    const disc=mesh(new THREE.CylinderGeometry(.13,.13,.012,20),chrome,w);disc.rotation.x=Math.PI/2;disc.position.z=.07;wheels.push(w)});
+  rod([-.7,.33,.07],[-.08,.5,.07],.035,BLK,body);rod([-.7,.33,-.07],[-.08,.5,-.07],.035,BLK,body);
+  rod([-.62,.36,.1],[-.42,.86,.1],.03,BLK,body);rod([-.62,.36,-.1],[-.42,.86,-.1],.03,BLK,body);
+  box(.44,.3,.24,MET,.06,.5,0,body);for(let k=0;k<4;k++)box(.18,.018,.28,chrome,.14,.42+k*.055,0,body);
+  rod([.18,.36,.15],[-.95,.42,.17],.042,chrome,body);rod([-.95,.42,.17],[-1.02,.45,.17],.05,BLK,body);
+  sph(.31,paint,.26,.86,0,body,1.05,.5,.62);
+  [-1,1].forEach(sd=>{const pad=sph(.08,BLK,.2,.82,.17*sd,body,1.2,.6,.3);pad.castShadow=false});
+  box(.62,.07,.27,BLK,-.24,.86,0,body);box(.22,.04,.24,BLK,-.62,.9,0,body);
+  const fender=mesh(new THREE.TorusGeometry(.32,.03,6,16,Math.PI*.55),RED,body);fender.position.set(-.7,.35,0);fender.rotation.z=Math.PI*.35;
+  box(.36,.24,.3,BLK,-.66,1.04,0,body);box(.37,.03,.31,0x2a2d31,-.66,1.17,0,body);
+  rod([.74,.33,.085],[.55,1.0,.085],.03,chrome,body);rod([.74,.33,-.085],[.55,1.0,-.085],.03,chrome,body);
+  const mg=mesh(new THREE.TorusGeometry(.32,.025,6,16,Math.PI*.55),BLK,body);mg.position.set(.74,.35,0);mg.rotation.z=Math.PI*.2;
+  const bar=mesh(new THREE.CylinderGeometry(.022,.022,.78,8),BLK,body);bar.rotation.x=Math.PI/2;bar.position.set(.5,1.07,0);
+  [-.38,.38].forEach(z=>{const m=sph(.045,chrome,.5,1.2,z*.9,body);rod([.5,1.07,z*.95],[.5,1.2,z*.9],.01,BLK,body)});
+  const lamp=mesh(new THREE.CylinderGeometry(.11,.11,.1,20),chrome,body);lamp.rotation.z=Math.PI/2;lamp.position.set(.68,.98,0);
+  sph(.09,new THREE.MeshBasicMaterial({color:0xfff3b0}),.73,.98,0,body,.35,1,1);
+  box(.04,.05,.13,new THREE.MeshBasicMaterial({color:0xff3b3b}),-.86,.9,0,body);
+  /* rider */
+  const J=0x141517,JR=0xc0181c,PN=0x1b1d20;
+  const torso=box(.27,.56,.38,J,-.1,1.25,0,body);torso.rotation.z=-.22;
+  box(.04,.42,.39,JR,-.02,1.27,0,body).rotation.z=-.22;
+  box(.05,.06,.385,0xe8e8e8,0,1.33,0,body).rotation.z=-.22;
+  [-1,1].forEach(sd=>{const z=.2*sd;sph(.09,JR,-.02,1.48,z,body);rod([-.02,1.47,z],[.24,1.22,z*1.05],.06,JR,body);rod([.24,1.22,z*1.05],[.47,1.09,z*1.7],.052,J,body);sph(.055,0x0d0d0d,.48,1.09,z*1.8,body);
+    rod([-.24,.98,z*.6],[.16,1.0,z*.9],.088,PN,body);rod([.16,1.0,z*.9],[.08,.57,z*.95],.072,PN,body);box(.26,.13,.12,0x0d0d0d,.12,.5,z*.98,body)});
+  const helm=sph(.16,new THREE.MeshStandardMaterial({color:JR,roughness:.3,metalness:.3}),.1,1.68,0,body);
+  sph(.162,BLK,.07,1.7,0,body,.9,.55,1.02).position.y=1.73;
+  sph(.11,0x1a1c20,.2,1.66,0,body,.6,.7,1.15);
+  const st=new THREE.Object3D();st.position.set(8,-.6,0);body.add(st);const spot=new THREE.SpotLight(0xfff1c4,0,90,.42,.55,1.2);spot.position.set(.75,.98,0);spot.target=st;body.add(spot);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(1.1,5,24,1,true),new THREE.MeshBasicMaterial({color:0xfff1c4,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending,side:DS}));cone.rotation.z=Math.PI/2;cone.position.set(.75+2.5,.8,0);cone.visible=false;body.add(cone);
   return{root,lean,wl,wheels,spot,cone};
 }
+
 function flightAlt(S,g){return Math.sin(Math.PI*g)*Math.min(90,Math.max(25,S.L*.07))}
 MAT.flight=new THREE.LineDashedMaterial({color:0xffffff,dashSize:6,gapSize:5,transparent:true,opacity:.75});
 function makePlane(){const root=new THREE.Group(),b=new THREE.Group();root.add(b);const W=0xf4f4f2,O=0xff5b1f,D=0x2a3237;
@@ -674,7 +683,7 @@ const DUST=[],DG3=new THREE.SphereGeometry(.18,8,6);for(let k=0;k<48;k++){const 
 let dustI=0,dustAcc=0,smI=0,smAcc=0;const SMOKE=[],SG3=new THREE.SphereGeometry(.22,8,6);for(let k=0;k<36;k++){const m=new THREE.Mesh(SG3,new THREE.MeshBasicMaterial({color:0x9aa3a6,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);SMOKE.push(m)}const RW=new THREE.Vector3();
 function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);while(dustAcc>1){dustAcc--;const m=DUST[dustI++%DUST.length];BIKE.root.updateMatrixWorld();RW.set(-.95,.12,(Math.random()-.5)*.25);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.6*BS,(.5+Math.random()*.6)*BS,(Math.random()-.5)*.6*BS];m.visible=true}}
   DUST.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*1.25;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;const sc=u.s*(1.6-u.life*1.1);m.scale.setScalar(sc);m.material.opacity=.45*u.life*u.life});
-  if(moving&&!RM){smAcc+=dt*(phone()?7:12);while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-.86,.52,.2);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
+  if(moving&&!RM){smAcc+=dt*(phone()?7:12);while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-1.05,.45,.17);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
   SMOKE.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*.8;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;m.scale.setScalar(u.s*(.5+(1-u.life)*1.6));m.material.opacity=.3*u.life});
   return DUST.some(m=>m.visible)||SMOKE.some(m=>m.visible)}
 const BIKE_BASE=4.6;
@@ -1116,40 +1125,49 @@ function sph(r,c,x,y,z,p,sx,sy,sz){const m=mesh(new THREE.SphereGeometry(r,20,14
 const UPV=new THREE.Vector3(0,1,0);
 function rod(a,b,r,c,p){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),m=mesh(new THREE.CylinderGeometry(r,r,A.distanceTo(B),12),c,p);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(UPV,B.clone().sub(A).normalize());return m}
 function makeBike(){
+  /* roadster in Charan's style: red teardrop tank, black frame and alloys, round headlamp, black tail bag; rider in black-red jacket and red-black helmet */
   const root=new THREE.Group(),lean=new THREE.Group(),wl=new THREE.Group(),body=new THREE.Group();
   root.add(lean);lean.add(wl);wl.position.set(-.72,0,0);body.position.set(.72,0,0);wl.add(body);
+  const RED=0xc8191e,BLK=0x16181a,MET=0x2c2f33,CHR=0xc9cfd4;
+  const chrome=new THREE.MeshStandardMaterial({color:CHR,roughness:.25,metalness:.85});
+  const paint=new THREE.MeshStandardMaterial({color:RED,roughness:.32,metalness:.35});
   const wheels=[];
-  [-.72,.76].forEach(x=>{const w=new THREE.Group();w.position.set(x,.34,0);body.add(w);mesh(new THREE.TorusGeometry(.265,.08,12,30),0x141414,w);mesh(new THREE.TorusGeometry(.19,.02,6,24),0x9aa5ad,w);for(let k=0;k<3;k++){const s=mesh(new THREE.BoxGeometry(.38,.022,.02),0xb8c1c7,w);s.rotation.z=k*Math.PI/3}const h=mesh(new THREE.CylinderGeometry(.05,.05,.13,10),0xd0d6da,w);h.rotation.x=Math.PI/2;wheels.push(w)});
-  rod([-.72,.34,.07],[-.05,.52,.07],.035,0x2a3237,body);rod([-.72,.34,-.07],[-.05,.52,-.07],.035,0x2a3237,body);
-  box(.56,.32,.26,0x2a3237,.05,.53,0,body);
-  rod([.12,.33,.16],[-.78,.5,.2],.045,0xc7ced3,body);
-  sph(.3,0xff5b1f,.28,.86,0,body,1,.5,.64);
-  box(.6,.08,.28,0x1b1f22,-.25,.84,0,body);
-  box(.5,.05,.3,0x2a3237,-.62,.92,0,body);
-  [-.27,.27].forEach(z=>{box(.44,.36,.13,0x59646d,-.62,.68,z,body);box(.13,.04,.14,0xff5b1f,-.62,.6,z*1.01,body)});
-  const bag=mesh(new THREE.CylinderGeometry(.13,.13,.52,16),0xffc53d,body);bag.rotation.x=Math.PI/2;bag.position.set(-.62,1.07,0);
-  [-.12,.12].forEach(z=>{const s=mesh(new THREE.TorusGeometry(.135,.012,6,18),0xc48d14,body);s.position.set(-.62,1.07,z)});
-  rod([.76,.34,.09],[.52,1.03,.09],.03,0xc7ced3,body);rod([.76,.34,-.09],[.52,1.03,-.09],.03,0xc7ced3,body);
-  const mg=mesh(new THREE.TorusGeometry(.33,.025,6,16,Math.PI*.6),0x2a3237,body);mg.position.set(.76,.36,0);mg.rotation.z=Math.PI*.2;
-  const bar=mesh(new THREE.CylinderGeometry(.022,.022,.74,8),0x111111,body);bar.rotation.x=Math.PI/2;bar.position.set(.5,1.09,0);
-  box(.1,.24,.3,0x2a3237,.62,1.0,0,body);
-  const scr=box(.02,.24,.26,new THREE.MeshStandardMaterial({color:0xa9d6e5,transparent:true,opacity:.6}),.6,1.22,0,body);scr.rotation.z=.4;scr.castShadow=false;
-  sph(.075,new THREE.MeshBasicMaterial({color:0xfff3b0}),.69,.98,0,body);
-  box(.04,.05,.13,new THREE.MeshBasicMaterial({color:0xff3b3b}),-.89,.92,0,body);
-  const J=0x20303a,PN=0x2b3a40;
-  const torso=box(.27,.56,.38,J,-.02,1.22,0,body);torso.rotation.z=-.5;
-  box(.05,.4,.39,0xffc53d,.04,1.2,0,body).rotation.z=-.5;
-  const pack=box(.14,.42,.3,0x4b5a52,-.18,1.25,0,body);pack.rotation.z=-.5;
-  [-1,1].forEach(sd=>{const z=.2*sd;sph(.085,0xff5b1f,.12,1.43,z,body);rod([.12,1.43,z],[.36,1.2,z*.95],.055,J,body);rod([.36,1.2,z*.95],[.5,1.1,z*1.55],.05,J,body);sph(.055,0x111111,.5,1.1,z*1.6,body);
-    rod([-.18,.98,z*.6],[.22,1.0,z*.9],.085,PN,body);rod([.22,1.0,z*.9],[.12,.58,z*.95],.07,PN,body);box(.24,.11,.11,0x111111,.16,.52,z*.98,body)});
-  sph(.155,0xf4f1ea,.24,1.63,0,body);
-  sph(.1,0x1d2b33,.33,1.61,0,body,.62,.72,1.15);
-  box(.16,.03,.2,0xf4f1ea,.37,1.74,0,body);
-  const stripe=mesh(new THREE.TorusGeometry(.157,.012,6,24,Math.PI),0xff5b1f,body);stripe.position.set(.24,1.63,0);stripe.rotation.y=Math.PI/2;
-  const spot=new THREE.SpotLight(0xfff1c4,0,90,.42,.55,1.2);spot.position.set(.72,.98,0);const st=new THREE.Object3D();st.position.set(8,-.6,0);body.add(st);spot.target=st;body.add(spot);
-  const cone=new THREE.Mesh(new THREE.ConeGeometry(1.1,5,24,1,true),new THREE.MeshBasicMaterial({color:0xfff1c4,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending,side:DS}));cone.rotation.z=Math.PI/2;cone.position.set(.72+2.5,.8,0);cone.visible=false;body.add(cone);
+  [-.7,.74].forEach(x=>{const w=new THREE.Group();w.position.set(x,.33,0);body.add(w);
+    mesh(new THREE.TorusGeometry(.26,.085,12,30),0x111111,w);mesh(new THREE.TorusGeometry(.2,.022,6,28),MET,w);
+    for(let k=0;k<5;k++){const sp=mesh(new THREE.BoxGeometry(.4,.032,.03),BLK,w);sp.rotation.z=k*Math.PI/5}
+    const hub=mesh(new THREE.CylinderGeometry(.06,.06,.14,12),chrome,w);hub.rotation.x=Math.PI/2;
+    const disc=mesh(new THREE.CylinderGeometry(.13,.13,.012,20),chrome,w);disc.rotation.x=Math.PI/2;disc.position.z=.07;wheels.push(w)});
+  rod([-.7,.33,.07],[-.08,.5,.07],.035,BLK,body);rod([-.7,.33,-.07],[-.08,.5,-.07],.035,BLK,body);
+  rod([-.62,.36,.1],[-.42,.86,.1],.03,BLK,body);rod([-.62,.36,-.1],[-.42,.86,-.1],.03,BLK,body);
+  box(.44,.3,.24,MET,.06,.5,0,body);for(let k=0;k<4;k++)box(.18,.018,.28,chrome,.14,.42+k*.055,0,body);
+  rod([.18,.36,.15],[-.95,.42,.17],.042,chrome,body);rod([-.95,.42,.17],[-1.02,.45,.17],.05,BLK,body);
+  sph(.31,paint,.26,.86,0,body,1.05,.5,.62);
+  [-1,1].forEach(sd=>{const pad=sph(.08,BLK,.2,.82,.17*sd,body,1.2,.6,.3);pad.castShadow=false});
+  box(.62,.07,.27,BLK,-.24,.86,0,body);box(.22,.04,.24,BLK,-.62,.9,0,body);
+  const fender=mesh(new THREE.TorusGeometry(.32,.03,6,16,Math.PI*.55),RED,body);fender.position.set(-.7,.35,0);fender.rotation.z=Math.PI*.35;
+  box(.36,.24,.3,BLK,-.66,1.04,0,body);box(.37,.03,.31,0x2a2d31,-.66,1.17,0,body);
+  rod([.74,.33,.085],[.55,1.0,.085],.03,chrome,body);rod([.74,.33,-.085],[.55,1.0,-.085],.03,chrome,body);
+  const mg=mesh(new THREE.TorusGeometry(.32,.025,6,16,Math.PI*.55),BLK,body);mg.position.set(.74,.35,0);mg.rotation.z=Math.PI*.2;
+  const bar=mesh(new THREE.CylinderGeometry(.022,.022,.78,8),BLK,body);bar.rotation.x=Math.PI/2;bar.position.set(.5,1.07,0);
+  [-.38,.38].forEach(z=>{const m=sph(.045,chrome,.5,1.2,z*.9,body);rod([.5,1.07,z*.95],[.5,1.2,z*.9],.01,BLK,body)});
+  const lamp=mesh(new THREE.CylinderGeometry(.11,.11,.1,20),chrome,body);lamp.rotation.z=Math.PI/2;lamp.position.set(.68,.98,0);
+  sph(.09,new THREE.MeshBasicMaterial({color:0xfff3b0}),.73,.98,0,body,.35,1,1);
+  box(.04,.05,.13,new THREE.MeshBasicMaterial({color:0xff3b3b}),-.86,.9,0,body);
+  /* rider */
+  const J=0x141517,JR=0xc0181c,PN=0x1b1d20;
+  const torso=box(.27,.56,.38,J,-.1,1.25,0,body);torso.rotation.z=-.22;
+  box(.04,.42,.39,JR,-.02,1.27,0,body).rotation.z=-.22;
+  box(.05,.06,.385,0xe8e8e8,0,1.33,0,body).rotation.z=-.22;
+  [-1,1].forEach(sd=>{const z=.2*sd;sph(.09,JR,-.02,1.48,z,body);rod([-.02,1.47,z],[.24,1.22,z*1.05],.06,JR,body);rod([.24,1.22,z*1.05],[.47,1.09,z*1.7],.052,J,body);sph(.055,0x0d0d0d,.48,1.09,z*1.8,body);
+    rod([-.24,.98,z*.6],[.16,1.0,z*.9],.088,PN,body);rod([.16,1.0,z*.9],[.08,.57,z*.95],.072,PN,body);box(.26,.13,.12,0x0d0d0d,.12,.5,z*.98,body)});
+  const helm=sph(.16,new THREE.MeshStandardMaterial({color:JR,roughness:.3,metalness:.3}),.1,1.68,0,body);
+  sph(.162,BLK,.07,1.7,0,body,.9,.55,1.02).position.y=1.73;
+  sph(.11,0x1a1c20,.2,1.66,0,body,.6,.7,1.15);
+  const st=new THREE.Object3D();st.position.set(8,-.6,0);body.add(st);const spot=new THREE.SpotLight(0xfff1c4,0,90,.42,.55,1.2);spot.position.set(.75,.98,0);spot.target=st;body.add(spot);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(1.1,5,24,1,true),new THREE.MeshBasicMaterial({color:0xfff1c4,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending,side:DS}));cone.rotation.z=Math.PI/2;cone.position.set(.75+2.5,.8,0);cone.visible=false;body.add(cone);
   return{root,lean,wl,wheels,spot,cone};
 }
+
 function flightAlt(S,g){return Math.sin(Math.PI*g)*Math.min(90,Math.max(25,S.L*.07))}
 MAT.flight=new THREE.LineDashedMaterial({color:0xffffff,dashSize:6,gapSize:5,transparent:true,opacity:.75});
 function makePlane(){const root=new THREE.Group(),b=new THREE.Group();root.add(b);const W=0xf4f4f2,O=0xff5b1f,D=0x2a3237;
@@ -1179,7 +1197,7 @@ const DUST=[],DG3=new THREE.SphereGeometry(.18,8,6);for(let k=0;k<48;k++){const 
 let dustI=0,dustAcc=0,smI=0,smAcc=0;const SMOKE=[],SG3=new THREE.SphereGeometry(.22,8,6);for(let k=0;k<36;k++){const m=new THREE.Mesh(SG3,new THREE.MeshBasicMaterial({color:0x9aa3a6,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);SMOKE.push(m)}const RW=new THREE.Vector3();
 function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);while(dustAcc>1){dustAcc--;const m=DUST[dustI++%DUST.length];BIKE.root.updateMatrixWorld();RW.set(-.95,.12,(Math.random()-.5)*.25);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.6*BS,(.5+Math.random()*.6)*BS,(Math.random()-.5)*.6*BS];m.visible=true}}
   DUST.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*1.25;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;const sc=u.s*(1.6-u.life*1.1);m.scale.setScalar(sc);m.material.opacity=.45*u.life*u.life});
-  if(moving&&!RM){smAcc+=dt*(phone()?7:12);while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-.86,.52,.2);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
+  if(moving&&!RM){smAcc+=dt*(phone()?7:12);while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-1.05,.45,.17);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
   SMOKE.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*.8;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;m.scale.setScalar(u.s*(.5+(1-u.life)*1.6));m.material.opacity=.3*u.life});
   return DUST.some(m=>m.visible)||SMOKE.some(m=>m.visible)}
 const BIKE_BASE=4.6;
