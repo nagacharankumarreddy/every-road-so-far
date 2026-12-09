@@ -659,32 +659,6 @@ function makePlane(){const root=new THREE.Group(),b=new THREE.Group();root.add(b
   const fin=box(.3,.34,.03,O,-1.02,.2,0,b);fin.rotation.z=-.35;
   for(let k=0;k<7;k++)box(.05,.04,.01,new THREE.MeshBasicMaterial({color:0x1d2b33}),.55-k*.16,.06,.125,b);
   return{root,b}}
-/* place-themed scenery: built from each stop's kind (hills, beach, ruins, temple, falls, backwater, city) */
-const SCN=new THREE.Group();scene.add(SCN);
-function buildScenery(){while(SCN.children.length)SCN.remove(SCN.children[0]);
-  stops.forEach((st,i)=>{if(st.home)return;const g=new THREE.Group();g.position.set(P[i][0]-W2,LAND_H,P[i][1]-H2);SCN.add(g);let dn=1e9;P.forEach((q,j)=>{if(j!==i&&!(q[0]===P[i][0]&&q[1]===P[i][1]))dn=Math.min(dn,Math.hypot(q[0]-P[i][0],q[1]-P[i][1]))});g.scale.setScalar(Math.max(.3,Math.min(1,dn/30)));
-    let sd=0;for(const ch of (st.id||st.place))sd=(sd*31+ch.charCodeAt(0))%2147483647;sd=sd||7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
-    const h=holdHead(i,1),hx=Math.sin(h),hz=-Math.cos(h),px=Math.cos(h),pz=Math.sin(h);
-    const spot=(k,d0,d1)=>{const sd2=k%2?1:-1,d=d0+rn()*(d1-d0),a=1+rn()*11;return[px*sd2*d+hx*a,pz*sd2*d+hz*a]};
-    const add=(m,x,z,y)=>{m.position.set(x,y||0,z);m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.add(m);return m};
-    const north=+st.lat>27;
-    const K=st.kind||'city';
-    if(K==='hills'||K==='falls'){const n=K==='falls'?4:6;for(let k=0;k<n;k++){const [x,z]=spot(k,7,17),hh=2.6+rn()*3.6,r=1.8+rn()*1.8;add(sMountain(hh,r,north),x,z)}}
-    if(K==='falls'){const [x,z]=spot(1,5,7);const fm=add(sFalls(),x,z);fm.rotation.y=-h;fm.scale.setScalar(.6)}
-    if(K==='beach'||K==='backwater'){for(let k=0;k<(K==='beach'?7:6);k++){const [x,z]=spot(k,3.5,11);add(sPalm(.8+rn()*.5,rn()),x,z)}}
-    if(K==='beach'){const [x,z]=spot(0,4,6);add(sUmbrella(),x,z)}
-    if(K==='backwater'){const [x,z]=spot(1,5,8);const w=add(new THREE.Mesh(new THREE.CircleGeometry(5,28),new THREE.MeshLambertMaterial({color:0x2f8f86})),x,z,.06);w.rotation.x=-Math.PI/2;w.castShadow=false;add(sBoat(),x,z,.08).rotation.y=rn()*3}
-    if(K==='ruins'){for(let k=0;k<9;k++){const [x,z]=spot(k,3,13);add(sBoulder(.5+rn()*1.1,rn()),x,z)}const [x,z]=spot(0,5,8);add(sTemple(.55,0xa8643a),x,z).rotation.y=-h}
-    if(K==='temple'){const [x,z]=spot(1,4.5,6);add(sTemple(.75,0xd8a165),x,z).rotation.y=-h;const [x2,z2]=spot(0,5,8);add(sTemple(.45,0xcf9a5e),x2,z2).rotation.y=-h}
-    if(K==='city'){for(let k=0;k<8;k++){const [x,z]=spot(k,4,10),hh=1.5+rn()*3.5,b=new THREE.Mesh(new THREE.BoxGeometry(1+rn()*.8,hh,1+rn()*.8),mat([0x8e9aa3,0xb7a58b,0x6f8794,0xc9c1b2][k%4]));b.position.y=hh/2;const gg=new THREE.Group();gg.add(b);add(gg,x,z)}}
-  });SCN.visible=false}
-function sMountain(h,r,snow){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.ConeGeometry(r,h,7,1),mat(snow?0x6f7f73:0x5f8f5a));c.position.y=h/2;g.add(c);if(snow){const t=new THREE.Mesh(new THREE.ConeGeometry(r*.38,h*.38,7,1),mat(0xf4f6f6));t.position.y=h*.81;g.add(t)}else{const t=new THREE.Mesh(new THREE.ConeGeometry(r*.55,h*.5,7,1),mat(0x4a7a4a));t.position.y=h*.25;t.position.x=r*.5;g.add(t)}return g}
-function sPalm(s,lean){const g=new THREE.Group(),tr=new THREE.Mesh(new THREE.CylinderGeometry(.09*s,.14*s,2.6*s,6),mat(0x7a5a3a));tr.position.y=1.3*s;tr.rotation.z=(lean-.5)*.35;g.add(tr);for(let k=0;k<6;k++){const l=new THREE.Mesh(new THREE.BoxGeometry(1.5*s,.05*s,.35*s),mat(0x2f7a3a));l.position.set(Math.cos(k*1.05)*.6*s,2.55*s,Math.sin(k*1.05)*.6*s);l.rotation.set(0,-k*1.05,-.45);g.add(l)}return g}
-function sUmbrella(){const g=new THREE.Group(),p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.6,6),mat(0xeeeeee));p.position.y=.8;g.add(p);const c=new THREE.Mesh(new THREE.ConeGeometry(.9,.4,10),mat(0xff5b1f));c.position.y=1.65;g.add(c);return g}
-function sBoulder(r,t){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),mat(t>.5?0xc98a55:0xb5703f));m.position.y=r*.7;m.rotation.set(t*3,t*5,t*2);m.scale.y=.8;const g=new THREE.Group();g.add(m);return g}
-function sTemple(s,col){const g=new THREE.Group();box(2.6*s,.8*s,2.6*s,col,0,.4*s,0,g);for(let k=0;k<5;k++){const w=(2.1-k*.35)*s;box(w,.45*s,w,col,0,(1+k*.45)*s,0,g)}const k=new THREE.Mesh(new THREE.SphereGeometry(.18*s,10,8),mat(0xffc53d));k.position.y=3.35*s;g.add(k);return g}
-function sFalls(){const g=new THREE.Group();box(5,6,2.5,0x5f6f60,0,3,0,g);const w=new THREE.Mesh(new THREE.PlaneGeometry(1.4,5.6),new THREE.MeshBasicMaterial({color:0xeaf7fb,transparent:true,opacity:.9,side:DS}));w.position.set(0,2.9,1.27);g.add(w);const pool=new THREE.Mesh(new THREE.CircleGeometry(2.2,24),new THREE.MeshLambertMaterial({color:0x4fa3b8}));pool.rotation.x=-Math.PI/2;pool.position.set(0,.06,2.6);g.add(pool);return g}
-function sBoat(){const g=new THREE.Group();box(2.6,.4,.8,0x5a3a22,0,.2,0,g);const r=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,1.6,10,1,true,0,Math.PI),mat(0xd9b77a));r.rotation.set(0,0,Math.PI/2);r.rotation.x=Math.PI/2;r.position.y=.4;g.add(r);return g}
 const SKYCV=SKY.image,SKYX=SKYCV.getContext('2d');
 const HK=[[0,'#0a1430','#1d2a46',.12],[4.8,'#14204a','#3a3a62',.2],[6,'#4f78b0','#f0a878',.55],[7.5,'#5f9fcf','#ecd3ae',.85],[10,'#5f9fcf','#e3dccb',1],[16,'#5f9fcf','#e3dccb',1],[17.6,'#5a86b8','#f2c08a',.8],[18.6,'#3c4f86','#f08f6a',.5],[19.6,'#17224a','#5a4468',.22],[21,'#0a1430','#1d2a46',.12],[24,'#0a1430','#1d2a46',.12]];
 const lc=(a,b,t)=>{const A=new THREE.Color(a),B=new THREE.Color(b);return A.lerp(B,t)};
@@ -745,7 +719,7 @@ function setup(){
   for(let i=stops.length-1,nx=null,tt=null;i>=0;i--){if(stops[i].trip!==tt){tt=stops[i].trip;nx=null}if(HRS[i]==null)HRS[i]=nx;else nx=HRS[i]}HRS=HRS.map(v=>v==null?11:v);
   P=stops.map(s=>proj(+s.lat,+s.lng));
   SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(i%2?1:-1)*.18;SEG.push({a,b,c:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,mode:stops[i+1].arrive||'',next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
-  buildRoute();buildLabels();buildScenery();
+  buildRoute();buildLabels();
   const vis=new Set(stops.map(s=>s.place.toLowerCase())),m4=new THREE.Matrix4();
   PLACES.forEach((p,k)=>{const [x,y]=proj(p[2],p[3]);const h=vis.has(p[0].toLowerCase());m4.makeScale(h?0:1,1,h?0:1);m4.setPosition(x-W2,LAND_H+.1,y-H2);towns.setMatrixAt(k,m4)});towns.instanceMatrix.needsUpdate=true;
   const pl=$('pins');pl.textContent='';
@@ -845,7 +819,6 @@ function render(force,dt){
     BIKE.lean.position.y=RM?0:moving?.02*Math.sin(performance.now()/45):PLAY.on?.006*Math.sin(performance.now()/22):0;
     sun.position.set(bx-30*BS,LAND_H+60*BS,bz+20*BS);sun.target.position.set(bx,LAND_H,bz);const sc=sun.shadow.camera,e=Math.pow(2,Math.ceil(Math.log2(4*BS)));if(sc.right!==e){sc.left=-e;sc.right=e;sc.top=e;sc.bottom=-e;sc.near=1;sc.far=140*BS;sc.updateProjectionMatrix()}
   }else{BIKE.root.visible=false;sun.position.set(-300,900,300);sun.target.position.set(0,0,0)}
-  SCN.visible=c.D<DSTOP()*4.5&&!c.fin;
   if(!bk)audUpdate(false,c);
   if(c.flight){const F=c.flight,PS=c.D*.085;PLANE.root.visible=true;PLANE.root.position.set(F.x-W2,LAND_H+F.alt,F.y-H2);PLANE.root.scale.setScalar(PS);const hx=Math.sin(F.h),hz=-Math.cos(F.h);PLANE.root.rotation.set(0,Math.atan2(-hz,hx),0);PLANE.b.rotation.z=F.climb;PLANE.b.rotation.x=RM?0:.05*Math.sin(performance.now()/700)}else PLANE.root.visible=false;
   renderer.render(scene,camera);if(REC.on)drawRec(c);
@@ -1186,32 +1159,6 @@ function makePlane(){const root=new THREE.Group(),b=new THREE.Group();root.add(b
   const fin=box(.3,.34,.03,O,-1.02,.2,0,b);fin.rotation.z=-.35;
   for(let k=0;k<7;k++)box(.05,.04,.01,new THREE.MeshBasicMaterial({color:0x1d2b33}),.55-k*.16,.06,.125,b);
   return{root,b}}
-/* place-themed scenery: built from each stop's kind (hills, beach, ruins, temple, falls, backwater, city) */
-const SCN=new THREE.Group();scene.add(SCN);
-function buildScenery(){while(SCN.children.length)SCN.remove(SCN.children[0]);
-  stops.forEach((st,i)=>{if(st.home)return;const g=new THREE.Group();g.position.set(P[i][0]-W2,LAND_H,P[i][1]-H2);SCN.add(g);let dn=1e9;P.forEach((q,j)=>{if(j!==i&&!(q[0]===P[i][0]&&q[1]===P[i][1]))dn=Math.min(dn,Math.hypot(q[0]-P[i][0],q[1]-P[i][1]))});g.scale.setScalar(Math.max(.3,Math.min(1,dn/30)));
-    let sd=0;for(const ch of (st.id||st.place))sd=(sd*31+ch.charCodeAt(0))%2147483647;sd=sd||7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
-    const h=holdHead(i,1),hx=Math.sin(h),hz=-Math.cos(h),px=Math.cos(h),pz=Math.sin(h);
-    const spot=(k,d0,d1)=>{const sd2=k%2?1:-1,d=d0+rn()*(d1-d0),a=1+rn()*11;return[px*sd2*d+hx*a,pz*sd2*d+hz*a]};
-    const add=(m,x,z,y)=>{m.position.set(x,y||0,z);m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.add(m);return m};
-    const north=+st.lat>27;
-    const K=st.kind||'city';
-    if(K==='hills'||K==='falls'){const n=K==='falls'?4:6;for(let k=0;k<n;k++){const [x,z]=spot(k,7,17),hh=2.6+rn()*3.6,r=1.8+rn()*1.8;add(sMountain(hh,r,north),x,z)}}
-    if(K==='falls'){const [x,z]=spot(1,5,7);const fm=add(sFalls(),x,z);fm.rotation.y=-h;fm.scale.setScalar(.6)}
-    if(K==='beach'||K==='backwater'){for(let k=0;k<(K==='beach'?7:6);k++){const [x,z]=spot(k,3.5,11);add(sPalm(.8+rn()*.5,rn()),x,z)}}
-    if(K==='beach'){const [x,z]=spot(0,4,6);add(sUmbrella(),x,z)}
-    if(K==='backwater'){const [x,z]=spot(1,5,8);const w=add(new THREE.Mesh(new THREE.CircleGeometry(5,28),new THREE.MeshLambertMaterial({color:0x2f8f86})),x,z,.06);w.rotation.x=-Math.PI/2;w.castShadow=false;add(sBoat(),x,z,.08).rotation.y=rn()*3}
-    if(K==='ruins'){for(let k=0;k<9;k++){const [x,z]=spot(k,3,13);add(sBoulder(.5+rn()*1.1,rn()),x,z)}const [x,z]=spot(0,5,8);add(sTemple(.55,0xa8643a),x,z).rotation.y=-h}
-    if(K==='temple'){const [x,z]=spot(1,4.5,6);add(sTemple(.75,0xd8a165),x,z).rotation.y=-h;const [x2,z2]=spot(0,5,8);add(sTemple(.45,0xcf9a5e),x2,z2).rotation.y=-h}
-    if(K==='city'){for(let k=0;k<8;k++){const [x,z]=spot(k,4,10),hh=1.5+rn()*3.5,b=new THREE.Mesh(new THREE.BoxGeometry(1+rn()*.8,hh,1+rn()*.8),mat([0x8e9aa3,0xb7a58b,0x6f8794,0xc9c1b2][k%4]));b.position.y=hh/2;const gg=new THREE.Group();gg.add(b);add(gg,x,z)}}
-  });SCN.visible=false}
-function sMountain(h,r,snow){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.ConeGeometry(r,h,7,1),mat(snow?0x6f7f73:0x5f8f5a));c.position.y=h/2;g.add(c);if(snow){const t=new THREE.Mesh(new THREE.ConeGeometry(r*.38,h*.38,7,1),mat(0xf4f6f6));t.position.y=h*.81;g.add(t)}else{const t=new THREE.Mesh(new THREE.ConeGeometry(r*.55,h*.5,7,1),mat(0x4a7a4a));t.position.y=h*.25;t.position.x=r*.5;g.add(t)}return g}
-function sPalm(s,lean){const g=new THREE.Group(),tr=new THREE.Mesh(new THREE.CylinderGeometry(.09*s,.14*s,2.6*s,6),mat(0x7a5a3a));tr.position.y=1.3*s;tr.rotation.z=(lean-.5)*.35;g.add(tr);for(let k=0;k<6;k++){const l=new THREE.Mesh(new THREE.BoxGeometry(1.5*s,.05*s,.35*s),mat(0x2f7a3a));l.position.set(Math.cos(k*1.05)*.6*s,2.55*s,Math.sin(k*1.05)*.6*s);l.rotation.set(0,-k*1.05,-.45);g.add(l)}return g}
-function sUmbrella(){const g=new THREE.Group(),p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.6,6),mat(0xeeeeee));p.position.y=.8;g.add(p);const c=new THREE.Mesh(new THREE.ConeGeometry(.9,.4,10),mat(0xff5b1f));c.position.y=1.65;g.add(c);return g}
-function sBoulder(r,t){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),mat(t>.5?0xc98a55:0xb5703f));m.position.y=r*.7;m.rotation.set(t*3,t*5,t*2);m.scale.y=.8;const g=new THREE.Group();g.add(m);return g}
-function sTemple(s,col){const g=new THREE.Group();box(2.6*s,.8*s,2.6*s,col,0,.4*s,0,g);for(let k=0;k<5;k++){const w=(2.1-k*.35)*s;box(w,.45*s,w,col,0,(1+k*.45)*s,0,g)}const k=new THREE.Mesh(new THREE.SphereGeometry(.18*s,10,8),mat(0xffc53d));k.position.y=3.35*s;g.add(k);return g}
-function sFalls(){const g=new THREE.Group();box(5,6,2.5,0x5f6f60,0,3,0,g);const w=new THREE.Mesh(new THREE.PlaneGeometry(1.4,5.6),new THREE.MeshBasicMaterial({color:0xeaf7fb,transparent:true,opacity:.9,side:DS}));w.position.set(0,2.9,1.27);g.add(w);const pool=new THREE.Mesh(new THREE.CircleGeometry(2.2,24),new THREE.MeshLambertMaterial({color:0x4fa3b8}));pool.rotation.x=-Math.PI/2;pool.position.set(0,.06,2.6);g.add(pool);return g}
-function sBoat(){const g=new THREE.Group();box(2.6,.4,.8,0x5a3a22,0,.2,0,g);const r=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,1.6,10,1,true,0,Math.PI),mat(0xd9b77a));r.rotation.set(0,0,Math.PI/2);r.rotation.x=Math.PI/2;r.position.y=.4;g.add(r);return g}
 const SKYCV=SKY.image,SKYX=SKYCV.getContext('2d');
 const HK=[[0,'#0a1430','#1d2a46',.12],[4.8,'#14204a','#3a3a62',.2],[6,'#4f78b0','#f0a878',.55],[7.5,'#5f9fcf','#ecd3ae',.85],[10,'#5f9fcf','#e3dccb',1],[16,'#5f9fcf','#e3dccb',1],[17.6,'#5a86b8','#f2c08a',.8],[18.6,'#3c4f86','#f08f6a',.5],[19.6,'#17224a','#5a4468',.22],[21,'#0a1430','#1d2a46',.12],[24,'#0a1430','#1d2a46',.12]];
 const lc=(a,b,t)=>{const A=new THREE.Color(a),B=new THREE.Color(b);return A.lerp(B,t)};
@@ -1272,7 +1219,7 @@ function setup(){
   for(let i=stops.length-1,nx=null,tt=null;i>=0;i--){if(stops[i].trip!==tt){tt=stops[i].trip;nx=null}if(HRS[i]==null)HRS[i]=nx;else nx=HRS[i]}HRS=HRS.map(v=>v==null?11:v);
   P=stops.map(s=>proj(+s.lat,+s.lng));
   SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(i%2?1:-1)*.18;SEG.push({a,b,c:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,mode:stops[i+1].arrive||'',next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
-  buildRoute();buildLabels();buildScenery();
+  buildRoute();buildLabels();
   const vis=new Set(stops.map(s=>s.place.toLowerCase())),m4=new THREE.Matrix4();
   PLACES.forEach((p,k)=>{const [x,y]=proj(p[2],p[3]);const h=vis.has(p[0].toLowerCase());m4.makeScale(h?0:1,1,h?0:1);m4.setPosition(x-W2,LAND_H+.1,y-H2);towns.setMatrixAt(k,m4)});towns.instanceMatrix.needsUpdate=true;
   const pl=$('pins');pl.textContent='';
@@ -1372,7 +1319,6 @@ function render(force,dt){
     BIKE.lean.position.y=RM?0:moving?.02*Math.sin(performance.now()/45):PLAY.on?.006*Math.sin(performance.now()/22):0;
     sun.position.set(bx-30*BS,LAND_H+60*BS,bz+20*BS);sun.target.position.set(bx,LAND_H,bz);const sc=sun.shadow.camera,e=Math.pow(2,Math.ceil(Math.log2(4*BS)));if(sc.right!==e){sc.left=-e;sc.right=e;sc.top=e;sc.bottom=-e;sc.near=1;sc.far=140*BS;sc.updateProjectionMatrix()}
   }else{BIKE.root.visible=false;sun.position.set(-300,900,300);sun.target.position.set(0,0,0)}
-  SCN.visible=c.D<DSTOP()*4.5&&!c.fin;
   if(!bk)audUpdate(false,c);
   if(c.flight){const F=c.flight,PS=c.D*.085;PLANE.root.visible=true;PLANE.root.position.set(F.x-W2,LAND_H+F.alt,F.y-H2);PLANE.root.scale.setScalar(PS);const hx=Math.sin(F.h),hz=-Math.cos(F.h);PLANE.root.rotation.set(0,Math.atan2(-hz,hx),0);PLANE.b.rotation.z=F.climb;PLANE.b.rotation.x=RM?0:.05*Math.sin(performance.now()/700)}else PLANE.root.visible=false;
   renderer.render(scene,camera);if(REC.on)drawRec(c);
