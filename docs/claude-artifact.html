@@ -565,17 +565,17 @@ const wp=(mx,my,y)=>new THREE.Vector3(mx-W2,y===undefined?LAND_H:y,my-H2);
 const rings=d=>d.split('M').slice(1).map(sp=>sp.replace(/Z/g,'').split('L').map(p=>p.split(',').map(Number)).filter(p=>p.length===2&&isFinite(p[0])&&isFinite(p[1])));
 function shapesFrom(d){const sp=new THREE.ShapePath();rings(d).forEach(r=>{if(r.length<4)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;r.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});if(y1-y0<14&&x1-x0>60)return;sp.moveTo(r[0][0]-W2,-(r[0][1]-H2));for(let k=1;k<r.length;k++)sp.lineTo(r[k][0]-W2,-(r[k][1]-H2))});return sp.toShapes(false,true)}
 const DS=THREE.DoubleSide;
-function landTex(){const cv=document.createElement('canvas'),S=1024;cv.width=S;cv.height=Math.round(S*G.H/G.W);const x=cv.getContext('2d'),k=S/G.W,pt=(la,lo)=>{const q=proj(la,lo);return[q[0]*k,q[1]*k]};
+function landTex(){const cv=document.createElement('canvas'),S=2048;cv.width=S;cv.height=Math.round(S*G.H/G.W);const x=cv.getContext('2d'),k=S/G.W,pt=(la,lo)=>{const q=proj(la,lo);return[q[0]*k,q[1]*k]};
   x.fillStyle='#ecdcb6';x.fillRect(0,0,cv.width,cv.height);
-  const band=(pts,col,w,bl)=>{x.save();try{x.filter='blur('+bl+'px)'}catch(e){}x.strokeStyle=col;x.lineWidth=w;x.lineJoin=x.lineCap='round';x.beginPath();pts.forEach((p,i)=>{const [a,b]=pt(p[0],p[1]);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke();x.restore()};
+  const band=(pts,col,w,bl)=>{w*=S/1024;bl*=S/1024;x.save();try{x.filter='blur('+bl+'px)'}catch(e){}x.strokeStyle=col;x.lineWidth=w;x.lineJoin=x.lineCap='round';x.beginPath();pts.forEach((p,i)=>{const [a,b]=pt(p[0],p[1]);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke();x.restore()};
   band([[21.5,73.7],[19,73.6],[16.5,73.9],[14.5,74.6],[12.5,75.6],[10.8,76.6],[9.5,77.1],[8.4,77.3]],'rgba(126,160,96,.55)',26,10);
   band([[11.5,76.6],[10.2,77.4],[9.6,77.3]],'rgba(110,150,90,.5)',18,8);
   band([[21.5,85.8],[19.5,84],[18.2,82.8],[16.5,80.8],[14.5,79],[13.2,78.6],[11.8,78.3]],'rgba(150,165,105,.35)',20,10);
   band([[34.5,74],[32.5,77],[30.4,79.5],[28.6,83.5],[27.8,87.5],[27.6,91.5],[28.2,95.5]],'rgba(255,255,255,.75)',22,9);
   band([[24.5,77],[23.5,80],[22.5,82.5]],'rgba(160,170,120,.25)',30,14);
   [[[19.9,73.6],[19.2,75.7],[18.9,78.3],[17.9,80.8],[16.9,81.8],[16.4,82.3]],[[17.9,73.7],[16.7,75],[16.4,77.5],[16.1,78.7],[16.6,80.4],[15.9,81.1]],[[12.4,75.7],[12.4,76.7],[12,77.8],[11.1,78.6],[10.9,79.8]],[[13.9,75.6],[15.3,76.5],[15.9,78.2]],[[30.2,78.2],[27.2,79.5],[25.4,81.9],[25.3,85],[24.8,87.9]],[[22.5,81.7],[22.8,77],[21.7,73]]].forEach(r=>band(r,'rgba(70,140,150,.7)',2.2,0));
-  let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<9000;i++){x.fillStyle=rn()>.5?'rgba(120,90,50,.05)':'rgba(255,255,255,.06)';x.fillRect(rn()*cv.width,rn()*cv.height,2+rn()*3,2+rn()*3)}
-  const t=new THREE.CanvasTexture(cv);t.repeat.set(1/G.W,1/G.H);t.offset.set(.5,.5);t.anisotropy=4;return t}
+  
+  const t=new THREE.CanvasTexture(cv);t.repeat.set(1/G.W,1/G.H);t.offset.set(.5,.5);t.anisotropy=renderer?Math.min(8,renderer.capabilities.getMaxAnisotropy()):4;return t}
 const MAT={sea:new THREE.MeshLambertMaterial({color:0x0d3640}),land:new THREE.MeshLambertMaterial({color:0x123e48,side:DS}),top:new THREE.MeshLambertMaterial({color:0xffffff,map:landTex(),side:DS}),side:new THREE.MeshLambertMaterial({color:0xa8946a,side:DS}),grid:new THREE.LineBasicMaterial({color:0x2f7380,transparent:true,opacity:.4}),town:new THREE.MeshBasicMaterial({color:0x9a8c6e}),future:new THREE.LineDashedMaterial({color:0x15211f,dashSize:3,gapSize:3,transparent:true,opacity:.6}),done:new THREE.MeshBasicMaterial({color:0xff5b1f}),glow:new THREE.MeshBasicMaterial({color:0xff5b1f,transparent:true,opacity:.2,depthWrite:false})};
 const sea=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),MAT.sea);sea.rotation.x=-Math.PI/2;scene.add(sea);
 const landG=new THREE.ShapeGeometry(shapesFrom(G.land));landG.rotateX(-Math.PI/2);const landM=new THREE.Mesh(landG,MAT.land);landM.position.y=.6;scene.add(landM);
@@ -761,7 +761,7 @@ const bell=g=>(1-Math.cos(2*Math.PI*g))/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const angD=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const headOf=(dx,dy)=>Math.atan2(dx,-dy); // camera azimuth: 0 looks north
-function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&renderer&&canvas.width){render(true);return}sw=nw;sh=nh;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.25:1.75));renderer.shadowMap.enabled=!phone();renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
+function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&CAM.sized){render(true);return}CAM.sized=true;sw=nw;sh=nh;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.8:2));renderer.shadowMap.enabled=!phone();renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
 const DSTOP=()=>phone()?118:96;
 function overview(){const hh=$('hero').offsetHeight;const r=phone()?{x0:12,x1:sw-12,y0:64,y1:sh-hh-100}:{x0:Math.min(sw*.4,540),x1:sw-32,y0:70,y1:sh-78};const upp=Math.max(G.W/(r.x1-r.x0),G.H/(r.y1-r.y0));return{tx:-((r.x0+r.x1)/2-sw/2)*upp,tz:-((r.y0+r.y1)/2-sh/2)*upp,D:upp*sh/(2*TF),pitch:89,az:0}}
 const drone=()=>MODE==='top';const gta=()=>(MODE==='side'||MODE==='night')&&!EXP.on;const DG=()=>phone()?24:20;
@@ -1065,17 +1065,17 @@ const wp=(mx,my,y)=>new THREE.Vector3(mx-W2,y===undefined?LAND_H:y,my-H2);
 const rings=d=>d.split('M').slice(1).map(sp=>sp.replace(/Z/g,'').split('L').map(p=>p.split(',').map(Number)).filter(p=>p.length===2&&isFinite(p[0])&&isFinite(p[1])));
 function shapesFrom(d){const sp=new THREE.ShapePath();rings(d).forEach(r=>{if(r.length<4)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;r.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});if(y1-y0<14&&x1-x0>60)return;sp.moveTo(r[0][0]-W2,-(r[0][1]-H2));for(let k=1;k<r.length;k++)sp.lineTo(r[k][0]-W2,-(r[k][1]-H2))});return sp.toShapes(false,true)}
 const DS=THREE.DoubleSide;
-function landTex(){const cv=document.createElement('canvas'),S=1024;cv.width=S;cv.height=Math.round(S*G.H/G.W);const x=cv.getContext('2d'),k=S/G.W,pt=(la,lo)=>{const q=proj(la,lo);return[q[0]*k,q[1]*k]};
+function landTex(){const cv=document.createElement('canvas'),S=2048;cv.width=S;cv.height=Math.round(S*G.H/G.W);const x=cv.getContext('2d'),k=S/G.W,pt=(la,lo)=>{const q=proj(la,lo);return[q[0]*k,q[1]*k]};
   x.fillStyle='#ecdcb6';x.fillRect(0,0,cv.width,cv.height);
-  const band=(pts,col,w,bl)=>{x.save();try{x.filter='blur('+bl+'px)'}catch(e){}x.strokeStyle=col;x.lineWidth=w;x.lineJoin=x.lineCap='round';x.beginPath();pts.forEach((p,i)=>{const [a,b]=pt(p[0],p[1]);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke();x.restore()};
+  const band=(pts,col,w,bl)=>{w*=S/1024;bl*=S/1024;x.save();try{x.filter='blur('+bl+'px)'}catch(e){}x.strokeStyle=col;x.lineWidth=w;x.lineJoin=x.lineCap='round';x.beginPath();pts.forEach((p,i)=>{const [a,b]=pt(p[0],p[1]);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke();x.restore()};
   band([[21.5,73.7],[19,73.6],[16.5,73.9],[14.5,74.6],[12.5,75.6],[10.8,76.6],[9.5,77.1],[8.4,77.3]],'rgba(126,160,96,.55)',26,10);
   band([[11.5,76.6],[10.2,77.4],[9.6,77.3]],'rgba(110,150,90,.5)',18,8);
   band([[21.5,85.8],[19.5,84],[18.2,82.8],[16.5,80.8],[14.5,79],[13.2,78.6],[11.8,78.3]],'rgba(150,165,105,.35)',20,10);
   band([[34.5,74],[32.5,77],[30.4,79.5],[28.6,83.5],[27.8,87.5],[27.6,91.5],[28.2,95.5]],'rgba(255,255,255,.75)',22,9);
   band([[24.5,77],[23.5,80],[22.5,82.5]],'rgba(160,170,120,.25)',30,14);
   [[[19.9,73.6],[19.2,75.7],[18.9,78.3],[17.9,80.8],[16.9,81.8],[16.4,82.3]],[[17.9,73.7],[16.7,75],[16.4,77.5],[16.1,78.7],[16.6,80.4],[15.9,81.1]],[[12.4,75.7],[12.4,76.7],[12,77.8],[11.1,78.6],[10.9,79.8]],[[13.9,75.6],[15.3,76.5],[15.9,78.2]],[[30.2,78.2],[27.2,79.5],[25.4,81.9],[25.3,85],[24.8,87.9]],[[22.5,81.7],[22.8,77],[21.7,73]]].forEach(r=>band(r,'rgba(70,140,150,.7)',2.2,0));
-  let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<9000;i++){x.fillStyle=rn()>.5?'rgba(120,90,50,.05)':'rgba(255,255,255,.06)';x.fillRect(rn()*cv.width,rn()*cv.height,2+rn()*3,2+rn()*3)}
-  const t=new THREE.CanvasTexture(cv);t.repeat.set(1/G.W,1/G.H);t.offset.set(.5,.5);t.anisotropy=4;return t}
+  
+  const t=new THREE.CanvasTexture(cv);t.repeat.set(1/G.W,1/G.H);t.offset.set(.5,.5);t.anisotropy=renderer?Math.min(8,renderer.capabilities.getMaxAnisotropy()):4;return t}
 const MAT={sea:new THREE.MeshLambertMaterial({color:0x0d3640}),land:new THREE.MeshLambertMaterial({color:0x123e48,side:DS}),top:new THREE.MeshLambertMaterial({color:0xffffff,map:landTex(),side:DS}),side:new THREE.MeshLambertMaterial({color:0xa8946a,side:DS}),grid:new THREE.LineBasicMaterial({color:0x2f7380,transparent:true,opacity:.4}),town:new THREE.MeshBasicMaterial({color:0x9a8c6e}),future:new THREE.LineDashedMaterial({color:0x15211f,dashSize:3,gapSize:3,transparent:true,opacity:.6}),done:new THREE.MeshBasicMaterial({color:0xff5b1f}),glow:new THREE.MeshBasicMaterial({color:0xff5b1f,transparent:true,opacity:.2,depthWrite:false})};
 const sea=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),MAT.sea);sea.rotation.x=-Math.PI/2;scene.add(sea);
 const landG=new THREE.ShapeGeometry(shapesFrom(G.land));landG.rotateX(-Math.PI/2);const landM=new THREE.Mesh(landG,MAT.land);landM.position.y=.6;scene.add(landM);
@@ -1261,7 +1261,7 @@ const bell=g=>(1-Math.cos(2*Math.PI*g))/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const angD=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const headOf=(dx,dy)=>Math.atan2(dx,-dy); // camera azimuth: 0 looks north
-function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&renderer&&canvas.width){render(true);return}sw=nw;sh=nh;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.25:1.75));renderer.shadowMap.enabled=!phone();renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
+function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&CAM.sized){render(true);return}CAM.sized=true;sw=nw;sh=nh;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.8:2));renderer.shadowMap.enabled=!phone();renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
 const DSTOP=()=>phone()?118:96;
 function overview(){const hh=$('hero').offsetHeight;const r=phone()?{x0:12,x1:sw-12,y0:64,y1:sh-hh-100}:{x0:Math.min(sw*.4,540),x1:sw-32,y0:70,y1:sh-78};const upp=Math.max(G.W/(r.x1-r.x0),G.H/(r.y1-r.y0));return{tx:-((r.x0+r.x1)/2-sw/2)*upp,tz:-((r.y0+r.y1)/2-sh/2)*upp,D:upp*sh/(2*TF),pitch:89,az:0}}
 const drone=()=>MODE==='top';const gta=()=>(MODE==='side'||MODE==='night')&&!EXP.on;const DG=()=>phone()?24:20;
