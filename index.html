@@ -57,20 +57,27 @@ body.night .pin b{box-shadow:0 0 14px rgba(255,197,61,.45)}
 #hint span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 .note{font-size:13px;color:#a9c3c2;margin-top:10px}
-#card{position:fixed;right:var(--sider);top:96px;width:min(380px,34vw);max-height:calc(100svh - 200px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:opacity .35s,transform .35s}
+#card{position:fixed;right:var(--sider);top:92px;width:min(312px,30vw);max-height:calc(100svh - 190px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.32);transition:opacity .35s,transform .35s}
 #card.off{opacity:0;transform:translateY(16px);pointer-events:none}
-#shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px 18px 0 0;aspect-ratio:4/3;background:var(--land2);scrollbar-width:none}
+#shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px 16px 0 0;aspect-ratio:16/9;background:var(--land2);scrollbar-width:none}
 #shots>*{flex:0 0 100%;scroll-snap-align:start;width:100%;height:100%;object-fit:cover;display:block}
-#cbody{padding:16px 20px 20px}
-#cmeta{font:600 13px/1.3 Inter,sans-serif;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
-#cplace{font:900 36px/1.02 Anybody,sans-serif;font-stretch:115%;letter-spacing:-.02em;margin:6px 0 2px}
-#cstate{font-weight:600;color:var(--route)}
-#cnote{margin:10px 0 14px}
-#cnav{display:flex;gap:8px;justify-content:space-between;align-items:center}
-#cnav .btn{background:var(--ink);color:var(--paper)}
+#cbody{padding:12px 16px 14px}
+#cmeta{font:600 12px/1.3 Inter,sans-serif;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+#cmeta span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cmeta span:last-child{white-space:nowrap}
+#cplace{font:900 26px/1.05 Anybody,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:4px 0 1px}
+#cstate{font-weight:600;font-size:14px;color:var(--route)}
+#cnote{margin:6px 0 10px;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#cnav{display:flex;gap:6px;align-items:center}
+#cnav .sp{flex:1}
+#cnav a{font-size:13px;font-weight:600;color:var(--route);text-decoration:none;padding:8px 4px;white-space:nowrap}
+#cnav a:hover{text-decoration:underline}
+#cnav .btn{background:var(--ink);color:var(--paper);min-height:38px;padding:8px 14px;font-size:14px}
+
 #cnav .btn.ghost{background:transparent;color:var(--ink)}
-#shotnav{display:flex;gap:6px}
-#shotnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+#shotnav{display:flex;gap:4px;position:absolute;right:8px;top:8px}
+#shotnav button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px}
+#cwrap{position:relative}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--sea2);border-top:1px solid #1d4a55;padding:10px var(--sider) calc(env(safe-area-inset-bottom,0px) + 12px) var(--side);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
 #when{font:800 22px/1 Anybody,sans-serif;font-stretch:110%;color:var(--gold);white-space:nowrap;min-width:7.5em}
 #when small{display:block;font:500 12px/1.4 Inter,sans-serif;color:#9fbab9;margin-top:4px}
@@ -82,6 +89,20 @@ body.night .pin b{box-shadow:0 0 14px rgba(255,197,61,.45)}
 #tl .d.on{border-color:#fff;background:var(--route)}
 #tl .yr{position:absolute;top:28px;font-size:12px;color:#86a6a6;transform:translateX(-50%);white-space:nowrap}
 #track{height:1000vh}
+#plBtn{min-height:38px;padding:0 14px;font-size:14px;background:var(--gold);color:var(--ink)}
+#tchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#tchips button{border:0;border-radius:999px;padding:8px 12px;min-height:36px;font:600 13px Inter,sans-serif;background:rgba(251,246,234,.14);color:var(--paper);text-align:left}
+#tchips button:hover{background:var(--paper);color:var(--ink)}
+#plist{position:fixed;top:0;left:0;bottom:0;width:min(400px,100%);background:var(--paper);color:var(--ink);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px 32px var(--side);box-shadow:20px 0 50px rgba(0,0,0,.4);z-index:11}
+#plist h2{font:900 28px/1.1 Anybody,sans-serif;font-stretch:110%;margin:0}
+#plSearch{margin:4px 0 6px}
+.trip h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font:800 15px/1.3 Inter,sans-serif;margin:18px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.trip h3 small{font-weight:500;font-size:13px;color:var(--muted);white-space:nowrap}
+.prow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px;color:var(--ink);font:inherit;min-height:48px}
+.prow:hover{background:#f1e8d3}
+.prow b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:12px}
+.prow span small{display:block;color:var(--muted);font-size:13px}
+.prow em{font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);color:var(--ink);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) var(--sider) 32px 22px;box-shadow:-20px 0 50px rgba(0,0,0,.4);z-index:10}
 #drawer h2{font:900 28px/1.1 Anybody,sans-serif;font-stretch:110%;margin:0}
 .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -112,14 +133,22 @@ textarea{min-height:70px;resize:vertical}
 #pickbar button{border:0;background:#fff;color:var(--route);border-radius:999px;padding:6px 12px;font-weight:700}
 body.picking #stage{cursor:crosshair}
 @media(max-width:760px){
+#tchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--sider))}
+#tchips button{flex:0 0 auto}
+#plBtn{padding:0 12px}
+#mode button{padding:0 10px}
 #hero h1{font-size:36px;margin-bottom:10px}
 #stats strong{font-size:22px}
 
-#card{left:var(--side);right:var(--sider);top:auto;bottom:86px;width:auto;max-height:46svh;display:grid;grid-template-columns:38% minmax(0,1fr)}
-#shots{aspect-ratio:auto;border-radius:18px 0 0 18px;min-height:100%}
-#cbody{padding:12px 14px 14px}
-#cplace{font-size:26px}
-#cnote{font-size:14px;margin:6px 0 10px}
+#card{left:var(--side);right:var(--sider);top:auto;bottom:84px;width:auto;max-height:34svh;display:grid;grid-template-columns:92px minmax(0,1fr)}
+#cwrap{height:100%}
+#shots{aspect-ratio:auto;border-radius:16px 0 0 16px;height:100%;min-height:120px}
+#cbody{padding:10px 12px 10px}
+#cplace{font-size:20px}
+#cnote{font-size:13px;margin:4px 0 8px;-webkit-line-clamp:2}
+#shotnav{display:none}
+#gmap{font-size:12px}
+#cnav .btn{min-height:36px;padding:6px 12px;font-size:13px}
 #shotnav{display:none}
 #hero{bottom:96px;right:var(--sider)}
 #bar{gap:12px}
@@ -129,12 +158,13 @@ body.picking #stage{cursor:crosshair}
 </style>
 
 <div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="pins"></div></div><div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<header id="top"><div id="brand"></div><div id="tright"><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
-<section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="hint"><span>↓</span> Scroll to start the ride</div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
-<article id="card" class="off" aria-live="polite"><div id="shots"></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div><button class="btn" id="nextBtn">Next stop ↓</button></div></div></article>
+<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
+<section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
+<article id="card" class="off" aria-live="polite"><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><a id="gmap" target="_blank" rel="noopener">Open in Maps</a></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
 <div id="track"></div>
 <div id="pickbar" hidden>Tap the map where you were <button id="pickCancel">Cancel</button></div>
+<aside id="plist" hidden aria-label="All places"><div class="dh"><h2>All places</h2><button id="plClose" aria-label="Close">×</button></div><p class="muted" id="plSum"></p><input type="search" id="plSearch" placeholder="Search a place, state or trip" autocomplete="off"><div id="plBody"></div></aside>
 <aside id="drawer" hidden>
 <div class="dh"><h2>Your trips</h2><button id="dClose" aria-label="Close">×</button></div>
 <p class="muted" id="dIntro">Add each place you rode to, with dates and a few photos. Stops are ordered by date. Changes stay on this screen until you press Publish.</p>
@@ -306,7 +336,7 @@ function setup(){
   $('stats').innerHTML='';[[new Set(stops.map(s=>s.place)).size,'places'],[states.size,states.size===1?'state':'states'],[Math.round(km*1.25/100)*100,'km, about']].forEach(([n,l])=>{const d=document.createElement('div');d.innerHTML='<strong></strong><span></span>';d.firstChild.textContent=n.toLocaleString('en-IN');d.lastChild.textContent=l;$('stats').appendChild(d)});
   $('samplenote').hidden=!T.sample;
   $('track').style.height=((stops.length+1)*100*SPAN+60)+'svh';
-  buildTimeline();lastIdx=-2;render(true);
+  buildTimeline();renderChips();lastIdx=-2;render(true);
 }
 function hav(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const bez=(s,t)=>{const u=1-t;return[u*u*s.a[0]+2*u*t*s.c[0]+t*t*s.b[0],u*u*s.a[1]+2*u*t*s.c[1]+t*t*s.b[1]]};
@@ -357,7 +387,7 @@ function render(force,dt){
   if(!renderer)return;
   const c=camAt(cur);dt=dt||0;
   const kAz=force||RM||!CAM.init?1:1-Math.exp(-dt/.7);CAM.az+=angD(CAM.az,c.az)*kAz;CAM.init=true;
-  const offR=phone()?0:c.D*.27*(c.idx<0?0:1),offF=phone()&&c.idx>=0?c.D*.22:0;
+  const offR=phone()?0:c.D*.17*(c.idx<0?0:1),offF=phone()&&c.idx>=0?c.D*.14:0;
   const fx=Math.sin(CAM.az),fz=-Math.cos(CAM.az),rx=Math.cos(CAM.az),rz=Math.sin(CAM.az);
   TGT.set(c.tx+rx*offR-fx*offF,LAND_H,c.tz+rz*offR-fz*offF);
   const pr=c.pitch*Math.PI/180,hd=c.D*Math.cos(pr);
@@ -409,12 +439,13 @@ function showCard(i){
   if(s.photos&&s.photos.length){s.photos.forEach(id=>{const im=new Image();im.alt=s.place;im.loading='lazy';im.src=/[\/.]/.test(id)?(/^https:\/\//.test(id)||!/^[a-z]+:/i.test(id)?id:''):'/_blob/'+encodeURIComponent(id);sh_.appendChild(im)})}
   else{const d=document.createElement('div');d.innerHTML=postcard(s.kind,i+3);sh_.appendChild(d.firstChild)}
   sh_.scrollLeft=0;$('shotnav').style.visibility=(s.photos||[]).length>1?'':'hidden';
-  $('nextBtn').textContent=i<stops.length-1?'Next stop ↓':'Back to map ↑';
+  $('nextBtn').textContent=i<stops.length-1?(phone()?'Next →':'Next stop →'):(phone()?'Map ↑':'Back to map ↑');$('prevBtn').disabled=i<=0;$('prevBtn').style.opacity=i<=0?.35:1;$('cdate').textContent=range(s);$('gmap').href='https://www.google.com/maps/search/?api=1&query='+(+s.lat).toFixed(4)+','+(+s.lng).toFixed(4);
 }
 $('shPrev').onclick=()=>$('shots').scrollBy({left:-$('shots').clientWidth,behavior:'smooth'});
 $('shNext').onclick=()=>$('shots').scrollBy({left:$('shots').clientWidth,behavior:'smooth'});
-$('nextBtn').onclick=()=>{const i=lastIdx;if(i>=stops.length-1)scrollTo({top:0,behavior:'smooth'});else goStop(i+1)};
-function goStop(i){if(picking)return;scrollTo({top:(1+i+.1)*innerHeight*SPAN,behavior:RM?'auto':'smooth'})}
+$('nextBtn').onclick=()=>{const i=lastIdx;if(i>=stops.length-1)goTop();else goStop(i+1)};$('prevBtn').onclick=()=>{if(lastIdx>0)goStop(lastIdx-1)};
+function goStop(i){if(picking)return;const tt=1+i+.1,far=Math.abs(tt-cur)>1.6;if(far){cur=Math.max(0,tt-.35);target=cur;CAM.init=false}scrollTo({top:tt*innerHeight*SPAN,behavior:RM||far?'auto':'smooth'});if(far){target=tt;if(!raf)raf=requestAnimationFrame(tick)}}
+function goTop(){if(cur>1.6){cur=.4;target=cur;CAM.init=false}scrollTo({top:0,behavior:RM?'auto':'smooth'});target=0;if(!raf)raf=requestAnimationFrame(tick)}
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();goStop(Math.min(stops.length-1,Math.max(0,lastIdx+1)))}if(e.key==='ArrowLeft'){e.preventDefault();lastIdx<=0?scrollTo({top:0,behavior:'smooth'}):goStop(lastIdx-1)}});
 let raf=0;
 function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;const busy=render(false,dt);if(cur!==target||busy)raf=requestAnimationFrame(tick);else lastT=0}
@@ -447,6 +478,18 @@ $('pickBtn').onclick=()=>{picking=true;$('drawer').hidden=true;$('pickbar').hidd
 $('pickCancel').onclick=e=>{e.stopPropagation();endPick()};
 function endPick(){picking=false;$('pickbar').hidden=true;document.body.classList.remove('picking');$('drawer').hidden=false}
 $('stage').addEventListener('click',e=>{if(!picking)return;const ray=new THREE.Raycaster();ray.setFromCamera({x:e.clientX/sw*2-1,y:-(e.clientY/sh)*2+1},camera);const pt=new THREE.Vector3();if(!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-LAND_H),pt))return;const [la,lo]=unproj(pt.x+W2,pt.z+H2);$('fLat').value=la.toFixed(4);$('fLng').value=lo.toFixed(4);endPick();status('Location set. Check the place name and save the stop.')});
+function tripsOf(){const g=[];stops.forEach((s,i)=>{const t=s.trip||'Trips';let last=g[g.length-1];if(!last||last.name!==t){last={name:t,items:[]};g.push(last)}last.items.push(i)});return g}
+function renderPlaces(){const q=$('plSearch').value.trim().toLowerCase(),b=$('plBody');b.textContent='';let n=0;
+  tripsOf().forEach(g=>{const its=g.items.filter(i=>!q||(stops[i].place+' '+(stops[i].state||'')+' '+g.name).toLowerCase().includes(q));if(!its.length)return;
+    const sec=document.createElement('section');sec.className='trip';const h=document.createElement('h3');h.innerHTML='<span></span><small></small>';h.firstChild.textContent=g.name;h.lastChild.textContent=g.items.length+(g.items.length>1?' stops':' stop');sec.appendChild(h);
+    its.forEach(i=>{const s=stops[i],r=document.createElement('button');r.type='button';r.className='prow';r.innerHTML='<b></b><span><span></span><small></small></span><em></em>';r.querySelector('b').textContent=i+1;r.querySelector('span span').textContent=s.place;r.querySelector('small').textContent=s.state||'';r.querySelector('em').textContent=fmt(pd(s.from)).replace(/ \d{4}$/,'')+' '+String(pd(s.from).getFullYear()).slice(2).replace(/^/,"'");r.onclick=()=>{$('plist').hidden=true;goStop(i)};sec.appendChild(r);n++});b.appendChild(sec)});
+  if(!n)b.innerHTML='<p class="muted">No place matches that search.</p>';
+  $('plSum').textContent=tripsOf().length+' trips · '+new Set(stops.map(s=>s.place)).size+' places. Tap one to fly there.'}
+function renderChips(){const c=$('tchips');c.textContent='';tripsOf().forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g.name;b.onclick=()=>goStop(g.items[0]);c.appendChild(b)})}
+$('plBtn').onclick=()=>{$('plist').hidden=false;$('plSearch').value='';renderPlaces()};
+$('plClose').onclick=()=>{$('plist').hidden=true};
+$('plSearch').addEventListener('input',renderPlaces);
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('plist').hidden=true}});
 $('editBtn').onclick=()=>{$('drawer').hidden=false;listRender();loadForm(null)};
 $('dClose').onclick=()=>{$('drawer').hidden=true;if(dirty)status('')};
 const R='<'+'/script';
