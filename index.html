@@ -210,7 +210,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
 <button class="btn" id="playBtn" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Ride</button>
 <div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button><button type="button" data-m="gta">GTA</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
+<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
 <article id="card" class="off" aria-live="polite"><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><a id="gmap" target="_blank" rel="noopener">Open in Maps</a></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
@@ -450,7 +450,7 @@ const headOf=(dx,dy)=>Math.atan2(dx,-dy); // camera azimuth: 0 looks north
 function layout(){sw=innerWidth;sh=innerHeight;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.75:2));renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
 const DSTOP=()=>phone()?118:96;
 function overview(){const hh=$('hero').offsetHeight;const r=phone()?{x0:12,x1:sw-12,y0:64,y1:sh-hh-100}:{x0:Math.min(sw*.4,540),x1:sw-32,y0:70,y1:sh-78};const upp=Math.max(G.W/(r.x1-r.x0),G.H/(r.y1-r.y0));return{tx:-((r.x0+r.x1)/2-sw/2)*upp,tz:-((r.y0+r.y1)/2-sh/2)*upp,D:upp*sh/(2*TF),pitch:89,az:0}}
-const drone=()=>MODE==='top';const gta=()=>MODE==='gta'&&!EXP.on;const DG=()=>phone()?24:20;
+const drone=()=>MODE==='top';const gta=()=>(MODE==='side'||MODE==='night')&&!EXP.on;const DG=()=>phone()?24:20;
 function arrHead(i){const S=SEG[i-1];if(!S||S.jump)return null;const d=bezD(S,1);return headOf(d[0],d[1])}
 function depHead(i){const S=SEG[i];if(!S||S.jump)return null;const d=bezD(S,0);return headOf(d[0],d[1])}
 function holdHead(i,fr){const a=arrHead(i),d=depHead(i);if(a!=null&&d!=null)return a+angD(a,d)*ease((fr-.35)/.65);return d!=null?d:a!=null?a:stopHead(i)}
@@ -460,15 +460,15 @@ function camAt(t){
   if(!N)return{...ov,idx:-1,seg:-1,f:0,bike:null};
   const G3=gta(),pStop=G3?10:drone()?62:34,D0=G3?DG():DSTOP();
   const ah=(x,y,h,d)=>G3?[x+Math.sin(h)*d,y-Math.cos(h)*d]:[x,y];
-  const st=(i,fr)=>{const h=holdHead(i,fr===undefined?1:fr),a=ah(P[i][0],P[i][1],h,D0*.6);return{tx:a[0]-W2,tz:a[1]-H2,D:D0,pitch:pStop,az:drone()?0:h,gta:G3,bike:{x:P[i][0],y:P[i][1],h,park:1}}};
-  if(t<1){const e=ease(t),s=st(0,0);return{tx:lerp(ov.tx,s.tx,e),tz:lerp(ov.tz,s.tz,e),D:ov.D*Math.pow(s.D/ov.D,e),pitch:lerp(ov.pitch,s.pitch,ease(Math.min(1,t*1.15))),az:s.az*e,idx:t<.6?-1:0,seg:-1,f:0,ov:1-e,bike:t>.55?s.bike:null}}
+  const st=(i,fr)=>{const h=holdHead(i,fr===undefined?1:fr);return{ahead:G3?D0*.6:0,tx:P[i][0]-W2,tz:P[i][1]-H2,D:D0,pitch:pStop,az:drone()?0:h,gta:G3,bike:{x:P[i][0],y:P[i][1],h,park:1}}};
+  if(t<1){const e=ease(t),s=st(0,0);return{tx:lerp(ov.tx,s.tx,e),tz:lerp(ov.tz,s.tz,e),D:ov.D*Math.pow(s.D/ov.D,e),pitch:lerp(ov.pitch,s.pitch,ease(Math.min(1,t*1.15))),az:s.az*e,ahead:s.ahead*e,gta:s.gta,idx:t<.6?-1:0,seg:-1,f:0,ov:1-e,bike:t>.55?s.bike:null}}
   const u=t-1,i=Math.min(Math.floor(u),N-1),f=u-i;
-  if(u>N-1+.5){const ff=ease((u-(N-1)-.5)/1.1),s=st(N-1,0);return{tx:lerp(s.tx,ov.tx,ff),tz:lerp(s.tz,ov.tz,ff),D:s.D*Math.pow(ov.D/s.D,ff),pitch:lerp(s.pitch,ov.pitch,ff),az:s.az*(1-ff),idx:ff<.55?N-1:-1,seg:N-2,f:1,fin:1,ov:ff,bike:ff<.35?s.bike:null}}
+  if(u>N-1+.5){const ff=ease((u-(N-1)-.5)/1.1),s=st(N-1,0);return{tx:lerp(s.tx,ov.tx,ff),tz:lerp(s.tz,ov.tz,ff),D:s.D*Math.pow(ov.D/s.D,ff),pitch:lerp(s.pitch,ov.pitch,ff),az:s.az*(1-ff),ahead:s.ahead*(1-ff),gta:s.gta,idx:ff<.55?N-1:-1,seg:N-2,f:1,fin:1,ov:ff,bike:ff<.35?s.bike:null}}
   if(i>=N-1||f<HOLD)return{...st(i,i>=N-1?0:f/HOLD),idx:i,seg:i-1,f:1};
   const g=ease((f-HOLD)/(1-HOLD)),S=SEG[i],p=bez(S,g),dv=bezD(S,g),h=headOf(dv[0],dv[1]);
-  if(S.jump){const Dj=Math.max(D0*2.5,Math.min(D0*9,S.L*1.5)),bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*Math.pow(Dj/D0,bj),pitch:Math.min(86,pStop+48*bj),az:drone()?0:lerp(stopHead(i),stopHead(i+1),g),idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,bike:g>.78?{x:P[i+1][0],y:P[i+1][1],h:holdHead(i+1,0),park:1}:g<.18?{x:P[i][0],y:P[i][1],h:holdHead(i,1),park:1}:null}}
+  if(S.jump){const Dj=Math.max(D0*2.5,Math.min(D0*9,S.L*1.5)),bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*Math.pow(Dj/D0,bj),pitch:Math.min(86,pStop+48*bj),az:drone()?0:holdHead(i,1)+angD(holdHead(i,1),holdHead(i+1,0))*g,ahead:G3?D0*.6*(1-Math.sin(Math.PI*g)):0,gta:G3,idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,bike:g>.78?{x:P[i+1][0],y:P[i+1][1],h:holdHead(i+1,0),park:1}:g<.18?{x:P[i][0],y:P[i][1],h:holdHead(i,1),park:1}:null}}
   const ph=(i*2.39)%6.283,env=Math.pow(Math.sin(Math.PI*g),.7),orb=RM?0:env*Math.sin(2*Math.PI*g*1.15+ph),tilt=RM?0:env*Math.sin(2*Math.PI*g*1.7+ph*1.3);
-  if(G3){const ao=.6*orb,a=ah(p[0],p[1],h,D0*.6*Math.cos(ao*1.6));return{tx:a[0]-W2,tz:a[1]-H2,D:D0*(1-.12*env),pitch:pStop+5*tilt,az:h+ao,gta:1,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}}
+  if(G3){const ao=.45*orb;return{ahead:D0*.6*Math.cos(ao*1.6),tx:p[0]-W2,tz:p[1]-H2,D:D0*(1-.12*env),pitch:pStop+5*tilt,az:h+ao,gta:1,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}}
   const Dm=Math.max(D0,Math.min(D0*1.7,S.L*1.1)),b=bell(g),D=D0*Math.pow(Dm/D0,b)*(drone()?1:1-.3*env);
   return{tx:p[0]-W2,tz:p[1]-H2,D,pitch:drone()?pStop+14*b:Math.max(12,pStop+4*b+12*tilt),az:drone()?0:h+1.25*orb,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}
 }
@@ -481,11 +481,11 @@ function render(force,dt){
   const kAz=force||RM||!CAM.init||c.explore?1:1-Math.exp(-dt/(c.gta?.45:.7));CAM.az+=angD(CAM.az,c.az)*kAz;CAM.init=true;
   const offR=phone()||c.explore||c.gta?0:c.D*.17*(c.idx<0?0:1),offF=phone()&&c.idx>=0&&!c.explore?c.D*(c.gta?.32:.14):0;
   const fx=Math.sin(CAM.az),fz=-Math.cos(CAM.az),rx=Math.cos(CAM.az),rz=Math.sin(CAM.az);
-  TGT.set(c.tx+rx*offR-fx*offF,LAND_H,c.tz+rz*offR-fz*offF);
+  const ahd=c.ahead||0;TGT.set(c.tx+rx*offR-fx*offF+fx*ahd,LAND_H,c.tz+rz*offR-fz*offF+fz*ahd);
   const pr=c.pitch*Math.PI/180,hd=c.D*Math.cos(pr);
   camera.position.set(TGT.x-fx*hd,LAND_H+c.D*Math.sin(pr),TGT.z-fz*hd);camera.lookAt(TGT);
   const wantFov=c.gta?(c.travel&&Math.abs(target-cur)>.0004?62:56):FOV;CAM.fov=CAM.fov||FOV;CAM.fov+=(wantFov-CAM.fov)*(force?1:1-Math.exp(-(dt||.016)/.4));if(Math.abs(camera.fov-CAM.fov)>.01){camera.fov=CAM.fov;camera.updateProjectionMatrix()}
-  const sky=MODE==='gta'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex())}
+  const sky=MODE==='side'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex())}
   scene.fog.near=c.D*(sky?4:1.5);scene.fog.far=c.D*(c.pitch>80?20:sky?22:5.5);
   ensureTubes(c.gta?BIKE_BASE*c.D/DSTOP()*.16:Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
   for(let k=0;k<TUBES.length;k++)setDone(k,c.travel?(k<c.seg?1:k===c.seg?c.f:0):(k<c.seg+1?1:0));
@@ -511,7 +511,7 @@ function render(force,dt){
   CLOUD.forEach((q,k)=>{const el=$('clouds').children[k];el.style.opacity=(cl*q[3]).toFixed(3);if(cl>0){const x=((q[0]*span-c.tx*ppu*q[2])%span+span)%span-450,y=((q[1]*(sh+400)-c.tz*ppu*q[2])%(sh+400)+(sh+400))%(sh+400)-200;el.style.transform='translate('+x+'px,'+y+'px) scale('+(.7+q[2])+')'}});
   // pins
   const zoomed=c.D<DSTOP()*1.7;
-  pins.forEach((p,i)=>{const up=bk&&!c.travel&&i===c.idx?BS*2.4:.4;const [x,y,z]=project(P[i][0]-W2,LAND_H+up,P[i][1]-H2);if(z>1||x<-80||x>sw+80||y<-80||y>sh+80){p.style.visibility='hidden';return}p.style.visibility='';p.style.transform='translate('+(x-13)+'px,'+(y-30)+'px)';const vis=c.idx,hm=stops[i].home&&stops[vis]&&stops[vis].home;p.classList.toggle('on',i===vis||!!hm);p.classList.toggle('done',vis>=0&&i<vis);p.classList.toggle('lab',zoomed&&(!phone()||Math.abs(i-vis)<=1))});
+  pins.forEach((p,i)=>{const up=bk&&!c.travel&&i===c.idx?BS*2.4:.4;const [x,y,z]=project(P[i][0]-W2,LAND_H+up,P[i][1]-H2);const far=c.gta&&Math.hypot(P[i][0]-W2-camera.position.x,P[i][1]-H2-camera.position.z)>c.D*11;if(far||z>1||x<-80||x>sw+80||y<-80||y>sh+80){p.style.visibility='hidden';return}p.style.visibility='';p.style.transform='translate('+(x-13)+'px,'+(y-30)+'px)';const vis=c.idx,hm=stops[i].home&&stops[vis]&&stops[vis].home;p.classList.toggle('on',i===vis||!!hm);p.classList.toggle('done',vis>=0&&i<vis);p.classList.toggle('lab',zoomed&&(!phone()||Math.abs(i-vis)<=1))});
   placeLabels(c);
   // hero & card
   if(c.explore){$('zTilt').textContent=c.pitch>60?'3D':'2D'}
@@ -640,7 +640,7 @@ $('editBtn').onclick=()=>{$('drawer').hidden=false;listRender();loadForm(null)};
 $('dClose').onclick=()=>{$('drawer').hidden=true;if(dirty)status('')};
 const R='<'+'/script';
 function applyLook(){const n=MODE==='night',bg=n?0x03090c:0x082730;BGC.setHex(bg);CAM.sky=null;scene.background=BGC;scene.fog.color.setHex(bg);MAT.sea.color.setHex(n?0x061419:0x0d3640);MAT.land.color.setHex(n?0x0a1519:0x1a4a54);MAT.top.color.setHex(n?0x2a3a3e:0xffffff);MAT.side.color.setHex(n?0x10191c:0xa8946a);MAT.town.color.setHex(n?0xffd36b:0x9a8c6e);MAT.grid.color.setHex(n?0x16343b:0x2f7380);MAT.future.color.setHex(n?0x9fb7b4:0x15211f);MAT.glow.opacity=n?.45:.2;hemi.intensity=n?.22:.62;hemi.color.setHex(n?0x8fb3ff:0xfff4e0);sun.intensity=n?.12:.5;BIKE.spot.intensity=n?2.4:0;BIKE.cone.visible=n}
-function setMode(m){MODE=['side','top','night','gta'].includes(m)?m:'side';document.body.classList.toggle('gta',MODE==='gta');T.rider=MODE;try{localStorage.setItem('rmode',MODE)}catch(e){}document.body.classList.toggle('night',MODE==='night');document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===MODE)));applyLook();CAM.init=false;render(true)}
+function setMode(m){MODE=m==='gta'?'side':['side','top','night'].includes(m)?m:'side';document.body.classList.toggle('gta',MODE!=='top');T.rider=MODE;try{localStorage.setItem('rmode',MODE)}catch(e){}document.body.classList.toggle('night',MODE==='night');document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===MODE)));applyLook();CAM.init=false;render(true)}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 function docHTML(){
   const raw=$('src').textContent.split('<\\/script').join(R);
