@@ -23,6 +23,8 @@ button{font:inherit;cursor:pointer}
 .lbl.t1{font-size:14px;font-weight:700;color:#1d2624}
 .lbl.t1 i{width:7px;height:7px;background:#1d2624}
 .lbl.t3{font-size:11px;font-weight:500;color:#55605c}
+.lbl.t4{font-size:10.5px;font-weight:500;color:#66706c}
+.lbl.t4 i{width:4px;height:4px}
 .lbl.st{font:italic 600 13px/1 Inter,sans-serif;letter-spacing:.06em;color:#8a6a3c}
 body.night .lbl{color:#d6e6e3;text-shadow:0 0 3px #03090c,0 0 3px #03090c,0 0 2px #03090c}
 body.night .lbl i{background:#ffd36b;box-shadow:none}
@@ -180,6 +182,9 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 #cbody{padding:10px 12px 10px}
 #cplace{font-size:20px}
 #cnote{font-size:13px;margin:4px 0 8px;-webkit-line-clamp:2}
+#cmeta{flex-direction:column;gap:1px}
+#cmeta span:first-child{max-width:100%}
+#cnav .btn{white-space:nowrap}
 #shotnav{display:none}
 #gmap{font-size:12px}
 #cnav .btn{min-height:36px;padding:6px 12px;font-size:13px}
@@ -199,7 +204,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
 <div id="track"></div>
 <div id="pickbar" hidden>Tap the map where you were <button id="pickCancel">Cancel</button></div>
-<aside id="plist" hidden aria-label="All places"><div class="dh"><h2>All places</h2><button id="plClose" aria-label="Close">×</button></div><p class="muted" id="plSum"></p><input type="search" id="plSearch" placeholder="Search a place, state or trip" autocomplete="off"><div id="plBody"></div></aside>
+<aside id="plist" hidden aria-label="All places"><div class="dh"><h2>All places</h2><button id="plClose" aria-label="Close">×</button></div><p class="muted" id="plSum"></p><input type="search" id="plSearch" placeholder="Search a place, state or trip" autocomplete="off"><div id="plBody"></div><p class="muted" style="margin-top:18px;font-size:12px">Map place names: GeoNames (CC BY 4.0) and Natural Earth.</p></aside>
 <aside id="drawer" hidden>
 <div class="dh"><h2>Your trips</h2><button id="dClose" aria-label="Close">×</button></div>
 <p class="muted" id="dIntro">Add each place you rode to, with dates and a few photos. Stops are ordered by date. Changes stay on this screen until you press Publish.</p>
@@ -224,6 +229,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 </aside>
 <script type="application/json" id="trips">%%DATA%%</script>
 <script type="application/json" id="geo">%%GEO%%</script>
+<script type="application/json" id="towns">%%TOWNS%%</script>
 %%SRC%%
 <script>{try{const g=JSON.parse(document.getElementById('geo').textContent),st=document.getElementById('stage'),d=document.createElement('div');d.id='ph';d.innerHTML='<svg viewBox="0 0 '+g.W+' '+g.H+'" preserveAspectRatio="xMidYMid meet"><path d="'+g.land+'" fill="#1a4a54"/><path d="'+g.india+'" fill="#efe2c4" stroke="#fbf3dd" stroke-width="1.5"/></svg><p>Loading the 3D map…</p>';st.appendChild(d)}catch(e){}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -357,16 +363,21 @@ let stops=[],P=[],SEG=[],pins=[],RN=[],RC=0,LBL=[];
 const STATES=[["Andhra Pradesh",15.6,79.6],["Telangana",17.9,79.2],["Karnataka",14.6,75.9],["Kerala",10.3,76.6],["Tamil Nadu",11.1,78.5],["Maharashtra",19.5,76.2],["Goa",15.35,74.08],["Odisha",20.5,84.4],["Chhattisgarh",21.3,82.0],["Madhya Pradesh",23.5,78.3],["Gujarat",22.6,71.6],["Rajasthan",26.6,73.8],["Uttar Pradesh",27.0,80.6],["Bihar",25.7,85.7],["Jharkhand",23.6,85.4],["West Bengal",23.6,87.9],["Uttarakhand",30.1,79.2],["Himachal Pradesh",31.9,77.2],["Punjab",30.9,75.4],["Haryana",29.1,76.1],["Jammu & Kashmir",33.6,75.1],["Ladakh",34.3,77.6],["Assam",26.3,92.8],["Meghalaya",25.5,91.3],["Arunachal Pradesh",28.0,94.5],["Nagaland",26.1,94.4],["Manipur",24.7,93.9],["Mizoram",23.3,92.8],["Tripura",23.8,91.7],["Sikkim",27.6,88.5]];
 const CITIES1=[["New Delhi",28.61,77.21],["Mumbai",19.08,72.88],["Kolkata",22.57,88.36],["Chennai",13.08,80.27],["Bengaluru",12.97,77.59],["Hyderabad",17.385,78.487],["Ahmedabad",23.03,72.58],["Pune",18.52,73.86],["Jaipur",26.91,75.79],["Lucknow",26.85,80.95]];
 const CITIES2=[["Visakhapatnam",17.69,83.22],["Vijayawada",16.51,80.65],["Kochi",9.93,76.27],["Thiruvananthapuram",8.52,76.94],["Coimbatore",11.02,76.96],["Madurai",9.93,78.12],["Mysuru",12.3,76.64],["Mangaluru",12.91,74.86],["Hubballi",15.36,75.12],["Nagpur",21.15,79.09],["Bhopal",23.26,77.41],["Indore",22.72,75.86],["Surat",21.17,72.83],["Patna",25.59,85.14],["Bhubaneswar",20.3,85.82],["Guwahati",26.14,91.74],["Chandigarh",30.73,76.78],["Dehradun",30.32,78.03],["Varanasi",25.32,82.97],["Nashik",20.0,73.79],["Chhatrapati Sambhajinagar",19.88,75.34],["Raipur",21.25,81.63],["Ranchi",23.34,85.31],["Srinagar",34.08,74.8],["Kurnool",15.83,78.04],["Nellore",14.44,79.99],["Belagavi",15.85,74.5],["Kozhikode",11.26,75.78],["Salem",11.66,78.15],["Tiruchirappalli",10.79,78.7],["Davanagere",14.46,75.92],["Kalaburagi",17.33,76.83],["Solapur",17.66,75.91],["Kolhapur",16.7,74.24],["Rajahmundry",17.0,81.8],["Guntur",16.31,80.44],["Anantapur",14.68,77.6],["Kadapa",14.47,78.82],["Ballari",15.14,76.92],["Karimnagar",18.44,79.13],["Nizamabad",18.67,78.09],["Khammam",17.25,80.15],["Tirupati",13.63,79.42],["Warangal",17.97,79.59],["Panaji",15.49,73.83],["Thrissur",10.52,76.21],["Kannur",11.87,75.37],["Hosur",12.74,77.83],["Vellore",12.92,79.13],["Tumakuru",13.34,77.1]];
+let TOWNS=[];try{TOWNS=JSON.parse($('towns').textContent)}catch(e){}
 function buildLabels(){const box=$('labels');box.textContent='';LBL=[];const seen=new Set(stops.map(s=>s.place.toLowerCase()));
-  const add=(n,la,lo,t)=>{if(t!=='st'&&seen.has(n.toLowerCase()))return;const [x,y]=proj(la,lo),e=document.createElement('div');e.className='lbl '+t;if(t!=='st')e.appendChild(document.createElement('i'));e.appendChild(document.createTextNode(n));e.style.visibility='hidden';box.appendChild(e);seen.add(n.toLowerCase());LBL.push({e,x:x-W2,z:y-H2,t,w:n.length*(t==='t1'?8:t==='st'?8.2:6.6)+14,h:t==='t1'?18:16})};
-  CITIES1.forEach(c=>add(c[0],c[1],c[2],'t1'));STATES.forEach(c=>add(c[0],c[1],c[2],'st'));CITIES2.forEach(c=>add(c[0],c[1],c[2],'t2'));PLACES.forEach(c=>add(c[0],c[2],c[3],'t3'))}
+  const add=(n,la,lo,t)=>{const k=n.toLowerCase();if(seen.has(k))return;seen.add(k);const [x,y]=proj(la,lo);LBL.push({n,x:x-W2,z:y-H2,t,e:null,w:n.length*(t==='t1'?8:t==='st'?8.2:t==='t4'?6:6.6)+14,h:t==='t1'?18:16})};
+  TOWNS.filter(c=>c[3]===1).forEach(c=>add(c[0],c[1],c[2],'t1'));STATES.forEach(c=>add(c[0],c[1],c[2],'st'));
+  TOWNS.filter(c=>c[3]===2).forEach(c=>add(c[0],c[1],c[2],'t2'));PLACES.forEach(c=>add(c[0],c[2],c[3],'t3'));
+  TOWNS.filter(c=>c[3]===3).forEach(c=>add(c[0],c[1],c[2],'t3'));TOWNS.filter(c=>c[3]===4).forEach(c=>add(c[0],c[1],c[2],'t4'))}
+function lblEl(L){if(L.e)return L.e;const e=document.createElement('div');e.className='lbl '+L.t;if(L.t!=='st')e.appendChild(document.createElement('i'));e.appendChild(document.createTextNode(L.n));$('labels').appendChild(e);L.e=e;return e}
 function placeLabels(c){const occ=[];const hit=(a)=>occ.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
   pins.forEach(p=>{if(p.style.visibility==='hidden'||p.style.display==='none')return;const m=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(p.style.transform);if(m){const x=+m[1],y=+m[2];occ.push([x-4,y-4,x+30+(p.classList.contains('lab')?p.querySelector('i').textContent.length*7.5:0),y+(p.classList.contains('lab')?54:32)])}});
-  const D=c.D,d0=DSTOP(),ovD=overview().D,far=scene.fog.far*.75;
-  LBL.forEach(L=>{let ok=L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:D<d0*2.3;
+  const D=c.D,d0=DSTOP(),ovD=overview().D,far=scene.fog.far*.75,cx=camera.position.x,cz=camera.position.z,rad=Math.min(far,D*4.5+40);let shown=0;
+  LBL.forEach(L=>{let ok=shown<160&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
+    if(ok&&(Math.abs(L.x-TGT.x)>rad*1.6||Math.abs(L.z-TGT.z)>rad*1.6))ok=false;
     if(ok){V.set(L.x,LAND_H+.3,L.z);if(V.distanceTo(camera.position)>far)ok=false}
-    if(ok){V.project(camera);if(V.z>1)ok=false;else{const x=(V.x+1)/2*sw,y=(1-V.y)/2*sh,r=L.t==='st'?[x-L.w/2,y-L.h/2,x+L.w/2,y+L.h/2]:[x-4,y-L.h/2,x+L.w,y+L.h/2];if(r[2]<0||r[0]>sw||r[3]<60||r[1]>sh-70||hit(r))ok=false;else{occ.push(r);L.e.style.transform='translate('+r[0].toFixed(1)+'px,'+r[1].toFixed(1)+'px)'}}}
-    L.e.style.visibility=ok?'':'hidden'})}
+    if(ok){V.project(camera);if(V.z>1)ok=false;else{const x=(V.x+1)/2*sw,y=(1-V.y)/2*sh,r=L.t==='st'?[x-L.w/2,y-L.h/2,x+L.w/2,y+L.h/2]:[x-4,y-L.h/2,x+L.w,y+L.h/2];if(r[2]<0||r[0]>sw||r[3]<60||r[1]>sh-70||hit(r))ok=false;else{occ.push(r);shown++;lblEl(L).style.transform='translate('+r[0].toFixed(1)+'px,'+r[1].toFixed(1)+'px)'}}}
+    if(L.e)L.e.style.visibility=ok?'':'hidden'})}
 const CLOUD=[[.1,.2,.55,.9],[.45,.7,.75,.8],[.8,.35,.6,.85],[.25,.9,.9,.7],[.65,.05,.8,.75]];let CUM=[0];
 function setup(){
   const real=T.stops.slice().sort((a,b)=>pd(a.from)-pd(b.from));stops=[];
@@ -498,7 +509,7 @@ function showCard(i){
   if(s.photos&&s.photos.length){s.photos.forEach(id=>{const im=new Image();im.alt=s.place;im.loading='lazy';im.src=/[\/.]/.test(id)?(/^https:\/\//.test(id)||!/^[a-z]+:/i.test(id)?id:''):'/_blob/'+encodeURIComponent(id);sh_.appendChild(im)})}
   else{const d=document.createElement('div');d.innerHTML=postcard(s.kind,i+3);sh_.appendChild(d.firstChild)}
   sh_.scrollLeft=0;$('shotnav').style.visibility=(s.photos||[]).length>1?'':'hidden';
-  $('nextBtn').textContent=i<stops.length-1?(phone()?'Next →':'Next stop →'):(phone()?'Map ↑':'Back to map ↑');$('prevBtn').disabled=i<=0;$('prevBtn').style.opacity=i<=0?.35:1;$('cdate').textContent=range(s);$('gmap').href='https://www.google.com/maps/search/?api=1&query='+(+s.lat).toFixed(4)+','+(+s.lng).toFixed(4);
+  $('nextBtn').textContent=i<stops.length-1?(phone()?'Next →':'Next stop →'):(phone()?'Map ↑':'Back to map ↑');$('prevBtn').disabled=i<=0;$('prevBtn').style.opacity=i<=0?.35:1;$('cdate').textContent=range(s);$('gmap').textContent=phone()?'Maps ↗':'Open in Maps';$('gmap').href='https://www.google.com/maps/search/?api=1&query='+(+s.lat).toFixed(4)+','+(+s.lng).toFixed(4);
 }
 $('shPrev').onclick=()=>$('shots').scrollBy({left:-$('shots').clientWidth,behavior:'smooth'});
 $('shNext').onclick=()=>$('shots').scrollBy({left:$('shots').clientWidth,behavior:'smooth'});
@@ -595,7 +606,7 @@ document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dat
 function docHTML(){
   const raw=$('src').textContent.split('<\\/script').join(R);
   const data=JSON.stringify(T).replace(/</g,'\\u003c');
-  const main=raw.replace('%%'+'DATA%%',()=>data).replace('%%'+'GEO%%',()=>$('geo').textContent).replace('%%'+'SRC%%',()=>'<script type="text/plain" id="src">'+raw.split(R).join('<\\/script')+R+'>');
+  const main=raw.replace('%%'+'DATA%%',()=>data).replace('%%'+'GEO%%',()=>$('geo').textContent).replace('%%'+'TOWNS%%',()=>$('towns').textContent).replace('%%'+'SRC%%',()=>'<script type="text/plain" id="src">'+raw.split(R).join('<\\/script')+R+'>');
   return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'+main+'</body></html>';
 }
 $('publish').onclick=async()=>{if(!art){status('Publishing is not available in this view.');return}if(!dirty){status('Nothing new to publish.');return}status('Publishing…');$('publish').disabled=true;
