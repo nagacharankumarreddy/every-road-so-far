@@ -27,8 +27,8 @@ body.gta .lb{display:none}
 .lbl.t4{font-size:10.5px;font-weight:500;color:#66706c}
 .lbl.t4 i{width:4px;height:4px}
 .lbl.st{font:italic 600 13px/1 Inter,sans-serif;letter-spacing:.06em;color:#8a6a3c}
-body.night .lbl{color:#d6e6e3;text-shadow:0 0 3px #03090c,0 0 3px #03090c,0 0 2px #03090c}
-body.night .lbl i{background:#ffd36b;box-shadow:none}
+body.night .lbl,body.dusk .lbl{color:#d6e6e3;text-shadow:0 0 3px #03090c,0 0 3px #03090c,0 0 2px #03090c}
+body.night .lbl i,body.dusk .lbl i{background:#ffd36b;box-shadow:none}
 body.night .lbl.st{color:#9fb7b4}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ph{position:absolute;inset:70px 32px 78px max(40vw,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .6s;pointer-events:none}
@@ -81,6 +81,9 @@ body.night .pin b{box-shadow:0 0 14px rgba(255,197,61,.45)}
 #hero{position:fixed;left:var(--side);bottom:110px;max-width:460px;transition:opacity .4s,transform .4s}
 #hero h1{font:900 clamp(40px,6vw,64px)/1.02 Anybody,Inter,sans-serif;font-stretch:118%;letter-spacing:-.02em;margin:0 0 14px;color:var(--paper);text-shadow:0 2px 24px rgba(0,0,0,.5)}
 #stats{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 16px}
+#wrapStats{display:flex;gap:22px;flex-wrap:wrap;margin:-4px 0 16px;padding-top:12px;border-top:1px solid rgba(251,246,234,.18)}
+#wrapStats div{font:500 13px/1.25 Inter,sans-serif;color:#b8d0cf;max-width:220px}
+#wrapStats strong{display:block;font:800 24px/1.1 Anybody,sans-serif;font-stretch:110%;color:#fbf6ea}
 #stats div{font:500 13px/1.2 Inter,sans-serif;color:#b8d0cf}
 #stats strong{display:block;font:800 28px/1.1 Anybody,sans-serif;font-stretch:110%;color:var(--gold)}
 #hint{display:flex;align-items:center;gap:10px;font-weight:600}
@@ -119,6 +122,10 @@ body.night .pin b{box-shadow:0 0 14px rgba(255,197,61,.45)}
 #tl .d.on{border-color:#fff;background:var(--route)}
 #tl .yr{position:absolute;top:28px;font-size:12px;color:#86a6a6;transform:translateX(-50%);white-space:nowrap}
 #track{height:1000vh}
+#sndBtn{min-height:38px;width:38px;padding:0;display:grid;place-items:center;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(251,246,234,.5)}
+#sndBtn[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#sndBtn[aria-pressed=true] #sndX{display:none}
+#sndBtn[aria-pressed=true] #sndWave{opacity:1}
 #expBtn{min-height:38px;padding:0 14px;font-size:14px;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(251,246,234,.5)}
 body.exploring #expBtn{background:var(--route);color:#fff;box-shadow:none}
 body.exploring{overflow:hidden}
@@ -219,8 +226,8 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <div id="recBar" hidden><i></i><span id="recTime">Recording 0:00</span><button type="button" id="recStop">Stop</button></div>
 <button class="btn" id="playBtn" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Ride</button>
 <div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
-<section id="hero"><h1 id="htitle"></h1><div id="stats"></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><button class="btn" id="recBtn" type="button"><i></i> Record video</button><div id="years" role="group" aria-label="Show trips by year"></div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
+<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="currentColor"/><path id="sndWave" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".35"/><path id="sndX" d="M13.5 7.5l4 5M17.5 7.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
+<section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="wrapStats" hidden></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><button class="btn" id="recBtn" type="button"><i></i> Record video</button><div id="years" role="group" aria-label="Show trips by year"></div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
 <article id="card" class="off" aria-live="polite"><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><a id="gmap" target="_blank" rel="noopener">Open in Maps</a></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
 <div id="track"></div>
@@ -418,6 +425,15 @@ function sBoulder(r,t){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0
 function sTemple(s,col){const g=new THREE.Group();box(2.6*s,.8*s,2.6*s,col,0,.4*s,0,g);for(let k=0;k<5;k++){const w=(2.1-k*.35)*s;box(w,.45*s,w,col,0,(1+k*.45)*s,0,g)}const k=new THREE.Mesh(new THREE.SphereGeometry(.18*s,10,8),mat(0xffc53d));k.position.y=3.35*s;g.add(k);return g}
 function sFalls(){const g=new THREE.Group();box(5,6,2.5,0x5f6f60,0,3,0,g);const w=new THREE.Mesh(new THREE.PlaneGeometry(1.4,5.6),new THREE.MeshBasicMaterial({color:0xeaf7fb,transparent:true,opacity:.9,side:DS}));w.position.set(0,2.9,1.27);g.add(w);const pool=new THREE.Mesh(new THREE.CircleGeometry(2.2,24),new THREE.MeshLambertMaterial({color:0x4fa3b8}));pool.rotation.x=-Math.PI/2;pool.position.set(0,.06,2.6);g.add(pool);return g}
 function sBoat(){const g=new THREE.Group();box(2.6,.4,.8,0x5a3a22,0,.2,0,g);const r=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,1.6,10,1,true,0,Math.PI),mat(0xd9b77a));r.rotation.set(0,0,Math.PI/2);r.rotation.x=Math.PI/2;r.position.y=.4;g.add(r);return g}
+const SKYCV=SKY.image,SKYX=SKYCV.getContext('2d');
+const HK=[[0,'#0a1430','#1d2a46',.12],[4.8,'#14204a','#3a3a62',.2],[6,'#4f78b0','#f0a878',.55],[7.5,'#5f9fcf','#ecd3ae',.85],[10,'#5f9fcf','#e3dccb',1],[16,'#5f9fcf','#e3dccb',1],[17.6,'#5a86b8','#f2c08a',.8],[18.6,'#3c4f86','#f08f6a',.5],[19.6,'#17224a','#5a4468',.22],[21,'#0a1430','#1d2a46',.12],[24,'#0a1430','#1d2a46',.12]];
+const lc=(a,b,t)=>{const A=new THREE.Color(a),B=new THREE.Color(b);return A.lerp(B,t)};
+function hourAt(c){const N=stops.length;if(c.fin)return 11+(HRS[N-1]-11)*(1-(c.ov||0));if(c.idx<0)return HRS[0];if(c.travel&&SEG[c.seg]){let a=HRS[c.seg],b=HRS[c.seg+1];if(b<a&&a-b>6)b+=24;return (a+(b-a)*c.f)%24}return HRS[Math.max(0,Math.min(N-1,c.idx))]}
+function applyHour(hr,sky){let k=0;while(k<HK.length-2&&HK[k+1][0]<=hr)k++;const A=HK[k],B=HK[k+1],t=Math.max(0,Math.min(1,(hr-A[0])/(B[0]-A[0]))),top=lc(A[1],B[1],t),hor=lc(A[2],B[2],t),L=A[3]+(B[3]-A[3])*t;
+  const g=SKYX.createLinearGradient(0,0,0,256);g.addColorStop(0,'#'+top.getHexString());g.addColorStop(.6,'#'+top.clone().lerp(hor,.55).getHexString());g.addColorStop(1,'#'+hor.getHexString());SKYX.fillStyle=g;SKYX.fillRect(0,0,4,256);SKY.needsUpdate=true;
+  if(sky)scene.fog.color.copy(hor);hemi.intensity=.16+.5*L;hemi.color.copy(lc('#8fb3ff','#fff4e0',L));sun.intensity=.06+.5*L;sun.color.copy(lc('#ff9a5a','#fff2dc',Math.min(1,L*1.4)));
+  const v=.32+.68*L;MAT.top.color.setRGB(v,v*(.96+.04*L),v*(.92+.08*L));MAT.sea.color.copy(lc('#061419','#0d3640',L));
+  const night=L<.4;BIKE.spot.intensity=night?2.2:0;BIKE.cone.visible=night;MAT.town.color.setHex(night?0xffd36b:0x9a8c6e);document.body.classList.toggle('dusk',night)}
 const PLANE=makePlane();scene.add(PLANE.root);PLANE.root.visible=false;
 const BIKE=makeBike();scene.add(BIKE.root);BIKE.root.visible=false;
 const DUST=[],DG3=new THREE.SphereGeometry(.18,8,6);for(let k=0;k<48;k++){const m=new THREE.Mesh(DG3,new THREE.MeshBasicMaterial({color:0xd8c39a,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);DUST.push(m)}
@@ -429,7 +445,7 @@ function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*38;while(dustAcc>1){
   return DUST.some(m=>m.visible)||SMOKE.some(m=>m.visible)}
 const BIKE_BASE=4.6;
 
-let stops=[],P=[],SEG=[],pins=[],RN=[],RC=0,LBL=[],YEAR='all',YEARS=[];
+let HRS=[],WRAP=null,stops=[],P=[],SEG=[],pins=[],RN=[],RC=0,LBL=[],YEAR='all',YEARS=[];
 {const h=(location.hash||'').replace('#','');if(/^\d{4}$/.test(h))YEAR=h}
 function renderYears(){const y=$('years');if(!y)return;y.textContent='';if(YEARS.length<2)return;['all'].concat(YEARS).forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v==='all'?'All years':v;b.setAttribute('aria-pressed',String(v===YEAR));b.onclick=()=>setYear(v);y.appendChild(b)})}
 function setYear(v){if(v===YEAR)return;YEAR=v;try{history.replaceState(null,'',v==='all'?location.pathname+location.search:'#'+v)}catch(e){}if(typeof stopPlay==='function')stopPlay();scrollTo(0,0);cur=target=0;CAM.init=false;setup()}
@@ -459,11 +475,14 @@ function setup(){
   const real=YEAR==='all'?all:all.filter(x=>TY[x.trip||x.place]===YEAR);stops=[];
   const H=T.home&&isFinite(+T.home.lat)?T.home:null;
   for(let k=0;k<real.length;){let j=k;while(j+1<real.length&&(real[j+1].trip||'')===(real[k].trip||''))j++;const g=real.slice(k,j+1),last=g[g.length-1];
-    if(H)stops.push({home:1,id:'home-s'+k,trip:g[0].trip,place:H.place||'Home',state:H.state||'',lat:+H.lat,lng:+H.lng,from:g[0].from,to:g[0].from,kind:'city',note:'Home base. '+(g[0].arrive?'Off to the '+g[0].arrive+'.':'Kickstand up, the ride starts here.'),photos:[]});
+    const HT=(H&&H.times&&H.times[g[0].trip])||[];
+    if(H)stops.push({home:1,time:HT[0]||undefined,id:'home-s'+k,trip:g[0].trip,place:H.place||'Home',state:H.state||'',lat:+H.lat,lng:+H.lng,from:g[0].from,to:g[0].from,kind:'city',note:'Home base. '+(g[0].arrive?'Off to the '+g[0].arrive+'.':'Kickstand up, the ride starts here.'),photos:[]});
     g.forEach(x=>stops.push(x));
-    if(H)stops.push({home:1,id:'home-e'+k,trip:g[0].trip,place:H.place||'Home',state:H.state||'',lat:+H.lat,lng:+H.lng,from:last.to||last.from,to:last.to||last.from,kind:'city',arrive:g[0].arrive,note:'Back home after '+(g[0].trip||'the trip')+'.',photos:[]});
+    if(H)stops.push({home:1,time:HT[1]||undefined,id:'home-e'+k,trip:g[0].trip,place:H.place||'Home',state:H.state||'',lat:+H.lat,lng:+H.lng,from:last.to||last.from,to:last.to||last.from,kind:'city',arrive:g[0].arrive,note:'Back home after '+(g[0].trip||'the trip')+'.',photos:[]});
     k=j+1}
   RN=[];let rn=0;stops.forEach((x,i)=>{RN[i]=x.home?0:++rn});RC=rn;
+  HRS=[];let lastH=null,lastT=null;stops.forEach((x,i)=>{if(x.trip!==lastT){lastT=x.trip;lastH=null}const m=/^(\d{1,2}):(\d{2})/.exec(x.time||'');if(m)lastH=+m[1]+(+m[2])/60;HRS[i]=lastH});
+  for(let i=stops.length-1,nx=null,tt=null;i>=0;i--){if(stops[i].trip!==tt){tt=stops[i].trip;nx=null}if(HRS[i]==null)HRS[i]=nx;else nx=HRS[i]}HRS=HRS.map(v=>v==null?11:v);
   P=stops.map(s=>proj(+s.lat,+s.lng));
   SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(i%2?1:-1)*.18;SEG.push({a,b,c:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,mode:stops[i+1].arrive||'',next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
   buildRoute();buildLabels();buildScenery();
@@ -478,6 +497,9 @@ function setup(){
   $('brand').innerHTML='<span></span><small></small>';$('brand').firstChild.textContent=T.handle||'';$('brand').lastChild.textContent=yrs.length?(yrs[0]===yrs[1]?yrs[0]:yrs[0]+'–'+yrs[1]):'';
   $('stats').innerHTML='';[[new Set(real.map(s=>s.place)).size,'places'],[states.size,states.size===1?'state':'states'],[Math.round(km*1.25/100)*100,'km, about']].forEach(([n,l])=>{const d=document.createElement('div');d.innerHTML='<strong></strong><span></span>';d.firstChild.textContent=n.toLocaleString('en-IN');d.lastChild.textContent=l;$('stats').appendChild(d)});
   $('samplenote').hidden=!T.sample;
+  {const trips=new Map();real.forEach(x=>{const k=x.trip||x.place;if(!trips.has(k))trips.set(k,[]);trips.get(k).push(x)});let days=0;trips.forEach(a=>{days+=Math.round((pd(a[a.length-1].to||a[a.length-1].from)-pd(a[0].from))/864e5)+1});
+   let best=null;for(let i=0;i<stops.length-1;i++){if(SEG[i]&&!SEG[i].jump){const km=hav(stops[i],stops[i+1])*1.25;if(!best||km>best.km)best={km,a:stops[i].place,b:stops[i+1].place}}}
+   WRAP={trips:trips.size,days,best};const w=$('wrapStats');w.textContent='';[[trips.size,trips.size===1?'trip':'trips'],[days,'days on the road']].concat(best?[[Math.round(best.km/10)*10,'km longest ride, '+best.a+' → '+best.b]]:[]).forEach(([n,l])=>{const d=document.createElement('div');d.innerHTML='<strong></strong><span></span>';d.firstChild.textContent=n.toLocaleString('en-IN');d.lastChild.textContent=l;w.appendChild(d)})}
   $('track').style.height=((stops.length+1+FIN)*100*SPAN+60)+'svh';
   buildTimeline();renderChips();lastIdx=-2;render(true);
 }
@@ -544,7 +566,8 @@ function render(force,dt){
   const pr=c.pitch*Math.PI/180,hd=c.D*Math.cos(pr);
   camera.position.set(TGT.x-fx*hd,TGT.y+c.D*Math.sin(pr),TGT.z-fz*hd);camera.lookAt(TGT);
   const wantFov=c.gta?(c.travel&&Math.abs(target-cur)>.0004?62:56):FOV;CAM.fov=CAM.fov||FOV;CAM.fov+=(wantFov-CAM.fov)*(force?1:1-Math.exp(-(dt||.016)/.4));if(Math.abs(camera.fov-CAM.fov)>.01){camera.fov=CAM.fov;camera.updateProjectionMatrix()}
-  const sky=MODE==='side'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex())}
+  const sky=MODE==='side'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex());CAM.hr=null}
+  if(MODE==='side'&&!c.explore&&stops.length){const hr=hourAt(c);if(CAM.hr==null||Math.abs(hr-CAM.hr)>.05){CAM.hr=hr;applyHour(hr,sky)}}else if(CAM.hr!=null){CAM.hr=null;applyLook()}
   scene.fog.near=c.D*(sky?4:1.5);scene.fog.far=c.D*(c.pitch>80?20:sky?22:5.5);
   ensureTubes(c.gta?BIKE_BASE*c.D/DSTOP()*.16:Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.flight.dashSize=c.D*.03;MAT.flight.gapSize=c.D*.022;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
   for(let k=0;k<TUBES.length;k++)setDone(k,c.travel?(k<c.seg?1:k===c.seg?c.f:0):(k<c.seg+1?1:0));
@@ -556,13 +579,14 @@ function render(force,dt){
     BIKE.root.rotation.y=Math.atan2(-hz,hx);
     let leanT=0;if(c.travel){const S=SEG[c.seg],d2=bezD(S,Math.min(1,c.f+.04)),h2=headOf(d2[0],d2[1]);leanT=Math.max(-.38,Math.min(.38,angD(bk.h,h2)*3.2))}
     CAM.leanT=leanT;const kl=force||RM?1:1-Math.exp(-dt/.35);CAM.lean+=(leanT-CAM.lean)*kl;BIKE.lean.rotation.x=CAM.lean;
-    const moving=c.travel&&(Math.abs(target-cur)>.0004||PLAY.on);CAM.dust=dustStep(dt,moving,BS);
+    const moving=c.travel&&(Math.abs(target-cur)>.0004||PLAY.on);audUpdate(moving,c);CAM.dust=dustStep(dt,moving,BS);
     BIKE.wl.rotation.z=c.travel&&!RM&&c.f<.12?.32*Math.sin(Math.PI*c.f/.12):0;
     CAM.spin-=(moving?Math.max(PLAY.on?14:0,Math.min(25,Math.abs(target-cur)*260)):0)*dt;BIKE.wheels.forEach(w=>w.rotation.z=CAM.spin);
     BIKE.lean.position.y=RM?0:moving?.02*Math.sin(performance.now()/45):PLAY.on?.006*Math.sin(performance.now()/22):0;
     sun.position.set(bx-30*BS,LAND_H+60*BS,bz+20*BS);sun.target.position.set(bx,LAND_H,bz);const sc=sun.shadow.camera,e=4*BS;if(sc.right!==e){sc.left=-e;sc.right=e;sc.top=e;sc.bottom=-e;sc.near=1;sc.far=140*BS;sc.updateProjectionMatrix()}
   }else{BIKE.root.visible=false;sun.position.set(-300,900,300);sun.target.position.set(0,0,0)}
   SCN.visible=c.D<DSTOP()*4.5&&!c.fin;
+  if(!bk)audUpdate(false,c);
   if(c.flight){const F=c.flight,PS=c.D*.085;PLANE.root.visible=true;PLANE.root.position.set(F.x-W2,LAND_H+F.alt,F.y-H2);PLANE.root.scale.setScalar(PS);const hx=Math.sin(F.h),hz=-Math.cos(F.h);PLANE.root.rotation.set(0,Math.atan2(-hz,hx),0);PLANE.b.rotation.z=F.climb;PLANE.b.rotation.x=RM?0:.05*Math.sin(performance.now()/700)}else PLANE.root.visible=false;
   renderer.render(scene,camera);if(REC.on)drawRec(c);
   const ch=$('chapter');if(c.jump){ch.textContent=SEG[c.seg].next;ch.style.opacity=Math.min(1,bell(c.f)*1.6).toFixed(3)}else ch.style.opacity=0;
@@ -577,6 +601,7 @@ function render(force,dt){
   // hero & card
   if(c.explore){$('zTilt').textContent=c.pitch>60?'3D':'2D'}
   if(c.explore)$('compass').style.transform='rotate('+(-CAM.az*180/Math.PI).toFixed(1)+'deg)';
+  $('wrapStats').hidden=!c.fin;
   const hv=c.idx<0&&!c.explore;$('hint').lastChild.textContent=c.fin?' That is every road so far. Pick a trip to ride it again':' Scroll to ride along, or jump to a trip';$('hero').style.opacity=hv?1:0;$('hero').style.transform=hv?'none':'translateY(20px)';$('hero').style.pointerEvents=hv?'':'none';
   if(c.idx!==lastIdx||force){lastIdx=c.idx;showCard(c.idx)}
   $('card').classList.toggle('off',c.idx<0||PLAY.on&&!c.explore||!!c.travel&&c.f>.06&&c.f<.94);
@@ -606,12 +631,31 @@ function goTop(){if(cur>1.6){cur=.4;target=cur;CAM.init=false}scrollTo({top:0,be
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();goStop(Math.min(stops.length-1,Math.max(0,lastIdx+1)))}if(e.key==='ArrowLeft'){e.preventDefault();lastIdx<=0?scrollTo({top:0,behavior:'smooth'}):goStop(lastIdx-1)}});
 let raf=0;
 function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;if(PLAY.on)playStep(dt);const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;let moving=false;if(EXP.on)moving=expStep(dt);const busy=render(false,dt);if(cur!==target||busy||moving||PLAY.on||CAM.dust)raf=requestAnimationFrame(tick);else lastT=0}
+/* ---------- sound: engine, wind and a soft music loop, all generated in the browser ---------- */
+const AUD={on:false,ctx:null};
+function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;const x=new A();AUD.ctx=x;AUD.master=x.createGain();AUD.master.gain.value=.0;AUD.master.connect(x.destination);try{AUD.dest=x.createMediaStreamDestination();AUD.master.connect(AUD.dest)}catch(e){}
+  const eg=x.createGain();eg.gain.value=0;const lp=x.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.Q.value=4;lp.connect(eg);eg.connect(AUD.master);
+  const o1=x.createOscillator(),o2=x.createOscillator();o1.type='sawtooth';o2.type='square';o1.frequency.value=42;o2.frequency.value=21;const g2=x.createGain();g2.gain.value=.35;o1.connect(lp);o2.connect(g2);g2.connect(lp);
+  const lfo=x.createOscillator(),lg=x.createGain();lfo.frequency.value=9;lg.gain.value=4;lfo.connect(lg);lg.connect(o1.frequency);o1.start();o2.start();lfo.start();
+  const nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=x.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.6;const wg=x.createGain();wg.gain.value=0;ns.connect(bp);bp.connect(wg);wg.connect(AUD.master);ns.start();
+  const mg=x.createGain();mg.gain.value=.22;const mf=x.createBiquadFilter();mf.type='lowpass';mf.frequency.value=2200;mg.connect(mf);mf.connect(AUD.master);
+  AUD.eng={o1,o2,eg,lp,lfo,wg};AUD.mus=mg;AUD.step=0;AUD.next=x.currentTime+.1;
+  const scale=[0,3,5,7,10,12,15],root=196;const chords=[[0,7,12],[5,12,15],[3,10,15],[7,12,19]];
+  AUD.tick=setInterval(()=>{if(!AUD.on)return;while(AUD.next<x.currentTime+.25){const t=AUD.next,st=AUD.step++;const ch=chords[Math.floor(st/16)%4];
+    if(st%16===0)ch.forEach(n=>{const o=x.createOscillator(),g=x.createGain();o.type='triangle';o.frequency.value=root/2*Math.pow(2,n/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.6);g.gain.linearRampToValueAtTime(0,t+4);o.connect(g);g.connect(mg);o.start(t);o.stop(t+4.1)});
+    if(st%2===0){const n=ch[0]+scale[(st*5+Math.floor(st/8))%scale.length];const o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.value=root*Math.pow(2,n/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.5)}
+    if(st%4===0){const o=x.createOscillator(),g=x.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.18);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.25)}
+    AUD.next+=.24}},80);return true}
+function audSet(on){if(on&&!AUD.ctx&&!audInit()){alertMsg('Sound is not supported in this browser.');return}AUD.on=on;if(AUD.ctx){if(on)AUD.ctx.resume();AUD.master.gain.setTargetAtTime(on?.55:0,AUD.ctx.currentTime,.15)}$('sndBtn').setAttribute('aria-pressed',String(on))}
+function audUpdate(moving,c){if(!AUD.on||!AUD.ctx)return;const t=AUD.ctx.currentTime,E=AUD.eng,sp=moving?1:0,fl=!!c.flight;E.o1.frequency.setTargetAtTime(fl?0:(38+sp*30),t,.3);E.o2.frequency.setTargetAtTime(19+sp*15,t,.3);E.lp.frequency.setTargetAtTime(300+sp*500,t,.3);E.lfo.frequency.setTargetAtTime(7+sp*10,t,.3);
+  E.eg.gain.setTargetAtTime(c.bike&&!fl?(.1+sp*.12):0,t,.25);E.wg.gain.setTargetAtTime(fl?.08:sp*.035,t,.4)}
+$('sndBtn').onclick=()=>audSet(!AUD.on);
 /* ---------- record the ride as a vertical video (9:16, for Reels / Shorts) ---------- */
 const REC={on:false,cv:null,ctx:null,rec:null,chunks:[],t0:0};
 function recMime(){const c=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];for(const m of c){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return''}
 function startRec(){if(REC.on)return;const mime=recMime();if(!mime||!canvas.captureStream){alertMsg('Video recording is not supported in this browser. Try Chrome on a computer or phone.');return}
   REC.cv=document.createElement('canvas');REC.cv.width=1080;REC.cv.height=1920;REC.ctx=REC.cv.getContext('2d');REC.chunks=[];REC.mime=mime;
-  let st;try{st=REC.cv.captureStream(30);REC.rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:9e6})}catch(e){alertMsg('Could not start recording here.');return}
+  let st;try{st=REC.cv.captureStream(30);if(AUD.on&&AUD.dest){AUD.dest.stream.getAudioTracks().forEach(tr=>st.addTrack(tr))}REC.rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:9e6})}catch(e){alertMsg('Could not start recording here.');return}
   REC.rec.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};REC.rec.onstop=saveRec;REC.on=true;REC.t0=performance.now();document.body.classList.add('recording');$('recBar').hidden=false;
   if(EXP.on)exitExplore();cur=target=0;scrollTo(0,0);CAM.init=false;drawRec(camAt(0));REC.rec.start(500);setTimeout(()=>startPlay(),600)}
 function finishRec(){if(!REC.on)return;REC.on=false;$('recBar').hidden=true;document.body.classList.remove('recording');try{REC.rec.stop()}catch(e){}}
@@ -627,6 +671,7 @@ function drawRec(c){const x=REC.ctx,W=1080,H=1920,gw=canvas.width,gh=canvas.heig
   x.fillStyle='#fbf6ea';x.font='900 72px Anybody,Inter,sans-serif';x.fillText(YEAR==='all'?(T.title||''):YEAR+' on the road',64,205);
   const s0=stops[c.idx]||null,ch=c.jump&&SEG[c.seg]?SEG[c.seg].next:'';
   if(ch){x.textAlign='center';x.font='900 66px Anybody,Inter,sans-serif';x.fillStyle='#fbf6ea';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=24;x.fillText(ch,W/2,H*.42);x.shadowBlur=0;x.textAlign='left'}
+  if(c.fin&&c.idx<0&&WRAP){x.textAlign='left';const st2=[[Math.round(CUM[CUM.length-1]||0).toLocaleString('en-IN'),'km ridden'],[new Set(stops.filter(q=>!q.home).map(q=>q.place)).size,'places'],[WRAP.trips,'trips'],[WRAP.days,'days on the road']];st2.forEach((q,k)=>{const yy=H*.5+k*150;x.fillStyle='#ffc53d';x.font='900 96px Anybody,Inter,sans-serif';x.fillText(String(q[0]),64,yy);x.fillStyle='#fbf6ea';x.font='600 40px Inter,sans-serif';x.fillText(q[1],64,yy+50)})}
   if(s0&&c.idx>=0){x.fillStyle='#ff8a5c';x.font='700 38px Inter,sans-serif';x.fillText(s0.trip||'',64,H-250);x.fillStyle='#fbf6ea';x.font='900 92px Anybody,Inter,sans-serif';x.fillText(s0.place,64,H-150)}
   const wh=$('when');x.fillStyle='#ffc53d';x.font='800 44px Inter,sans-serif';x.fillText(wh.firstChild.textContent,64,H-74);x.fillStyle='#b8d0cf';x.font='600 34px Inter,sans-serif';x.textAlign='right';x.fillText(wh.lastChild.textContent,W-64,H-74);x.textAlign='left';
   const sec=Math.floor((performance.now()-REC.t0)/1000);$('recTime').textContent='Recording '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}

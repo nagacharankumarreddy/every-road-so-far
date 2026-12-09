@@ -7,7 +7,29 @@
     "place": "Hyderabad",
     "state": "Telangana",
     "lat": 17.385,
-    "lng": 78.487
+    "lng": 78.487,
+    "times": {
+      "Hampi ride · Jul 2026": [
+        "04:25",
+        "13:29"
+      ],
+      "Karnataka & AP ride · Oct 2026": [
+        null,
+        "20:45"
+      ],
+      "Coastal Karnataka & Badami · Nov 2025": [
+        null,
+        null
+      ],
+      "Uttarakhand · Nov 2024": [
+        "17:42",
+        "16:05"
+      ],
+      "Pune & Tamhini treks · Sep 2026": [
+        null,
+        "21:56"
+      ]
+    }
   },
   "stops": [
     {
@@ -22,7 +44,8 @@
       "kind": "hills",
       "note": "Kempty Falls, Lal Tibba in Landour, a forest trail and George Everest's peak, then Robber's Cave in Dehradun.",
       "photos": [],
-      "arrive": "flight"
+      "arrive": "flight",
+      "time": "11:53"
     },
     {
       "id": "u3",
@@ -35,7 +58,8 @@
       "to": "2024-11-30",
       "kind": "temple",
       "note": "Morning by the Ganga, lunch at Chotiwala.",
-      "photos": []
+      "photos": [],
+      "time": "10:54"
     },
     {
       "id": "u4",
@@ -48,7 +72,8 @@
       "to": "2024-12-01",
       "kind": "temple",
       "note": "Evening at Har Ki Pauri, Mansa Devi ropeway the next morning.",
-      "photos": []
+      "photos": [],
+      "time": "19:38"
     },
     {
       "id": "u5",
@@ -61,7 +86,8 @@
       "to": "2024-12-02",
       "kind": "hills",
       "note": "Forest highway and pine woods on the way in, Naini Lake at dusk, Snow View ropeway.",
-      "photos": []
+      "photos": [],
+      "time": "16:49"
     },
     {
       "id": "u6",
@@ -74,7 +100,8 @@
       "to": "2024-12-02",
       "kind": "hills",
       "note": "Paragliding off the hill and the lake zipline.",
-      "photos": []
+      "photos": [],
+      "time": "10:13"
     },
     {
       "id": "k1",
@@ -113,7 +140,8 @@
       "to": "2025-11-17",
       "kind": "beach",
       "note": "The coastal road on the Karwar side.",
-      "photos": []
+      "photos": [],
+      "time": "10:39"
     },
     {
       "id": "k4",
@@ -126,7 +154,8 @@
       "to": "2025-11-17",
       "kind": "hills",
       "note": "Forest roads near Dandeli.",
-      "photos": []
+      "photos": [],
+      "time": "16:55"
     },
     {
       "id": "k5",
@@ -152,7 +181,8 @@
       "to": "2025-11-20",
       "kind": "city",
       "note": "Early highway run home past Basavakalyan.",
-      "photos": []
+      "photos": [],
+      "time": "09:25"
     },
     {
       "id": "h2",
@@ -165,7 +195,8 @@
       "to": "2026-07-25",
       "kind": "ruins",
       "note": "Sunflower fields on the way, sunrise on Anjanadri Hill, Vittala and Virupaksha temples, Lotus Mahal and paddy fields by the Tungabhadra.",
-      "photos": []
+      "photos": [],
+      "time": "17:25"
     },
     {
       "id": "p1",
@@ -179,7 +210,8 @@
       "kind": "city",
       "note": "Off the train and straight out west toward Mulshi.",
       "photos": [],
-      "arrive": "train"
+      "arrive": "train",
+      "time": "08:53"
     },
     {
       "id": "p2",
@@ -192,7 +224,8 @@
       "to": "2026-09-08",
       "kind": "hills",
       "note": "Mulshi lake backwaters and the Savlya Ghat valley trek.",
-      "photos": []
+      "photos": [],
+      "time": "13:29"
     },
     {
       "id": "p3",
@@ -205,7 +238,8 @@
       "to": "2026-09-10",
       "kind": "falls",
       "note": "Farm stay, the Andharban trail and waterfall, Tamhini ridge in the monsoon.",
-      "photos": []
+      "photos": [],
+      "time": "07:55"
     },
     {
       "id": "p4",
@@ -218,7 +252,8 @@
       "to": "2026-09-10",
       "kind": "falls",
       "note": "Devkund waterfall, Bhira dam backwater and a secret rock-arch pool.",
-      "photos": []
+      "photos": [],
+      "time": "15:18"
     },
     {
       "id": "o1",
@@ -231,7 +266,8 @@
       "to": "2026-10-18",
       "kind": "city",
       "note": "Out of Kengeri on the Mysuru road, then NH75 past Kunigal.",
-      "photos": []
+      "photos": [],
+      "time": "10:39"
     },
     {
       "id": "o2",
@@ -257,7 +293,8 @@
       "to": "2026-10-19",
       "kind": "temple",
       "note": "Chennakeshava at Belur in the morning, Hoysaleswara and Kedareshwara at Halebidu.",
-      "photos": []
+      "photos": [],
+      "time": "06:38"
     },
     {
       "id": "o4",
@@ -270,7 +307,8 @@
       "to": "2026-10-20",
       "kind": "falls",
       "note": "Baba Budangiri viewpoints, the ghat road up and the Hebbe Falls trail.",
-      "photos": []
+      "photos": [],
+      "time": "15:34"
     },
     {
       "id": "o5",
@@ -283,7 +321,8 @@
       "to": "2026-10-21",
       "kind": "hills",
       "note": "The summit and its temple, then Manikyadhara and Jhari falls and the jeep track to Attigundi.",
-      "photos": []
+      "photos": [],
+      "time": "12:34"
     },
     {
       "id": "o6",
@@ -296,7 +335,8 @@
       "to": "2026-10-22",
       "kind": "backwater",
       "note": "Boat safari on the reservoir and paddy fields from the drone.",
-      "photos": []
+      "photos": [],
+      "time": "14:37"
     },
     {
       "id": "o7",
@@ -309,7 +349,8 @@
       "to": "2026-10-23",
       "kind": "temple",
       "note": "Chennakeshava temple, then a night ride into Bengaluru.",
-      "photos": []
+      "photos": [],
+      "time": "15:03"
     },
     {
       "id": "o8",
@@ -322,7 +363,8 @@
       "to": "2026-10-24",
       "kind": "temple",
       "note": "Breakfast near Nandi Hills, the Veerabhadra temple, the giant Nandi and Jatayu Park.",
-      "photos": []
+      "photos": [],
+      "time": "12:28"
     },
     {
       "id": "o9",
@@ -335,7 +377,8 @@
       "to": "2026-10-25",
       "kind": "ruins",
       "note": "The fort, Madhavaraya temple and the gorge viewpoint.",
-      "photos": []
+      "photos": [],
+      "time": "09:33"
     }
   ]
 }
