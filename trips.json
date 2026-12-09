@@ -5,19 +5,6 @@
   "rider": "side",
   "stops": [
     {
-      "id": "u1",
-      "trip": "Uttarakhand · Nov 2024",
-      "place": "Hyderabad (RGIA)",
-      "state": "Telangana",
-      "lat": 17.24,
-      "lng": 78.43,
-      "from": "2024-11-27",
-      "to": "2024-11-27",
-      "kind": "city",
-      "note": "Evening flight out of RGIA, headed for the hills.",
-      "photos": []
-    },
-    {
       "id": "u2",
       "trip": "Uttarakhand · Nov 2024",
       "place": "Mussoorie",
@@ -162,19 +149,6 @@
       "photos": []
     },
     {
-      "id": "h1",
-      "trip": "Hampi ride · Jul 2026",
-      "place": "Hyderabad",
-      "state": "Telangana",
-      "lat": 17.385,
-      "lng": 78.487,
-      "from": "2026-07-23",
-      "to": "2026-07-23",
-      "kind": "city",
-      "note": "Rolled out at 4:25 am.",
-      "photos": []
-    },
-    {
       "id": "h2",
       "trip": "Hampi ride · Jul 2026",
       "place": "Hampi",
@@ -185,19 +159,6 @@
       "to": "2026-07-25",
       "kind": "ruins",
       "note": "Sunflower fields on the way, sunrise on Anjanadri Hill, Vittala and Virupaksha temples, Lotus Mahal and paddy fields by the Tungabhadra.",
-      "photos": []
-    },
-    {
-      "id": "c1",
-      "trip": "UoH campus shoot · Aug 2026",
-      "place": "University of Hyderabad",
-      "state": "Telangana",
-      "lat": 17.458,
-      "lng": 78.33,
-      "from": "2026-08-02",
-      "to": "2026-08-02",
-      "kind": "city",
-      "note": "Night bike shoot by Rock lake.",
       "photos": []
     },
     {
@@ -368,19 +329,6 @@
       "to": "2026-10-25",
       "kind": "ruins",
       "note": "The fort, Madhavaraya temple and the gorge viewpoint.",
-      "photos": []
-    },
-    {
-      "id": "o10",
-      "trip": "Karnataka & AP ride · Oct 2026",
-      "place": "Hyderabad",
-      "state": "Telangana",
-      "lat": 17.385,
-      "lng": 78.487,
-      "from": "2026-10-25",
-      "to": "2026-10-25",
-      "kind": "city",
-      "note": "Home on NH44, rolling in at 8:45 pm.",
       "photos": []
     }
   ]
