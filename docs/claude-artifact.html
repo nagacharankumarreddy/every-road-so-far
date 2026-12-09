@@ -830,7 +830,6 @@ function render(force,dt){
   camera.position.set(TGT.x-fx*hd,TGT.y+c.D*Math.sin(pr),TGT.z-fz*hd);camera.lookAt(TGT);
   const wantFov=c.gta?(c.travel&&Math.abs(target-cur)>.0004?62:56):FOV;CAM.fov=CAM.fov||FOV;CAM.fov+=(wantFov-CAM.fov)*(force?1:1-Math.exp(-(dt||.016)/.4));if(Math.abs(camera.fov-CAM.fov)>.01){camera.fov=CAM.fov;camera.updateProjectionMatrix()}
   const sky=MODE==='side'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex());CAM.hr=null}
-  if(MODE==='side'&&!c.explore&&stops.length){const hr=hourAt(c);if(CAM.hr==null||Math.abs(hr-CAM.hr)>.25){CAM.hr=hr;applyHour(hr,sky)}}else if(CAM.hr!=null){CAM.hr=null;applyLook()}
   scene.fog.near=c.D*(sky?4:1.5);scene.fog.far=c.D*(c.pitch>80?20:sky?22:5.5);
   ensureTubes(c.gta?BIKE_BASE*c.D/DSTOP()*.16:Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.flight.dashSize=c.D*.03;MAT.flight.gapSize=c.D*.022;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
   for(let k=0;k<TUBES.length;k++)setDone(k,c.travel?(k<c.seg?1:k===c.seg?c.f:0):(k<c.seg+1?1:0));
@@ -1363,7 +1362,6 @@ function render(force,dt){
   camera.position.set(TGT.x-fx*hd,TGT.y+c.D*Math.sin(pr),TGT.z-fz*hd);camera.lookAt(TGT);
   const wantFov=c.gta?(c.travel&&Math.abs(target-cur)>.0004?62:56):FOV;CAM.fov=CAM.fov||FOV;CAM.fov+=(wantFov-CAM.fov)*(force?1:1-Math.exp(-(dt||.016)/.4));if(Math.abs(camera.fov-CAM.fov)>.01){camera.fov=CAM.fov;camera.updateProjectionMatrix()}
   const sky=MODE==='side'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex());CAM.hr=null}
-  if(MODE==='side'&&!c.explore&&stops.length){const hr=hourAt(c);if(CAM.hr==null||Math.abs(hr-CAM.hr)>.25){CAM.hr=hr;applyHour(hr,sky)}}else if(CAM.hr!=null){CAM.hr=null;applyLook()}
   scene.fog.near=c.D*(sky?4:1.5);scene.fog.far=c.D*(c.pitch>80?20:sky?22:5.5);
   ensureTubes(c.gta?BIKE_BASE*c.D/DSTOP()*.16:Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.flight.dashSize=c.D*.03;MAT.flight.gapSize=c.D*.022;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
   for(let k=0;k<TUBES.length;k++)setDone(k,c.travel?(k<c.seg?1:k===c.seg?c.f:0):(k<c.seg+1?1:0));
