@@ -17,6 +17,16 @@ body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer}
 #stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,var(--sea) 0%,var(--sea2) 100%)}
 #pins{position:absolute;inset:0;pointer-events:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/1 Inter,sans-serif;color:#33403d;text-shadow:0 0 3px #fbf3dd,0 0 3px #fbf3dd,0 0 2px #fbf3dd;display:flex;align-items:center;gap:4px;will-change:transform}
+.lbl i{width:5px;height:5px;border-radius:50%;background:#5d5444;box-shadow:0 0 0 1.5px #fbf3dd;flex:none}
+.lbl.t1{font-size:14px;font-weight:700;color:#1d2624}
+.lbl.t1 i{width:7px;height:7px;background:#1d2624}
+.lbl.t3{font-size:11px;font-weight:500;color:#55605c}
+.lbl.st{font:italic 600 13px/1 Inter,sans-serif;letter-spacing:.06em;color:#8a6a3c}
+body.night .lbl{color:#d6e6e3;text-shadow:0 0 3px #03090c,0 0 3px #03090c,0 0 2px #03090c}
+body.night .lbl i{background:#ffd36b;box-shadow:none}
+body.night .lbl.st{color:#9fb7b4}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ph{position:absolute;inset:70px 32px 78px max(40vw,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .6s;pointer-events:none}
 #ph svg{width:100%;height:100%;min-height:0;overflow:hidden}
@@ -181,7 +191,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 @media(prefers-reduced-motion:reduce){#hint span{animation:none}#card,#hero{transition:none}}
 </style>
 
-<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
+<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
 <div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
 <header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
@@ -233,6 +243,16 @@ body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer}
 #stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,var(--sea) 0%,var(--sea2) 100%)}
 #pins{position:absolute;inset:0;pointer-events:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/1 Inter,sans-serif;color:#33403d;text-shadow:0 0 3px #fbf3dd,0 0 3px #fbf3dd,0 0 2px #fbf3dd;display:flex;align-items:center;gap:4px;will-change:transform}
+.lbl i{width:5px;height:5px;border-radius:50%;background:#5d5444;box-shadow:0 0 0 1.5px #fbf3dd;flex:none}
+.lbl.t1{font-size:14px;font-weight:700;color:#1d2624}
+.lbl.t1 i{width:7px;height:7px;background:#1d2624}
+.lbl.t3{font-size:11px;font-weight:500;color:#55605c}
+.lbl.st{font:italic 600 13px/1 Inter,sans-serif;letter-spacing:.06em;color:#8a6a3c}
+body.night .lbl{color:#d6e6e3;text-shadow:0 0 3px #03090c,0 0 3px #03090c,0 0 2px #03090c}
+body.night .lbl i{background:#ffd36b;box-shadow:none}
+body.night .lbl.st{color:#9fb7b4}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ph{position:absolute;inset:70px 32px 78px max(40vw,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .6s;pointer-events:none}
 #ph svg{width:100%;height:100%;min-height:0;overflow:hidden}
@@ -397,7 +417,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 @media(prefers-reduced-motion:reduce){#hint span{animation:none}#card,#hero{transition:none}}
 </style>
 
-<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
+<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
 <div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
 <header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
@@ -493,7 +513,7 @@ const sea=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),MAT.sea);sea.rotat
 const landG=new THREE.ShapeGeometry(shapesFrom(G.land));landG.rotateX(-Math.PI/2);const landM=new THREE.Mesh(landG,MAT.land);landM.position.y=.6;scene.add(landM);
 const indG=new THREE.ExtrudeGeometry(shapesFrom(G.india),{depth:LAND_H,bevelEnabled:false,curveSegments:1});indG.rotateX(-Math.PI/2);const indiaM=new THREE.Mesh(indG,[MAT.top,MAT.side]);indiaM.receiveShadow=true;scene.add(indiaM);
 {const g=[];for(let lo=48;lo<=116;lo+=4){const x=proj(0,lo)[0]-W2;g.push(x,LAND_H+.2,-3000,x,LAND_H+.2,3000)}for(let la=-8;la<=48;la+=4){const z=proj(la,0)[1]-H2;g.push(-3000,LAND_H+.2,z,3000,LAND_H+.2,z)}const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(g,3));scene.add(new THREE.LineSegments(bg,MAT.grid))}
-const towns=new THREE.InstancedMesh(new THREE.CylinderGeometry(.7,.7,.5,10),MAT.town,PLACES.length);scene.add(towns);
+const towns=new THREE.InstancedMesh(new THREE.CylinderGeometry(.7,.7,.5,10),MAT.town,PLACES.length);towns.visible=false;scene.add(towns);
 const hemi=new THREE.HemisphereLight(0xfff4e0,0x1b3b44,.62);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff2dc,.5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;scene.add(sun);scene.add(sun.target);
 scene.fog=new THREE.Fog(0x082730,500,2000);scene.background=new THREE.Color(0x082730);
@@ -559,7 +579,20 @@ function makeBike(){
 const BIKE=makeBike();scene.add(BIKE.root);BIKE.root.visible=false;
 const BIKE_BASE=4.6;
 
-let stops=[],P=[],SEG=[],pins=[],RN=[],RC=0;
+let stops=[],P=[],SEG=[],pins=[],RN=[],RC=0,LBL=[];
+const STATES=[["Andhra Pradesh",15.6,79.6],["Telangana",17.9,79.2],["Karnataka",14.6,75.9],["Kerala",10.3,76.6],["Tamil Nadu",11.1,78.5],["Maharashtra",19.5,76.2],["Goa",15.35,74.08],["Odisha",20.5,84.4],["Chhattisgarh",21.3,82.0],["Madhya Pradesh",23.5,78.3],["Gujarat",22.6,71.6],["Rajasthan",26.6,73.8],["Uttar Pradesh",27.0,80.6],["Bihar",25.7,85.7],["Jharkhand",23.6,85.4],["West Bengal",23.6,87.9],["Uttarakhand",30.1,79.2],["Himachal Pradesh",31.9,77.2],["Punjab",30.9,75.4],["Haryana",29.1,76.1],["Jammu & Kashmir",33.6,75.1],["Ladakh",34.3,77.6],["Assam",26.3,92.8],["Meghalaya",25.5,91.3],["Arunachal Pradesh",28.0,94.5],["Nagaland",26.1,94.4],["Manipur",24.7,93.9],["Mizoram",23.3,92.8],["Tripura",23.8,91.7],["Sikkim",27.6,88.5]];
+const CITIES1=[["New Delhi",28.61,77.21],["Mumbai",19.08,72.88],["Kolkata",22.57,88.36],["Chennai",13.08,80.27],["Bengaluru",12.97,77.59],["Hyderabad",17.385,78.487],["Ahmedabad",23.03,72.58],["Pune",18.52,73.86],["Jaipur",26.91,75.79],["Lucknow",26.85,80.95]];
+const CITIES2=[["Visakhapatnam",17.69,83.22],["Vijayawada",16.51,80.65],["Kochi",9.93,76.27],["Thiruvananthapuram",8.52,76.94],["Coimbatore",11.02,76.96],["Madurai",9.93,78.12],["Mysuru",12.3,76.64],["Mangaluru",12.91,74.86],["Hubballi",15.36,75.12],["Nagpur",21.15,79.09],["Bhopal",23.26,77.41],["Indore",22.72,75.86],["Surat",21.17,72.83],["Patna",25.59,85.14],["Bhubaneswar",20.3,85.82],["Guwahati",26.14,91.74],["Chandigarh",30.73,76.78],["Dehradun",30.32,78.03],["Varanasi",25.32,82.97],["Nashik",20.0,73.79],["Chhatrapati Sambhajinagar",19.88,75.34],["Raipur",21.25,81.63],["Ranchi",23.34,85.31],["Srinagar",34.08,74.8],["Kurnool",15.83,78.04],["Nellore",14.44,79.99],["Belagavi",15.85,74.5],["Kozhikode",11.26,75.78],["Salem",11.66,78.15],["Tiruchirappalli",10.79,78.7],["Davanagere",14.46,75.92],["Kalaburagi",17.33,76.83],["Solapur",17.66,75.91],["Kolhapur",16.7,74.24],["Rajahmundry",17.0,81.8],["Guntur",16.31,80.44],["Anantapur",14.68,77.6],["Kadapa",14.47,78.82],["Ballari",15.14,76.92],["Karimnagar",18.44,79.13],["Nizamabad",18.67,78.09],["Khammam",17.25,80.15],["Tirupati",13.63,79.42],["Warangal",17.97,79.59],["Panaji",15.49,73.83],["Thrissur",10.52,76.21],["Kannur",11.87,75.37],["Hosur",12.74,77.83],["Vellore",12.92,79.13],["Tumakuru",13.34,77.1]];
+function buildLabels(){const box=$('labels');box.textContent='';LBL=[];const seen=new Set(stops.map(s=>s.place.toLowerCase()));
+  const add=(n,la,lo,t)=>{if(t!=='st'&&seen.has(n.toLowerCase()))return;const [x,y]=proj(la,lo),e=document.createElement('div');e.className='lbl '+t;if(t!=='st')e.appendChild(document.createElement('i'));e.appendChild(document.createTextNode(n));e.style.visibility='hidden';box.appendChild(e);seen.add(n.toLowerCase());LBL.push({e,x:x-W2,z:y-H2,t,w:n.length*(t==='t1'?8:t==='st'?8.2:6.6)+14,h:t==='t1'?18:16})};
+  CITIES1.forEach(c=>add(c[0],c[1],c[2],'t1'));STATES.forEach(c=>add(c[0],c[1],c[2],'st'));CITIES2.forEach(c=>add(c[0],c[1],c[2],'t2'));PLACES.forEach(c=>add(c[0],c[2],c[3],'t3'))}
+function placeLabels(c){const occ=[];const hit=(a)=>occ.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
+  pins.forEach(p=>{if(p.style.visibility==='hidden'||p.style.display==='none')return;const m=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(p.style.transform);if(m){const x=+m[1],y=+m[2];occ.push([x-4,y-4,x+30+(p.classList.contains('lab')?p.querySelector('i').textContent.length*7.5:0),y+(p.classList.contains('lab')?54:32)])}});
+  const D=c.D,d0=DSTOP(),ovD=overview().D,far=scene.fog.far*.75;
+  LBL.forEach(L=>{let ok=L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:D<d0*2.3;
+    if(ok){V.set(L.x,LAND_H+.3,L.z);if(V.distanceTo(camera.position)>far)ok=false}
+    if(ok){V.project(camera);if(V.z>1)ok=false;else{const x=(V.x+1)/2*sw,y=(1-V.y)/2*sh,r=L.t==='st'?[x-L.w/2,y-L.h/2,x+L.w/2,y+L.h/2]:[x-4,y-L.h/2,x+L.w,y+L.h/2];if(r[2]<0||r[0]>sw||r[3]<60||r[1]>sh-70||hit(r))ok=false;else{occ.push(r);L.e.style.transform='translate('+r[0].toFixed(1)+'px,'+r[1].toFixed(1)+'px)'}}}
+    L.e.style.visibility=ok?'':'hidden'})}
 const CLOUD=[[.1,.2,.55,.9],[.45,.7,.75,.8],[.8,.35,.6,.85],[.25,.9,.9,.7],[.65,.05,.8,.75]];let CUM=[0];
 function setup(){
   const real=T.stops.slice().sort((a,b)=>pd(a.from)-pd(b.from));stops=[];
@@ -572,7 +605,7 @@ function setup(){
   RN=[];let rn=0;stops.forEach((x,i)=>{RN[i]=x.home?0:++rn});RC=rn;
   P=stops.map(s=>proj(+s.lat,+s.lng));
   SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(i%2?1:-1)*.18;SEG.push({a,b,c:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
-  buildRoute();
+  buildRoute();buildLabels();
   const vis=new Set(stops.map(s=>s.place.toLowerCase())),m4=new THREE.Matrix4();
   PLACES.forEach((p,k)=>{const [x,y]=proj(p[2],p[3]);const h=vis.has(p[0].toLowerCase());m4.makeScale(h?0:1,1,h?0:1);m4.setPosition(x-W2,LAND_H+.1,y-H2);towns.setMatrixAt(k,m4)});towns.instanceMatrix.needsUpdate=true;
   const pl=$('pins');pl.textContent='';
@@ -669,6 +702,7 @@ function render(force,dt){
   // pins
   const zoomed=c.D<DSTOP()*1.7;
   pins.forEach((p,i)=>{const [x,y,z]=project(P[i][0]-W2,LAND_H+.4,P[i][1]-H2);if(z>1||x<-80||x>sw+80||y<-80||y>sh+80){p.style.visibility='hidden';return}p.style.visibility='';p.style.transform='translate('+(x-13)+'px,'+(y-30)+'px)';const vis=c.idx,hm=stops[i].home&&stops[vis]&&stops[vis].home;p.classList.toggle('on',i===vis||!!hm);p.classList.toggle('done',vis>=0&&i<vis);p.classList.toggle('lab',zoomed&&(!phone()||Math.abs(i-vis)<=1))});
+  placeLabels(c);
   // hero & card
   if(c.explore)$('compass').style.transform='rotate('+(-CAM.az*180/Math.PI).toFixed(1)+'deg)';
   const hv=c.idx<0&&!c.explore;$('hint').lastChild.textContent=c.fin?' That is every road so far. Pick a trip to ride it again':' Scroll to ride along, or jump to a trip';$('hero').style.opacity=hv?1:0;$('hero').style.transform=hv?'none':'translateY(20px)';$('hero').style.pointerEvents=hv?'':'none';
@@ -708,7 +742,7 @@ const DMIN=()=>18,DMAX=()=>overview().D*1.4;
 function clampQ(q){q.D=Math.max(DMIN(),Math.min(DMAX(),q.D));q.pitch=Math.max(18,Math.min(89,q.pitch));q.tx=Math.max(-W2-300,Math.min(W2+300,q.tx));q.tz=Math.max(-H2-300,Math.min(H2+300,q.tz));return q}
 function expStep(dt){if(!EXP.goal)return false;const k=RM?1:1-Math.exp(-dt/.35),a=EXP.cur,b=EXP.goal;a.tx+=(b.tx-a.tx)*k;a.tz+=(b.tz-a.tz)*k;a.D*=Math.pow(b.D/a.D,k);a.pitch+=(b.pitch-a.pitch)*k;a.az+=angD(a.az,b.az)*k;
   if(Math.abs(b.tx-a.tx)+Math.abs(b.tz-a.tz)<.05&&Math.abs(Math.log(b.D/a.D))<.002&&Math.abs(b.pitch-a.pitch)<.05&&Math.abs(angD(a.az,b.az))<.001){Object.assign(a,b);EXP.goal=null;return false}return true}
-function enterExplore(){if(EXP.on)return;const c=camAt(cur);EXP.on=true;EXP.scroll=scrollY;EXP.sel=-1;EXP.cur=clampQ({tx:c.tx,tz:c.tz,D:c.D,pitch:c.pitch,az:CAM.az});EXP.goal=null;document.body.classList.add('exploring');$('expBtn').textContent='Back to story';$('expHelp').hidden=false;$('expHelp').textContent=matchMedia('(pointer:coarse)').matches?'Drag to move · pinch with two fingers to zoom in or out · twist to rotate · tap a pin for details':'Drag to move · scroll or pinch to zoom · right-drag to rotate · click a pin for details';clearTimeout(EXP.ht);EXP.ht=setTimeout(()=>{$('expHelp').hidden=true},6000);lastIdx=-9;render(true);kick()}
+function enterExplore(){if(EXP.on)return;const c=camAt(cur);EXP.on=true;EXP.scroll=scrollY;EXP.sel=-1;EXP.cur=clampQ({tx:c.tx,tz:c.tz,D:c.D,pitch:c.pitch,az:CAM.az});EXP.goal=null;if(c.idx<0){const fit=Math.max(G.W/(sw-40),G.H/(sh-150))*sh/(2*TF);EXP.goal=clampQ({tx:0,tz:-H2*.05,D:fit,pitch:89,az:0})}document.body.classList.add('exploring');$('expBtn').textContent='Back to story';$('expHelp').hidden=false;$('expHelp').textContent=matchMedia('(pointer:coarse)').matches?'Drag to move · pinch with two fingers to zoom in or out · twist to rotate · tap a pin for details':'Drag to move · scroll or pinch to zoom · right-drag to rotate · click a pin for details';clearTimeout(EXP.ht);EXP.ht=setTimeout(()=>{$('expHelp').hidden=true},6000);lastIdx=-9;render(true);kick()}
 function exitExplore(){if(!EXP.on)return;EXP.on=false;document.body.classList.remove('exploring');$('expBtn').textContent='Explore map';$('expHelp').hidden=true;scrollTo(0,EXP.scroll);cur=target=EXP.scroll/(innerHeight*SPAN);CAM.init=false;lastIdx=-9;render(true)}
 function expFocus(i){EXP.sel=i;const g=Object.assign({},EXP.goal||EXP.cur);g.tx=P[i][0]-W2;g.tz=P[i][1]-H2;g.D=Math.min(g.D,DSTOP()*1.3);if(g.pitch>70)g.pitch=48;EXP.goal=clampQ(g);lastIdx=-9;kick()}
 function upp(q){return 2*q.D*TF/sh}
@@ -734,7 +768,7 @@ const ptrEnd=e=>{EXP.ptrs.delete(e.pointerId)};stg.addEventListener('pointerup',
 stg.addEventListener('contextmenu',e=>{if(EXP.on)e.preventDefault()});
 stg.addEventListener('dblclick',e=>{if(EXP.on&&!e.target.closest('.pin'))expZoom(.45,e.clientX,e.clientY)});
 $('expBtn').onclick=()=>EXP.on?exitExplore():enterExplore();
-$('zIn').onclick=()=>expZoom(.6);$('zOut').onclick=()=>expZoom(1/.6);
+$('zIn').onclick=()=>expZoom(.6,sw/2,sh/2);$('zOut').onclick=()=>expZoom(1/.6,sw/2,sh/2);
 $('zNorth').onclick=()=>{const g=Object.assign({},EXP.goal||EXP.cur);g.az=0;g.pitch=89;EXP.goal=clampQ(g);kick()};
 $('zAll').onclick=()=>{const o=overview();EXP.sel=-1;lastIdx=-9;EXP.goal=clampQ({tx:o.tx,tz:o.tz,D:o.D,pitch:89,az:0});kick()};
 addEventListener('scroll',()=>{if(picking)return;target=scrollY/(innerHeight*SPAN);if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
@@ -859,7 +893,7 @@ const sea=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),MAT.sea);sea.rotat
 const landG=new THREE.ShapeGeometry(shapesFrom(G.land));landG.rotateX(-Math.PI/2);const landM=new THREE.Mesh(landG,MAT.land);landM.position.y=.6;scene.add(landM);
 const indG=new THREE.ExtrudeGeometry(shapesFrom(G.india),{depth:LAND_H,bevelEnabled:false,curveSegments:1});indG.rotateX(-Math.PI/2);const indiaM=new THREE.Mesh(indG,[MAT.top,MAT.side]);indiaM.receiveShadow=true;scene.add(indiaM);
 {const g=[];for(let lo=48;lo<=116;lo+=4){const x=proj(0,lo)[0]-W2;g.push(x,LAND_H+.2,-3000,x,LAND_H+.2,3000)}for(let la=-8;la<=48;la+=4){const z=proj(la,0)[1]-H2;g.push(-3000,LAND_H+.2,z,3000,LAND_H+.2,z)}const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(g,3));scene.add(new THREE.LineSegments(bg,MAT.grid))}
-const towns=new THREE.InstancedMesh(new THREE.CylinderGeometry(.7,.7,.5,10),MAT.town,PLACES.length);scene.add(towns);
+const towns=new THREE.InstancedMesh(new THREE.CylinderGeometry(.7,.7,.5,10),MAT.town,PLACES.length);towns.visible=false;scene.add(towns);
 const hemi=new THREE.HemisphereLight(0xfff4e0,0x1b3b44,.62);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff2dc,.5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;scene.add(sun);scene.add(sun.target);
 scene.fog=new THREE.Fog(0x082730,500,2000);scene.background=new THREE.Color(0x082730);
@@ -925,7 +959,20 @@ function makeBike(){
 const BIKE=makeBike();scene.add(BIKE.root);BIKE.root.visible=false;
 const BIKE_BASE=4.6;
 
-let stops=[],P=[],SEG=[],pins=[],RN=[],RC=0;
+let stops=[],P=[],SEG=[],pins=[],RN=[],RC=0,LBL=[];
+const STATES=[["Andhra Pradesh",15.6,79.6],["Telangana",17.9,79.2],["Karnataka",14.6,75.9],["Kerala",10.3,76.6],["Tamil Nadu",11.1,78.5],["Maharashtra",19.5,76.2],["Goa",15.35,74.08],["Odisha",20.5,84.4],["Chhattisgarh",21.3,82.0],["Madhya Pradesh",23.5,78.3],["Gujarat",22.6,71.6],["Rajasthan",26.6,73.8],["Uttar Pradesh",27.0,80.6],["Bihar",25.7,85.7],["Jharkhand",23.6,85.4],["West Bengal",23.6,87.9],["Uttarakhand",30.1,79.2],["Himachal Pradesh",31.9,77.2],["Punjab",30.9,75.4],["Haryana",29.1,76.1],["Jammu & Kashmir",33.6,75.1],["Ladakh",34.3,77.6],["Assam",26.3,92.8],["Meghalaya",25.5,91.3],["Arunachal Pradesh",28.0,94.5],["Nagaland",26.1,94.4],["Manipur",24.7,93.9],["Mizoram",23.3,92.8],["Tripura",23.8,91.7],["Sikkim",27.6,88.5]];
+const CITIES1=[["New Delhi",28.61,77.21],["Mumbai",19.08,72.88],["Kolkata",22.57,88.36],["Chennai",13.08,80.27],["Bengaluru",12.97,77.59],["Hyderabad",17.385,78.487],["Ahmedabad",23.03,72.58],["Pune",18.52,73.86],["Jaipur",26.91,75.79],["Lucknow",26.85,80.95]];
+const CITIES2=[["Visakhapatnam",17.69,83.22],["Vijayawada",16.51,80.65],["Kochi",9.93,76.27],["Thiruvananthapuram",8.52,76.94],["Coimbatore",11.02,76.96],["Madurai",9.93,78.12],["Mysuru",12.3,76.64],["Mangaluru",12.91,74.86],["Hubballi",15.36,75.12],["Nagpur",21.15,79.09],["Bhopal",23.26,77.41],["Indore",22.72,75.86],["Surat",21.17,72.83],["Patna",25.59,85.14],["Bhubaneswar",20.3,85.82],["Guwahati",26.14,91.74],["Chandigarh",30.73,76.78],["Dehradun",30.32,78.03],["Varanasi",25.32,82.97],["Nashik",20.0,73.79],["Chhatrapati Sambhajinagar",19.88,75.34],["Raipur",21.25,81.63],["Ranchi",23.34,85.31],["Srinagar",34.08,74.8],["Kurnool",15.83,78.04],["Nellore",14.44,79.99],["Belagavi",15.85,74.5],["Kozhikode",11.26,75.78],["Salem",11.66,78.15],["Tiruchirappalli",10.79,78.7],["Davanagere",14.46,75.92],["Kalaburagi",17.33,76.83],["Solapur",17.66,75.91],["Kolhapur",16.7,74.24],["Rajahmundry",17.0,81.8],["Guntur",16.31,80.44],["Anantapur",14.68,77.6],["Kadapa",14.47,78.82],["Ballari",15.14,76.92],["Karimnagar",18.44,79.13],["Nizamabad",18.67,78.09],["Khammam",17.25,80.15],["Tirupati",13.63,79.42],["Warangal",17.97,79.59],["Panaji",15.49,73.83],["Thrissur",10.52,76.21],["Kannur",11.87,75.37],["Hosur",12.74,77.83],["Vellore",12.92,79.13],["Tumakuru",13.34,77.1]];
+function buildLabels(){const box=$('labels');box.textContent='';LBL=[];const seen=new Set(stops.map(s=>s.place.toLowerCase()));
+  const add=(n,la,lo,t)=>{if(t!=='st'&&seen.has(n.toLowerCase()))return;const [x,y]=proj(la,lo),e=document.createElement('div');e.className='lbl '+t;if(t!=='st')e.appendChild(document.createElement('i'));e.appendChild(document.createTextNode(n));e.style.visibility='hidden';box.appendChild(e);seen.add(n.toLowerCase());LBL.push({e,x:x-W2,z:y-H2,t,w:n.length*(t==='t1'?8:t==='st'?8.2:6.6)+14,h:t==='t1'?18:16})};
+  CITIES1.forEach(c=>add(c[0],c[1],c[2],'t1'));STATES.forEach(c=>add(c[0],c[1],c[2],'st'));CITIES2.forEach(c=>add(c[0],c[1],c[2],'t2'));PLACES.forEach(c=>add(c[0],c[2],c[3],'t3'))}
+function placeLabels(c){const occ=[];const hit=(a)=>occ.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
+  pins.forEach(p=>{if(p.style.visibility==='hidden'||p.style.display==='none')return;const m=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(p.style.transform);if(m){const x=+m[1],y=+m[2];occ.push([x-4,y-4,x+30+(p.classList.contains('lab')?p.querySelector('i').textContent.length*7.5:0),y+(p.classList.contains('lab')?54:32)])}});
+  const D=c.D,d0=DSTOP(),ovD=overview().D,far=scene.fog.far*.75;
+  LBL.forEach(L=>{let ok=L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:D<d0*2.3;
+    if(ok){V.set(L.x,LAND_H+.3,L.z);if(V.distanceTo(camera.position)>far)ok=false}
+    if(ok){V.project(camera);if(V.z>1)ok=false;else{const x=(V.x+1)/2*sw,y=(1-V.y)/2*sh,r=L.t==='st'?[x-L.w/2,y-L.h/2,x+L.w/2,y+L.h/2]:[x-4,y-L.h/2,x+L.w,y+L.h/2];if(r[2]<0||r[0]>sw||r[3]<60||r[1]>sh-70||hit(r))ok=false;else{occ.push(r);L.e.style.transform='translate('+r[0].toFixed(1)+'px,'+r[1].toFixed(1)+'px)'}}}
+    L.e.style.visibility=ok?'':'hidden'})}
 const CLOUD=[[.1,.2,.55,.9],[.45,.7,.75,.8],[.8,.35,.6,.85],[.25,.9,.9,.7],[.65,.05,.8,.75]];let CUM=[0];
 function setup(){
   const real=T.stops.slice().sort((a,b)=>pd(a.from)-pd(b.from));stops=[];
@@ -938,7 +985,7 @@ function setup(){
   RN=[];let rn=0;stops.forEach((x,i)=>{RN[i]=x.home?0:++rn});RC=rn;
   P=stops.map(s=>proj(+s.lat,+s.lng));
   SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(i%2?1:-1)*.18;SEG.push({a,b,c:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
-  buildRoute();
+  buildRoute();buildLabels();
   const vis=new Set(stops.map(s=>s.place.toLowerCase())),m4=new THREE.Matrix4();
   PLACES.forEach((p,k)=>{const [x,y]=proj(p[2],p[3]);const h=vis.has(p[0].toLowerCase());m4.makeScale(h?0:1,1,h?0:1);m4.setPosition(x-W2,LAND_H+.1,y-H2);towns.setMatrixAt(k,m4)});towns.instanceMatrix.needsUpdate=true;
   const pl=$('pins');pl.textContent='';
@@ -1035,6 +1082,7 @@ function render(force,dt){
   // pins
   const zoomed=c.D<DSTOP()*1.7;
   pins.forEach((p,i)=>{const [x,y,z]=project(P[i][0]-W2,LAND_H+.4,P[i][1]-H2);if(z>1||x<-80||x>sw+80||y<-80||y>sh+80){p.style.visibility='hidden';return}p.style.visibility='';p.style.transform='translate('+(x-13)+'px,'+(y-30)+'px)';const vis=c.idx,hm=stops[i].home&&stops[vis]&&stops[vis].home;p.classList.toggle('on',i===vis||!!hm);p.classList.toggle('done',vis>=0&&i<vis);p.classList.toggle('lab',zoomed&&(!phone()||Math.abs(i-vis)<=1))});
+  placeLabels(c);
   // hero & card
   if(c.explore)$('compass').style.transform='rotate('+(-CAM.az*180/Math.PI).toFixed(1)+'deg)';
   const hv=c.idx<0&&!c.explore;$('hint').lastChild.textContent=c.fin?' That is every road so far. Pick a trip to ride it again':' Scroll to ride along, or jump to a trip';$('hero').style.opacity=hv?1:0;$('hero').style.transform=hv?'none':'translateY(20px)';$('hero').style.pointerEvents=hv?'':'none';
@@ -1074,7 +1122,7 @@ const DMIN=()=>18,DMAX=()=>overview().D*1.4;
 function clampQ(q){q.D=Math.max(DMIN(),Math.min(DMAX(),q.D));q.pitch=Math.max(18,Math.min(89,q.pitch));q.tx=Math.max(-W2-300,Math.min(W2+300,q.tx));q.tz=Math.max(-H2-300,Math.min(H2+300,q.tz));return q}
 function expStep(dt){if(!EXP.goal)return false;const k=RM?1:1-Math.exp(-dt/.35),a=EXP.cur,b=EXP.goal;a.tx+=(b.tx-a.tx)*k;a.tz+=(b.tz-a.tz)*k;a.D*=Math.pow(b.D/a.D,k);a.pitch+=(b.pitch-a.pitch)*k;a.az+=angD(a.az,b.az)*k;
   if(Math.abs(b.tx-a.tx)+Math.abs(b.tz-a.tz)<.05&&Math.abs(Math.log(b.D/a.D))<.002&&Math.abs(b.pitch-a.pitch)<.05&&Math.abs(angD(a.az,b.az))<.001){Object.assign(a,b);EXP.goal=null;return false}return true}
-function enterExplore(){if(EXP.on)return;const c=camAt(cur);EXP.on=true;EXP.scroll=scrollY;EXP.sel=-1;EXP.cur=clampQ({tx:c.tx,tz:c.tz,D:c.D,pitch:c.pitch,az:CAM.az});EXP.goal=null;document.body.classList.add('exploring');$('expBtn').textContent='Back to story';$('expHelp').hidden=false;$('expHelp').textContent=matchMedia('(pointer:coarse)').matches?'Drag to move · pinch with two fingers to zoom in or out · twist to rotate · tap a pin for details':'Drag to move · scroll or pinch to zoom · right-drag to rotate · click a pin for details';clearTimeout(EXP.ht);EXP.ht=setTimeout(()=>{$('expHelp').hidden=true},6000);lastIdx=-9;render(true);kick()}
+function enterExplore(){if(EXP.on)return;const c=camAt(cur);EXP.on=true;EXP.scroll=scrollY;EXP.sel=-1;EXP.cur=clampQ({tx:c.tx,tz:c.tz,D:c.D,pitch:c.pitch,az:CAM.az});EXP.goal=null;if(c.idx<0){const fit=Math.max(G.W/(sw-40),G.H/(sh-150))*sh/(2*TF);EXP.goal=clampQ({tx:0,tz:-H2*.05,D:fit,pitch:89,az:0})}document.body.classList.add('exploring');$('expBtn').textContent='Back to story';$('expHelp').hidden=false;$('expHelp').textContent=matchMedia('(pointer:coarse)').matches?'Drag to move · pinch with two fingers to zoom in or out · twist to rotate · tap a pin for details':'Drag to move · scroll or pinch to zoom · right-drag to rotate · click a pin for details';clearTimeout(EXP.ht);EXP.ht=setTimeout(()=>{$('expHelp').hidden=true},6000);lastIdx=-9;render(true);kick()}
 function exitExplore(){if(!EXP.on)return;EXP.on=false;document.body.classList.remove('exploring');$('expBtn').textContent='Explore map';$('expHelp').hidden=true;scrollTo(0,EXP.scroll);cur=target=EXP.scroll/(innerHeight*SPAN);CAM.init=false;lastIdx=-9;render(true)}
 function expFocus(i){EXP.sel=i;const g=Object.assign({},EXP.goal||EXP.cur);g.tx=P[i][0]-W2;g.tz=P[i][1]-H2;g.D=Math.min(g.D,DSTOP()*1.3);if(g.pitch>70)g.pitch=48;EXP.goal=clampQ(g);lastIdx=-9;kick()}
 function upp(q){return 2*q.D*TF/sh}
@@ -1100,7 +1148,7 @@ const ptrEnd=e=>{EXP.ptrs.delete(e.pointerId)};stg.addEventListener('pointerup',
 stg.addEventListener('contextmenu',e=>{if(EXP.on)e.preventDefault()});
 stg.addEventListener('dblclick',e=>{if(EXP.on&&!e.target.closest('.pin'))expZoom(.45,e.clientX,e.clientY)});
 $('expBtn').onclick=()=>EXP.on?exitExplore():enterExplore();
-$('zIn').onclick=()=>expZoom(.6);$('zOut').onclick=()=>expZoom(1/.6);
+$('zIn').onclick=()=>expZoom(.6,sw/2,sh/2);$('zOut').onclick=()=>expZoom(1/.6,sw/2,sh/2);
 $('zNorth').onclick=()=>{const g=Object.assign({},EXP.goal||EXP.cur);g.az=0;g.pitch=89;EXP.goal=clampQ(g);kick()};
 $('zAll').onclick=()=>{const o=overview();EXP.sel=-1;lastIdx=-9;EXP.goal=clampQ({tx:o.tx,tz:o.tz,D:o.D,pitch:89,az:0});kick()};
 addEventListener('scroll',()=>{if(picking)return;target=scrollY/(innerHeight*SPAN);if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
