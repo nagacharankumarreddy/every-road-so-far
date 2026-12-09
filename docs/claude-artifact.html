@@ -672,9 +672,9 @@ const PLANE=makePlane();scene.add(PLANE.root);PLANE.root.visible=false;
 const BIKE=makeBike();scene.add(BIKE.root);BIKE.root.visible=false;
 const DUST=[],DG3=new THREE.SphereGeometry(.18,8,6);for(let k=0;k<48;k++){const m=new THREE.Mesh(DG3,new THREE.MeshBasicMaterial({color:0xd8c39a,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);DUST.push(m)}
 let dustI=0,dustAcc=0,smI=0,smAcc=0;const SMOKE=[],SG3=new THREE.SphereGeometry(.22,8,6);for(let k=0;k<36;k++){const m=new THREE.Mesh(SG3,new THREE.MeshBasicMaterial({color:0x9aa3a6,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);SMOKE.push(m)}const RW=new THREE.Vector3();
-function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*38;while(dustAcc>1){dustAcc--;const m=DUST[dustI++%DUST.length];BIKE.root.updateMatrixWorld();RW.set(-.95,.12,(Math.random()-.5)*.25);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.6*BS,(.5+Math.random()*.6)*BS,(Math.random()-.5)*.6*BS];m.visible=true}}
+function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);while(dustAcc>1){dustAcc--;const m=DUST[dustI++%DUST.length];BIKE.root.updateMatrixWorld();RW.set(-.95,.12,(Math.random()-.5)*.25);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.6*BS,(.5+Math.random()*.6)*BS,(Math.random()-.5)*.6*BS];m.visible=true}}
   DUST.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*1.25;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;const sc=u.s*(1.6-u.life*1.1);m.scale.setScalar(sc);m.material.opacity=.45*u.life*u.life});
-  if(moving&&!RM){smAcc+=dt*16;while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-.86,.52,.2);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
+  if(moving&&!RM){smAcc+=dt*(phone()?7:12);while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-.86,.52,.2);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
   SMOKE.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*.8;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;m.scale.setScalar(u.s*(.5+(1-u.life)*1.6));m.material.opacity=.3*u.life});
   return DUST.some(m=>m.visible)||SMOKE.some(m=>m.visible)}
 const BIKE_BASE=4.6;
@@ -697,7 +697,7 @@ function lblEl(L){if(L.e)return L.e;const e=document.createElement('div');e.clas
 function placeLabels(c){const occ=[];const hit=(a)=>occ.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
   pins.forEach(p=>{if(p.style.visibility==='hidden'||p.style.display==='none')return;const m=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(p.style.transform);if(m){const x=+m[1],y=+m[2];occ.push([x-4,y-4,x+30+(p.classList.contains('lab')?p.querySelector('i').textContent.length*7.5:0),y+(p.classList.contains('lab')?54:32)])}});
   const D=c.D,d0=DSTOP(),ovD=overview().D,far=c.gta?D*9:scene.fog.far*.75,cx=camera.position.x,cz=camera.position.z,rad=Math.min(far,D*4.5+40);let shown=0;
-  const ord=LBL.filter(L=>L.vis).concat(LBL.filter(L=>!L.vis));ord.forEach(L=>{let ok=shown<160&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
+  const ord=LBL.filter(L=>L.vis).concat(LBL.filter(L=>!L.vis));ord.forEach(L=>{let ok=shown<(phone()?70:140)&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
     if(ok&&(Math.abs(L.x-TGT.x)>rad*1.6||Math.abs(L.z-TGT.z)>rad*1.6))ok=false;
     if(ok){V.set(L.x,LAND_H+.3,L.z);if(V.distanceTo(camera.position)>far)ok=false}
     if(ok){V.project(camera);if(V.z>1)ok=false;else{const x=(V.x+1)/2*sw,y=(1-V.y)/2*sh,r=L.t==='st'?[x-L.w/2,y-L.h/2,x+L.w/2,y+L.h/2]:[x-4,y-L.h/2,x+L.w,y+L.h/2];if(r[2]<0||r[0]>sw||r[3]<60||r[1]>sh-70||hit(r))ok=false;else{occ.push(r);shown++;lblEl(L).style.transform='translate('+r[0].toFixed(1)+'px,'+r[1].toFixed(1)+'px)'}}}
@@ -761,7 +761,7 @@ const bell=g=>(1-Math.cos(2*Math.PI*g))/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const angD=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const headOf=(dx,dy)=>Math.atan2(dx,-dy); // camera azimuth: 0 looks north
-function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&renderer&&canvas.width){render(true);return}sw=nw;sh=nh;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.75:2));renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
+function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&renderer&&canvas.width){render(true);return}sw=nw;sh=nh;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.25:1.75));renderer.shadowMap.enabled=!phone();renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
 const DSTOP=()=>phone()?118:96;
 function overview(){const hh=$('hero').offsetHeight;const r=phone()?{x0:12,x1:sw-12,y0:64,y1:sh-hh-100}:{x0:Math.min(sw*.4,540),x1:sw-32,y0:70,y1:sh-78};const upp=Math.max(G.W/(r.x1-r.x0),G.H/(r.y1-r.y0));return{tx:-((r.x0+r.x1)/2-sw/2)*upp,tz:-((r.y0+r.y1)/2-sh/2)*upp,D:upp*sh/(2*TF),pitch:89,az:0}}
 const drone=()=>MODE==='top';const gta=()=>(MODE==='side'||MODE==='night')&&!EXP.on;const DG=()=>phone()?24:20;
@@ -801,7 +801,7 @@ function render(force,dt){
   camera.position.set(TGT.x-fx*hd,TGT.y+c.D*Math.sin(pr),TGT.z-fz*hd);camera.lookAt(TGT);
   const wantFov=c.gta?(c.travel&&Math.abs(target-cur)>.0004?62:56):FOV;CAM.fov=CAM.fov||FOV;CAM.fov+=(wantFov-CAM.fov)*(force?1:1-Math.exp(-(dt||.016)/.4));if(Math.abs(camera.fov-CAM.fov)>.01){camera.fov=CAM.fov;camera.updateProjectionMatrix()}
   const sky=MODE==='side'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex());CAM.hr=null}
-  if(MODE==='side'&&!c.explore&&stops.length){const hr=hourAt(c);if(CAM.hr==null||Math.abs(hr-CAM.hr)>.05){CAM.hr=hr;applyHour(hr,sky)}}else if(CAM.hr!=null){CAM.hr=null;applyLook()}
+  if(MODE==='side'&&!c.explore&&stops.length){const hr=hourAt(c);if(CAM.hr==null||Math.abs(hr-CAM.hr)>.25){CAM.hr=hr;applyHour(hr,sky)}}else if(CAM.hr!=null){CAM.hr=null;applyLook()}
   scene.fog.near=c.D*(sky?4:1.5);scene.fog.far=c.D*(c.pitch>80?20:sky?22:5.5);
   ensureTubes(c.gta?BIKE_BASE*c.D/DSTOP()*.16:Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.flight.dashSize=c.D*.03;MAT.flight.gapSize=c.D*.022;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
   for(let k=0;k<TUBES.length;k++)setDone(k,c.travel?(k<c.seg?1:k===c.seg?c.f:0):(k<c.seg+1?1:0));
@@ -1172,9 +1172,9 @@ const PLANE=makePlane();scene.add(PLANE.root);PLANE.root.visible=false;
 const BIKE=makeBike();scene.add(BIKE.root);BIKE.root.visible=false;
 const DUST=[],DG3=new THREE.SphereGeometry(.18,8,6);for(let k=0;k<48;k++){const m=new THREE.Mesh(DG3,new THREE.MeshBasicMaterial({color:0xd8c39a,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);DUST.push(m)}
 let dustI=0,dustAcc=0,smI=0,smAcc=0;const SMOKE=[],SG3=new THREE.SphereGeometry(.22,8,6);for(let k=0;k<36;k++){const m=new THREE.Mesh(SG3,new THREE.MeshBasicMaterial({color:0x9aa3a6,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);SMOKE.push(m)}const RW=new THREE.Vector3();
-function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*38;while(dustAcc>1){dustAcc--;const m=DUST[dustI++%DUST.length];BIKE.root.updateMatrixWorld();RW.set(-.95,.12,(Math.random()-.5)*.25);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.6*BS,(.5+Math.random()*.6)*BS,(Math.random()-.5)*.6*BS];m.visible=true}}
+function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);while(dustAcc>1){dustAcc--;const m=DUST[dustI++%DUST.length];BIKE.root.updateMatrixWorld();RW.set(-.95,.12,(Math.random()-.5)*.25);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.6*BS,(.5+Math.random()*.6)*BS,(Math.random()-.5)*.6*BS];m.visible=true}}
   DUST.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*1.25;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;const sc=u.s*(1.6-u.life*1.1);m.scale.setScalar(sc);m.material.opacity=.45*u.life*u.life});
-  if(moving&&!RM){smAcc+=dt*16;while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-.86,.52,.2);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
+  if(moving&&!RM){smAcc+=dt*(phone()?7:12);while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-.86,.52,.2);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
   SMOKE.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*.8;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;m.scale.setScalar(u.s*(.5+(1-u.life)*1.6));m.material.opacity=.3*u.life});
   return DUST.some(m=>m.visible)||SMOKE.some(m=>m.visible)}
 const BIKE_BASE=4.6;
@@ -1197,7 +1197,7 @@ function lblEl(L){if(L.e)return L.e;const e=document.createElement('div');e.clas
 function placeLabels(c){const occ=[];const hit=(a)=>occ.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
   pins.forEach(p=>{if(p.style.visibility==='hidden'||p.style.display==='none')return;const m=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(p.style.transform);if(m){const x=+m[1],y=+m[2];occ.push([x-4,y-4,x+30+(p.classList.contains('lab')?p.querySelector('i').textContent.length*7.5:0),y+(p.classList.contains('lab')?54:32)])}});
   const D=c.D,d0=DSTOP(),ovD=overview().D,far=c.gta?D*9:scene.fog.far*.75,cx=camera.position.x,cz=camera.position.z,rad=Math.min(far,D*4.5+40);let shown=0;
-  const ord=LBL.filter(L=>L.vis).concat(LBL.filter(L=>!L.vis));ord.forEach(L=>{let ok=shown<160&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
+  const ord=LBL.filter(L=>L.vis).concat(LBL.filter(L=>!L.vis));ord.forEach(L=>{let ok=shown<(phone()?70:140)&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
     if(ok&&(Math.abs(L.x-TGT.x)>rad*1.6||Math.abs(L.z-TGT.z)>rad*1.6))ok=false;
     if(ok){V.set(L.x,LAND_H+.3,L.z);if(V.distanceTo(camera.position)>far)ok=false}
     if(ok){V.project(camera);if(V.z>1)ok=false;else{const x=(V.x+1)/2*sw,y=(1-V.y)/2*sh,r=L.t==='st'?[x-L.w/2,y-L.h/2,x+L.w/2,y+L.h/2]:[x-4,y-L.h/2,x+L.w,y+L.h/2];if(r[2]<0||r[0]>sw||r[3]<60||r[1]>sh-70||hit(r))ok=false;else{occ.push(r);shown++;lblEl(L).style.transform='translate('+r[0].toFixed(1)+'px,'+r[1].toFixed(1)+'px)'}}}
@@ -1261,7 +1261,7 @@ const bell=g=>(1-Math.cos(2*Math.PI*g))/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const angD=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const headOf=(dx,dy)=>Math.atan2(dx,-dy); // camera azimuth: 0 looks north
-function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&renderer&&canvas.width){render(true);return}sw=nw;sh=nh;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.75:2));renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
+function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&renderer&&canvas.width){render(true);return}sw=nw;sh=nh;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.25:1.75));renderer.shadowMap.enabled=!phone();renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
 const DSTOP=()=>phone()?118:96;
 function overview(){const hh=$('hero').offsetHeight;const r=phone()?{x0:12,x1:sw-12,y0:64,y1:sh-hh-100}:{x0:Math.min(sw*.4,540),x1:sw-32,y0:70,y1:sh-78};const upp=Math.max(G.W/(r.x1-r.x0),G.H/(r.y1-r.y0));return{tx:-((r.x0+r.x1)/2-sw/2)*upp,tz:-((r.y0+r.y1)/2-sh/2)*upp,D:upp*sh/(2*TF),pitch:89,az:0}}
 const drone=()=>MODE==='top';const gta=()=>(MODE==='side'||MODE==='night')&&!EXP.on;const DG=()=>phone()?24:20;
@@ -1301,7 +1301,7 @@ function render(force,dt){
   camera.position.set(TGT.x-fx*hd,TGT.y+c.D*Math.sin(pr),TGT.z-fz*hd);camera.lookAt(TGT);
   const wantFov=c.gta?(c.travel&&Math.abs(target-cur)>.0004?62:56):FOV;CAM.fov=CAM.fov||FOV;CAM.fov+=(wantFov-CAM.fov)*(force?1:1-Math.exp(-(dt||.016)/.4));if(Math.abs(camera.fov-CAM.fov)>.01){camera.fov=CAM.fov;camera.updateProjectionMatrix()}
   const sky=MODE==='side'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex());CAM.hr=null}
-  if(MODE==='side'&&!c.explore&&stops.length){const hr=hourAt(c);if(CAM.hr==null||Math.abs(hr-CAM.hr)>.05){CAM.hr=hr;applyHour(hr,sky)}}else if(CAM.hr!=null){CAM.hr=null;applyLook()}
+  if(MODE==='side'&&!c.explore&&stops.length){const hr=hourAt(c);if(CAM.hr==null||Math.abs(hr-CAM.hr)>.25){CAM.hr=hr;applyHour(hr,sky)}}else if(CAM.hr!=null){CAM.hr=null;applyLook()}
   scene.fog.near=c.D*(sky?4:1.5);scene.fog.far=c.D*(c.pitch>80?20:sky?22:5.5);
   ensureTubes(c.gta?BIKE_BASE*c.D/DSTOP()*.16:Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.flight.dashSize=c.D*.03;MAT.flight.gapSize=c.D*.022;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
   for(let k=0;k<TUBES.length;k++)setDone(k,c.travel?(k<c.seg?1:k===c.seg?c.f:0):(k<c.seg+1?1:0));
