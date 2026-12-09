@@ -90,6 +90,19 @@ body.night .pin b{box-shadow:0 0 14px rgba(255,197,61,.45)}
 #tl .d.on{border-color:#fff;background:var(--route)}
 #tl .yr{position:absolute;top:28px;font-size:12px;color:#86a6a6;transform:translateX(-50%);white-space:nowrap}
 #track{height:1000vh}
+#expBtn{min-height:38px;padding:0 14px;font-size:14px;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(251,246,234,.5)}
+body.exploring #expBtn{background:var(--route);color:#fff;box-shadow:none}
+body.exploring{overflow:hidden}
+body.exploring #stage{touch-action:none;cursor:grab}
+body.exploring #stage:active{cursor:grabbing}
+body.exploring #mode,body.exploring #lbT,body.exploring #lbB,body.exploring #chapter{display:none}
+#zoomui{position:fixed;right:var(--sider);bottom:90px;display:none;flex-direction:column;background:var(--paper);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden;z-index:4}
+body.exploring #zoomui{display:flex}
+#zoomui button{width:44px;height:44px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:700 20px/1 Inter,sans-serif;display:grid;place-items:center}
+#zoomui button:last-child{border-bottom:0;font-size:12px}
+#zoomui button:hover{background:#f1e8d3}
+#expHelp{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:rgba(8,39,48,.9);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;z-index:4;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+body.exploring #card{top:auto;bottom:90px;right:calc(var(--sider) + 60px)}
 #plBtn{min-height:38px;padding:0 14px;font-size:14px;background:var(--gold);color:var(--ink)}
 #tchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #tchips button{border:0;border-radius:999px;padding:8px 12px;min-height:36px;font:600 13px Inter,sans-serif;background:rgba(251,246,234,.14);color:var(--paper);text-align:left}
@@ -134,6 +147,10 @@ textarea{min-height:70px;resize:vertical}
 #pickbar button{border:0;background:#fff;color:var(--route);border-radius:999px;padding:6px 12px;font-weight:700}
 body.picking #stage{cursor:crosshair}
 @media(max-width:760px){
+#expBtn{padding:0 10px}
+body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
+#zoomui{bottom:84px}
+#expHelp{bottom:auto;top:120px;font-size:13px;border-radius:14px}
 #tchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--sider))}
 #tchips button{flex:0 0 auto}
 #plBtn{padding:0 12px}
@@ -158,8 +175,9 @@ body.picking #stage{cursor:crosshair}
 @media(prefers-reduced-motion:reduce){#hint span{animation:none}#card,#hero{transition:none}}
 </style>
 
-<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="pins"></div></div><div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
+<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
+<div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
+<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
 <article id="card" class="off" aria-live="polite"><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><a id="gmap" target="_blank" rel="noopener">Open in Maps</a></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
@@ -394,9 +412,9 @@ const V=new THREE.Vector3(),TGT=new THREE.Vector3();
 function project(x,y,z){V.set(x,y,z).project(camera);return[(V.x+1)/2*sw,(1-V.y)/2*sh,V.z]}
 function render(force,dt){
   if(!renderer)return;
-  const c=camAt(cur);dt=dt||0;
-  const kAz=force||RM||!CAM.init?1:1-Math.exp(-dt/.7);CAM.az+=angD(CAM.az,c.az)*kAz;CAM.init=true;
-  const offR=phone()?0:c.D*.17*(c.idx<0?0:1),offF=phone()&&c.idx>=0?c.D*.14:0;
+  dt=dt||0;const c=EXP.on?expCam():camAt(cur);
+  const kAz=force||RM||!CAM.init||c.explore?1:1-Math.exp(-dt/.7);CAM.az+=angD(CAM.az,c.az)*kAz;CAM.init=true;
+  const offR=phone()||c.explore?0:c.D*.17*(c.idx<0?0:1),offF=phone()&&c.idx>=0&&!c.explore?c.D*.14:0;
   const fx=Math.sin(CAM.az),fz=-Math.cos(CAM.az),rx=Math.cos(CAM.az),rz=Math.sin(CAM.az);
   TGT.set(c.tx+rx*offR-fx*offF,LAND_H,c.tz+rz*offR-fz*offF);
   const pr=c.pitch*Math.PI/180,hd=c.D*Math.cos(pr);
@@ -429,15 +447,16 @@ function render(force,dt){
   const zoomed=c.D<DSTOP()*1.7;
   pins.forEach((p,i)=>{const [x,y,z]=project(P[i][0]-W2,LAND_H+.4,P[i][1]-H2);if(z>1||x<-80||x>sw+80||y<-80||y>sh+80){p.style.visibility='hidden';return}p.style.visibility='';p.style.transform='translate('+(x-13)+'px,'+(y-30)+'px)';const vis=c.idx,hm=stops[i].home&&stops[vis]&&stops[vis].home;p.classList.toggle('on',i===vis||!!hm);p.classList.toggle('done',vis>=0&&i<vis);p.classList.toggle('lab',zoomed&&(!phone()||Math.abs(i-vis)<=1))});
   // hero & card
-  const hv=c.idx<0;$('hint').lastChild.textContent=c.fin?' That is every road so far. Pick a trip to ride it again':' Scroll to ride along, or jump to a trip';$('hero').style.opacity=hv?1:0;$('hero').style.transform=hv?'none':'translateY(20px)';$('hero').style.pointerEvents=hv?'':'none';
+  if(c.explore)$('compass').style.transform='rotate('+(-CAM.az*180/Math.PI).toFixed(1)+'deg)';
+  const hv=c.idx<0&&!c.explore;$('hint').lastChild.textContent=c.fin?' That is every road so far. Pick a trip to ride it again':' Scroll to ride along, or jump to a trip';$('hero').style.opacity=hv?1:0;$('hero').style.transform=hv?'none':'translateY(20px)';$('hero').style.pointerEvents=hv?'':'none';
   if(c.idx!==lastIdx||force){lastIdx=c.idx;showCard(c.idx)}
   $('card').classList.toggle('off',c.idx<0||!!c.travel&&c.f>.06&&c.f<.94);
   // timeline
   let now=null;
-  if(c.idx>=0&&stops.length){const i=c.travel?c.seg:Math.min(Math.floor(cur-1),stops.length-1);now=c.travel?lerp(+pd(stops[i].from),+pd(stops[i+1].from),c.f):+pd(stops[Math.max(0,i)].from)}
+  if(c.explore){if(c.idx>=0)now=+pd(stops[c.idx].from)}else if(c.idx>=0&&stops.length){const i=c.travel?c.seg:Math.min(Math.floor(cur-1),stops.length-1);now=c.travel?lerp(+pd(stops[i].from),+pd(stops[i+1].from),c.f):+pd(stops[Math.max(0,i)].from)}
   const fillPct=now===null?0:((now-t0)/(t1-t0)*100);$('tl').querySelector('.fill').style.width=Math.max(0,fillPct)+'%';
   $('tl').querySelectorAll('.d').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===c.idx);b.classList.toggle('done',c.idx>=0&&i<c.idx)});
-  const wh=$('when');if(now===null){wh.firstChild.textContent='India';wh.lastChild.textContent=RC?'All '+RC+' stops':'No trips yet'}else{const d=new Date(now);wh.firstChild.textContent=MON[d.getMonth()]+' '+d.getFullYear();const kmNow=c.travel?lerp(CUM[c.seg],CUM[c.seg+1],c.f):CUM[Math.max(0,c.idx)]||0;wh.lastChild.textContent=(c.jump?'Next trip':c.travel?'On the road':stops[c.idx].home?'Home':'Stop '+RN[c.idx]+' of '+RC)+' · '+Math.round(kmNow).toLocaleString('en-IN')+' km'}
+  const wh=$('when');if(now===null){wh.firstChild.textContent='India';wh.lastChild.textContent=RC?'All '+RC+' stops':'No trips yet'}else{const d=new Date(now);wh.firstChild.textContent=MON[d.getMonth()]+' '+d.getFullYear();const kmNow=c.explore?(CUM[c.idx]||0):c.travel?lerp(CUM[c.seg],CUM[c.seg+1],c.f):CUM[Math.max(0,c.idx)]||0;wh.lastChild.textContent=(c.explore?(stops[c.idx].home?'Home':'Stop '+RN[c.idx]+' of '+RC):c.jump?'Next trip':c.travel?'On the road':stops[c.idx].home?'Home':'Stop '+RN[c.idx]+' of '+RC)+' · '+Math.round(kmNow).toLocaleString('en-IN')+' km'}
   return Math.abs(angD(CAM.az,c.az))>.002||(!!bk&&Math.abs(CAM.lean-(CAM.leanT||0))>.002);
 }
 function showCard(i){
@@ -452,12 +471,42 @@ function showCard(i){
 }
 $('shPrev').onclick=()=>$('shots').scrollBy({left:-$('shots').clientWidth,behavior:'smooth'});
 $('shNext').onclick=()=>$('shots').scrollBy({left:$('shots').clientWidth,behavior:'smooth'});
-$('nextBtn').onclick=()=>{const i=lastIdx;if(i>=stops.length-1)goTop();else goStop(i+1)};$('prevBtn').onclick=()=>{if(lastIdx>0)goStop(lastIdx-1)};
-function goStop(i){if(picking)return;const tt=1+i+.1,far=Math.abs(tt-cur)>1.6;if(far){cur=Math.max(0,tt-.35);target=cur;CAM.init=false}scrollTo({top:tt*innerHeight*SPAN,behavior:RM||far?'auto':'smooth'});if(far){target=tt;if(!raf)raf=requestAnimationFrame(tick)}}
+$('nextBtn').onclick=()=>{const i=lastIdx;if(EXP.on){expFocus(Math.min(stops.length-1,Math.max(0,i+1)));return}if(i>=stops.length-1)goTop();else goStop(i+1)};$('prevBtn').onclick=()=>{if(lastIdx>0)goStop(lastIdx-1)};
+function goStop(i){if(picking)return;if(EXP.on){expFocus(i);return}const tt=1+i+.1,far=Math.abs(tt-cur)>1.6;if(far){cur=Math.max(0,tt-.35);target=cur;CAM.init=false}scrollTo({top:tt*innerHeight*SPAN,behavior:RM||far?'auto':'smooth'});if(far){target=tt;if(!raf)raf=requestAnimationFrame(tick)}}
 function goTop(){if(cur>1.6){cur=.4;target=cur;CAM.init=false}scrollTo({top:0,behavior:RM?'auto':'smooth'});target=0;if(!raf)raf=requestAnimationFrame(tick)}
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();goStop(Math.min(stops.length-1,Math.max(0,lastIdx+1)))}if(e.key==='ArrowLeft'){e.preventDefault();lastIdx<=0?scrollTo({top:0,behavior:'smooth'}):goStop(lastIdx-1)}});
 let raf=0;
-function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;const busy=render(false,dt);if(cur!==target||busy)raf=requestAnimationFrame(tick);else lastT=0}
+function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;let moving=false;if(EXP.on)moving=expStep(dt);const busy=render(false,dt);if(cur!==target||busy||moving)raf=requestAnimationFrame(tick);else lastT=0}
+/* ---------- explore: free pan / zoom / rotate like a map app ---------- */
+const EXP={on:false,sel:-1,cur:null,goal:null,scroll:0,ptrs:new Map()};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+function expCam(){const q=EXP.cur;return{tx:q.tx,tz:q.tz,D:q.D,pitch:q.pitch,az:q.az,idx:EXP.sel,seg:SEG.length,f:1,explore:1,bike:EXP.sel>=0?{x:P[EXP.sel][0],y:P[EXP.sel][1],h:stopHead(EXP.sel),park:1}:null}}
+const DMIN=()=>18,DMAX=()=>overview().D*1.4;
+function clampQ(q){q.D=Math.max(DMIN(),Math.min(DMAX(),q.D));q.pitch=Math.max(18,Math.min(89,q.pitch));q.tx=Math.max(-W2-300,Math.min(W2+300,q.tx));q.tz=Math.max(-H2-300,Math.min(H2+300,q.tz));return q}
+function expStep(dt){if(!EXP.goal)return false;const k=RM?1:1-Math.exp(-dt/.35),a=EXP.cur,b=EXP.goal;a.tx+=(b.tx-a.tx)*k;a.tz+=(b.tz-a.tz)*k;a.D*=Math.pow(b.D/a.D,k);a.pitch+=(b.pitch-a.pitch)*k;a.az+=angD(a.az,b.az)*k;
+  if(Math.abs(b.tx-a.tx)+Math.abs(b.tz-a.tz)<.05&&Math.abs(Math.log(b.D/a.D))<.002&&Math.abs(b.pitch-a.pitch)<.05&&Math.abs(angD(a.az,b.az))<.001){Object.assign(a,b);EXP.goal=null;return false}return true}
+function enterExplore(){if(EXP.on)return;const c=camAt(cur);EXP.on=true;EXP.scroll=scrollY;EXP.sel=-1;EXP.cur=clampQ({tx:c.tx,tz:c.tz,D:c.D,pitch:c.pitch,az:CAM.az});EXP.goal=null;document.body.classList.add('exploring');$('expBtn').textContent='Back to story';$('expHelp').hidden=false;clearTimeout(EXP.ht);EXP.ht=setTimeout(()=>{$('expHelp').hidden=true},6000);lastIdx=-9;render(true);kick()}
+function exitExplore(){if(!EXP.on)return;EXP.on=false;document.body.classList.remove('exploring');$('expBtn').textContent='Explore map';$('expHelp').hidden=true;scrollTo(0,EXP.scroll);cur=target=EXP.scroll/(innerHeight*SPAN);CAM.init=false;lastIdx=-9;render(true)}
+function expFocus(i){EXP.sel=i;const g=Object.assign({},EXP.goal||EXP.cur);g.tx=P[i][0]-W2;g.tz=P[i][1]-H2;g.D=Math.min(g.D,DSTOP()*1.3);if(g.pitch>70)g.pitch=48;EXP.goal=clampQ(g);lastIdx=-9;kick()}
+function upp(q){return 2*q.D*TF/sh}
+function groundAt(x,y){const r=new THREE.Raycaster();r.setFromCamera({x:x/sw*2-1,y:-(y/sh)*2+1},camera);const pt=new THREE.Vector3();return r.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-LAND_H),pt)?pt:null}
+function expPan(dx,dy){const q=EXP.goal||EXP.cur,u=upp(q),sp=Math.max(.35,Math.sin(q.pitch*Math.PI/180)),fx=Math.sin(q.az),fz=-Math.cos(q.az),rx=Math.cos(q.az),rz=Math.sin(q.az);[EXP.cur].concat(EXP.goal?[EXP.goal]:[]).forEach(o=>{o.tx-=rx*dx*u-fx*dy*u/sp;o.tz-=rz*dx*u-fz*dy*u/sp;clampQ(o)})}
+function expZoom(f,x,y){const q=EXP.goal?Object.assign({},EXP.goal):Object.assign({},EXP.cur),nD=Math.max(DMIN(),Math.min(DMAX(),q.D*f)),pt=x==null?null:groundAt(x,y);if(pt){const m=1-nD/q.D;q.tx+=(pt.x-q.tx)*m;q.tz+=(pt.z-q.tz)*m}q.D=nD;EXP.goal=clampQ(q);kick()}
+function expRotate(da,dp){[EXP.cur].concat(EXP.goal?[EXP.goal]:[]).forEach(o=>{o.az+=da;o.pitch-=dp;clampQ(o)})}
+const stg=$('stage');
+stg.addEventListener('wheel',e=>{if(!EXP.on)return;e.preventDefault();expZoom(Math.exp((e.deltaMode===1?e.deltaY*16:e.deltaY)*.0016),e.clientX,e.clientY)},{passive:false});
+stg.addEventListener('pointerdown',e=>{if(!EXP.on||picking||e.target.closest('.pin'))return;try{stg.setPointerCapture(e.pointerId)}catch(_){}EXP.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey||e.ctrlKey});EXP.goal=null});
+stg.addEventListener('pointermove',e=>{if(!EXP.on||!EXP.ptrs.has(e.pointerId))return;const p=EXP.ptrs.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(EXP.ptrs.size===1){if(p.b===2||p.sh)expRotate(dx*.006,dy*.25);else expPan(dx,dy)}
+  else if(EXP.ptrs.size===2){const vs=[...EXP.ptrs.values()],o=vs[0]===p?vs[1]:vs[0],d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y),a0=Math.atan2(p.y-o.y,p.x-o.x),a1=Math.atan2(e.clientY-o.y,e.clientX-o.x);if(d1>10){const q=EXP.cur;q.D=Math.max(DMIN(),Math.min(DMAX(),q.D*d0/d1))}expRotate(-angD(a0,a1),0);expPan(dx/2,dy/2)}
+  p.x=e.clientX;p.y=e.clientY;render(false,0)});
+const ptrEnd=e=>{EXP.ptrs.delete(e.pointerId)};stg.addEventListener('pointerup',ptrEnd);stg.addEventListener('pointercancel',ptrEnd);
+stg.addEventListener('contextmenu',e=>{if(EXP.on)e.preventDefault()});
+stg.addEventListener('dblclick',e=>{if(EXP.on&&!e.target.closest('.pin'))expZoom(.45,e.clientX,e.clientY)});
+$('expBtn').onclick=()=>EXP.on?exitExplore():enterExplore();
+$('zIn').onclick=()=>expZoom(.6);$('zOut').onclick=()=>expZoom(1/.6);
+$('zNorth').onclick=()=>{const g=Object.assign({},EXP.goal||EXP.cur);g.az=0;g.pitch=89;EXP.goal=clampQ(g);kick()};
+$('zAll').onclick=()=>{const o=overview();EXP.sel=-1;lastIdx=-9;EXP.goal=clampQ({tx:o.tx,tz:o.tz,D:o.D,pitch:89,az:0});kick()};
 addEventListener('scroll',()=>{if(picking)return;target=scrollY/(innerHeight*SPAN);if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
 const ro=new ResizeObserver(()=>layout());ro.observe(document.documentElement);
 
