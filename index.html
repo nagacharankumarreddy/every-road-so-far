@@ -451,19 +451,22 @@ function layout(){sw=innerWidth;sh=innerHeight;if(renderer){renderer.setPixelRat
 const DSTOP=()=>phone()?118:96;
 function overview(){const hh=$('hero').offsetHeight;const r=phone()?{x0:12,x1:sw-12,y0:64,y1:sh-hh-100}:{x0:Math.min(sw*.4,540),x1:sw-32,y0:70,y1:sh-78};const upp=Math.max(G.W/(r.x1-r.x0),G.H/(r.y1-r.y0));return{tx:-((r.x0+r.x1)/2-sw/2)*upp,tz:-((r.y0+r.y1)/2-sh/2)*upp,D:upp*sh/(2*TF),pitch:89,az:0}}
 const drone=()=>MODE==='top';const gta=()=>MODE==='gta'&&!EXP.on;const DG=()=>phone()?24:20;
+function arrHead(i){const S=SEG[i-1];if(!S||S.jump)return null;const d=bezD(S,1);return headOf(d[0],d[1])}
+function depHead(i){const S=SEG[i];if(!S||S.jump)return null;const d=bezD(S,0);return headOf(d[0],d[1])}
+function holdHead(i,fr){const a=arrHead(i),d=depHead(i);if(a!=null&&d!=null)return a+angD(a,d)*ease((fr-.35)/.65);return d!=null?d:a!=null?a:stopHead(i)}
 function stopHead(i){if(!stops.length)return 0;if(P[i+1])return headOf(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(P[i-1])return headOf(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return 0}
 function camAt(t){
   const N=stops.length,ov=overview();
   if(!N)return{...ov,idx:-1,seg:-1,f:0,bike:null};
   const G3=gta(),pStop=G3?10:drone()?62:34,D0=G3?DG():DSTOP();
   const ah=(x,y,h,d)=>G3?[x+Math.sin(h)*d,y-Math.cos(h)*d]:[x,y];
-  const st=i=>{const h=stopHead(i),a=ah(P[i][0],P[i][1],h,D0*.6);return{tx:a[0]-W2,tz:a[1]-H2,D:D0,pitch:pStop,az:drone()?0:h,gta:G3,bike:{x:P[i][0],y:P[i][1],h,park:1}}};
-  if(t<1){const e=ease(t),s=st(0);return{tx:lerp(ov.tx,s.tx,e),tz:lerp(ov.tz,s.tz,e),D:ov.D*Math.pow(s.D/ov.D,e),pitch:lerp(ov.pitch,s.pitch,ease(Math.min(1,t*1.15))),az:s.az*e,idx:t<.6?-1:0,seg:-1,f:0,ov:1-e,bike:t>.55?s.bike:null}}
+  const st=(i,fr)=>{const h=holdHead(i,fr===undefined?1:fr),a=ah(P[i][0],P[i][1],h,D0*.6);return{tx:a[0]-W2,tz:a[1]-H2,D:D0,pitch:pStop,az:drone()?0:h,gta:G3,bike:{x:P[i][0],y:P[i][1],h,park:1}}};
+  if(t<1){const e=ease(t),s=st(0,0);return{tx:lerp(ov.tx,s.tx,e),tz:lerp(ov.tz,s.tz,e),D:ov.D*Math.pow(s.D/ov.D,e),pitch:lerp(ov.pitch,s.pitch,ease(Math.min(1,t*1.15))),az:s.az*e,idx:t<.6?-1:0,seg:-1,f:0,ov:1-e,bike:t>.55?s.bike:null}}
   const u=t-1,i=Math.min(Math.floor(u),N-1),f=u-i;
-  if(u>N-1+.5){const ff=ease((u-(N-1)-.5)/1.1),s=st(N-1);return{tx:lerp(s.tx,ov.tx,ff),tz:lerp(s.tz,ov.tz,ff),D:s.D*Math.pow(ov.D/s.D,ff),pitch:lerp(s.pitch,ov.pitch,ff),az:s.az*(1-ff),idx:ff<.55?N-1:-1,seg:N-2,f:1,fin:1,ov:ff,bike:ff<.35?s.bike:null}}
-  if(i>=N-1||f<HOLD)return{...st(i),idx:i,seg:i-1,f:1};
+  if(u>N-1+.5){const ff=ease((u-(N-1)-.5)/1.1),s=st(N-1,0);return{tx:lerp(s.tx,ov.tx,ff),tz:lerp(s.tz,ov.tz,ff),D:s.D*Math.pow(ov.D/s.D,ff),pitch:lerp(s.pitch,ov.pitch,ff),az:s.az*(1-ff),idx:ff<.55?N-1:-1,seg:N-2,f:1,fin:1,ov:ff,bike:ff<.35?s.bike:null}}
+  if(i>=N-1||f<HOLD)return{...st(i,i>=N-1?0:f/HOLD),idx:i,seg:i-1,f:1};
   const g=ease((f-HOLD)/(1-HOLD)),S=SEG[i],p=bez(S,g),dv=bezD(S,g),h=headOf(dv[0],dv[1]);
-  if(S.jump){const Dj=Math.max(D0*2.5,Math.min(D0*9,S.L*1.5)),bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*Math.pow(Dj/D0,bj),pitch:Math.min(86,pStop+48*bj),az:drone()?0:lerp(stopHead(i),stopHead(i+1),g),idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,bike:null}}
+  if(S.jump){const Dj=Math.max(D0*2.5,Math.min(D0*9,S.L*1.5)),bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*Math.pow(Dj/D0,bj),pitch:Math.min(86,pStop+48*bj),az:drone()?0:lerp(stopHead(i),stopHead(i+1),g),idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,bike:g>.78?{x:P[i+1][0],y:P[i+1][1],h:holdHead(i+1,0),park:1}:g<.18?{x:P[i][0],y:P[i][1],h:holdHead(i,1),park:1}:null}}
   const ph=(i*2.39)%6.283,env=Math.pow(Math.sin(Math.PI*g),.7),orb=RM?0:env*Math.sin(2*Math.PI*g*1.15+ph),tilt=RM?0:env*Math.sin(2*Math.PI*g*1.7+ph*1.3);
   if(G3){const ao=.6*orb,a=ah(p[0],p[1],h,D0*.6*Math.cos(ao*1.6));return{tx:a[0]-W2,tz:a[1]-H2,D:D0*(1-.12*env),pitch:pStop+5*tilt,az:h+ao,gta:1,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}}
   const Dm=Math.max(D0,Math.min(D0*1.7,S.L*1.1)),b=bell(g),D=D0*Math.pow(Dm/D0,b)*(drone()?1:1-.3*env);
@@ -490,7 +493,6 @@ function render(force,dt){
   const bk=c.bike,BS=BIKE_BASE*c.D/DSTOP();
   if(bk){
     let bx=bk.x-W2,bz=bk.y-H2;const hx=Math.sin(bk.h),hz=-Math.cos(bk.h);
-    if(bk.park){bx-=hx*BS*1.6;bz-=hz*BS*1.6}
     BIKE.root.visible=true;BIKE.root.position.set(bx,LAND_H,bz);BIKE.root.scale.setScalar(BS);
     BIKE.root.rotation.y=Math.atan2(-hz,hx);
     let leanT=0;if(c.travel){const S=SEG[c.seg],d2=bezD(S,Math.min(1,c.f+.04)),h2=headOf(d2[0],d2[1]);leanT=Math.max(-.38,Math.min(.38,angD(bk.h,h2)*3.2))}
@@ -509,7 +511,7 @@ function render(force,dt){
   CLOUD.forEach((q,k)=>{const el=$('clouds').children[k];el.style.opacity=(cl*q[3]).toFixed(3);if(cl>0){const x=((q[0]*span-c.tx*ppu*q[2])%span+span)%span-450,y=((q[1]*(sh+400)-c.tz*ppu*q[2])%(sh+400)+(sh+400))%(sh+400)-200;el.style.transform='translate('+x+'px,'+y+'px) scale('+(.7+q[2])+')'}});
   // pins
   const zoomed=c.D<DSTOP()*1.7;
-  pins.forEach((p,i)=>{const [x,y,z]=project(P[i][0]-W2,LAND_H+.4,P[i][1]-H2);if(z>1||x<-80||x>sw+80||y<-80||y>sh+80){p.style.visibility='hidden';return}p.style.visibility='';p.style.transform='translate('+(x-13)+'px,'+(y-30)+'px)';const vis=c.idx,hm=stops[i].home&&stops[vis]&&stops[vis].home;p.classList.toggle('on',i===vis||!!hm);p.classList.toggle('done',vis>=0&&i<vis);p.classList.toggle('lab',zoomed&&(!phone()||Math.abs(i-vis)<=1))});
+  pins.forEach((p,i)=>{const up=bk&&!c.travel&&i===c.idx?BS*2.4:.4;const [x,y,z]=project(P[i][0]-W2,LAND_H+up,P[i][1]-H2);if(z>1||x<-80||x>sw+80||y<-80||y>sh+80){p.style.visibility='hidden';return}p.style.visibility='';p.style.transform='translate('+(x-13)+'px,'+(y-30)+'px)';const vis=c.idx,hm=stops[i].home&&stops[vis]&&stops[vis].home;p.classList.toggle('on',i===vis||!!hm);p.classList.toggle('done',vis>=0&&i<vis);p.classList.toggle('lab',zoomed&&(!phone()||Math.abs(i-vis)<=1))});
   placeLabels(c);
   // hero & card
   if(c.explore){$('zTilt').textContent=c.pitch>60?'3D':'2D'}
