@@ -30,6 +30,7 @@ Edit `trips.json`. Each stop looks like this:
 | `src/geo.json` | Pre-projected India and neighbour outlines (SVG path strings) |
 | `src/towns.json` | ~3,300 Indian place names with population tier, from GeoNames (CC BY 4.0) via `all-the-cities`; regenerate with `tools/towns.mjs` |
 | `tools/build.py` | Builds `index.html`, `trips.json` and `docs/claude-artifact.html` from `src/` |
+| `tools/indpov.mjs` | Replaces the India outline in `src/geo.json` with Natural Earth's India point-of-view border (full Jammu & Kashmir and Ladakh); needs `ne_10m_admin_0_countries_ind.geojson` from github.com/nvkelso/natural-earth-vector |
 | `tools/geo.mjs` | Regenerates `src/geo.json` from Natural Earth / datamaps (needs `npm i world-atlas@2 topojson-client@3 topojson-simplify@3 d3-geo@3 datamaps@0.5.9`, run inside a folder with those modules, then drop the `lines` and `labels` keys) |
 | `docs/claude-artifact.html` | Version published on claude.ai; its Edit trips panel republishes itself |
 
