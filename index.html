@@ -19,6 +19,9 @@ body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer}
 #stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,var(--sea) 0%,var(--sea2) 100%)}
 #pins{position:absolute;inset:0;pointer-events:none}
+#radar{position:absolute;left:var(--side);bottom:92px;width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.4);display:none;pointer-events:none}
+body.gta #radar.on{display:block}
+body.gta .lb{display:none}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/1 Inter,sans-serif;color:#33403d;text-shadow:0 0 3px #fbf3dd,0 0 3px #fbf3dd,0 0 2px #fbf3dd;display:flex;align-items:center;gap:4px;will-change:transform}
 .lbl i{width:5px;height:5px;border-radius:50%;background:#5d5444;box-shadow:0 0 0 1.5px #fbf3dd;flex:none}
@@ -166,6 +169,7 @@ textarea{min-height:70px;resize:vertical}
 #pickbar button{border:0;background:#fff;color:var(--route);border-radius:999px;padding:6px 12px;font-weight:700}
 body.picking #stage{cursor:crosshair}
 @media(max-width:760px){
+#radar{width:104px;height:104px;bottom:auto;top:120px;left:12px}
 #ph{inset:64px 12px 45svh 12px}
 #expBtn{padding:0 10px}
 body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
@@ -198,9 +202,9 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 @media(prefers-reduced-motion:reduce){#hint span{animation:none}#card,#hero{transition:none}}
 </style>
 
-<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
+<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><canvas id="radar" width="160" height="160" aria-label="Mini map"></canvas><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
 <div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
+<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Chase</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button><button type="button" data-m="gta">GTA</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
 <article id="card" class="off" aria-live="polite"><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><a id="gmap" target="_blank" rel="noopener">Open in Maps</a></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
@@ -298,7 +302,8 @@ const indG=new THREE.ExtrudeGeometry(shapesFrom(G.india),{depth:LAND_H,bevelEnab
 const towns=new THREE.InstancedMesh(new THREE.CylinderGeometry(.7,.7,.5,10),MAT.town,PLACES.length);towns.visible=false;scene.add(towns);
 const hemi=new THREE.HemisphereLight(0xfff4e0,0x1b3b44,.62);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff2dc,.5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;scene.add(sun);scene.add(sun.target);
-scene.fog=new THREE.Fog(0x082730,500,2000);scene.background=new THREE.Color(0x082730);
+scene.fog=new THREE.Fog(0x082730,500,2000);const BGC=new THREE.Color(0x082730);scene.background=BGC;
+const SKY=(()=>{const cv=document.createElement('canvas');cv.width=4;cv.height=256;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#5f9fcf');g.addColorStop(.55,'#a9cde0');g.addColorStop(1,'#e3dccb');x.fillStyle=g;x.fillRect(0,0,4,256);return new THREE.CanvasTexture(cv)})();
 
 /* route */
 const routeG=new THREE.Group();scene.add(routeG);
@@ -372,9 +377,21 @@ function buildLabels(){const box=$('labels');box.textContent='';LBL=[];const see
   TOWNS.filter(c=>c[3]===2).forEach(c=>add(c[0],c[1],c[2],'t2'));PLACES.forEach(c=>add(c[0],c[2],c[3],'t3'));
   TOWNS.filter(c=>c[3]===3).forEach(c=>add(c[0],c[1],c[2],'t3'));TOWNS.filter(c=>c[3]===4).forEach(c=>add(c[0],c[1],c[2],'t4'))}
 function lblEl(L){if(L.e)return L.e;const e=document.createElement('div');e.className='lbl '+L.t;if(L.t!=='st')e.appendChild(document.createElement('i'));e.appendChild(document.createTextNode(L.n));$('labels').appendChild(e);L.e=e;return e}
+const INDIA2D=(()=>{try{return new Path2D(G.india)}catch(e){return null}})(),LAND2D=(()=>{try{return new Path2D(G.land)}catch(e){return null}})();
+function drawRadar(c,bk){const cv=$('radar'),on=c.gta&&!!bk;cv.classList.toggle('on',on);if(!on)return;const x=cv.getContext('2d'),S=160,R0=S/2,dpr=1;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,S,S);
+  x.save();x.beginPath();x.arc(R0,R0,R0,0,7);x.clip();x.fillStyle='#1d5866';x.fillRect(0,0,S,S);
+  const k=R0/(DG()*7);x.translate(R0,R0+18);x.rotate(-CAM.az);x.scale(k,k);x.translate(-bk.x,-bk.y);
+  if(LAND2D){x.fillStyle='#2b6a76';x.fill(LAND2D)}if(INDIA2D){x.fillStyle=MODE==='night'?'#2a3a3e':'#d9cba7';x.fill(INDIA2D)}
+  x.lineCap='round';x.lineJoin='round';
+  x.lineWidth=2.2/k;x.strokeStyle='rgba(20,30,28,.45)';x.setLineDash([4/k,4/k]);SEG.forEach(sg=>{if(sg.jump)return;x.beginPath();x.moveTo(sg.a[0],sg.a[1]);x.quadraticCurveTo(sg.c[0],sg.c[1],sg.b[0],sg.b[1]);x.stroke()});x.setLineDash([]);
+  x.lineWidth=3.2/k;x.strokeStyle='#ff5b1f';SEG.forEach((sg,j)=>{if(sg.jump)return;const f=c.travel?(j<c.seg?1:j===c.seg?c.f:0):(j<c.seg+1?1:0);if(f<=0)return;x.beginPath();x.moveTo(sg.a[0],sg.a[1]);const m=[lerp(sg.a[0],sg.c[0],f),lerp(sg.a[1],sg.c[1],f)],e=bez(sg,f);x.quadraticCurveTo(m[0],m[1],e[0],e[1]);x.stroke()});
+  P.forEach((q,j)=>{x.beginPath();x.arc(q[0],q[1],(stops[j].home?4.5:3.2)/k,0,7);x.fillStyle=stops[j].home?'#ffc53d':'#fbf6ea';x.fill();x.lineWidth=1.2/k;x.strokeStyle='#15211f';x.stroke()});
+  x.restore();
+  x.save();x.translate(R0,R0+18);x.beginPath();x.moveTo(0,-9);x.lineTo(7,7);x.lineTo(0,3);x.lineTo(-7,7);x.closePath();x.fillStyle='#ff5b1f';x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();x.restore();
+  x.save();x.translate(R0,R0);x.rotate(-CAM.az);x.fillStyle='#fff';x.font='700 13px Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('N',0,-R0+11);x.restore()}
 function placeLabels(c){const occ=[];const hit=(a)=>occ.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
   pins.forEach(p=>{if(p.style.visibility==='hidden'||p.style.display==='none')return;const m=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(p.style.transform);if(m){const x=+m[1],y=+m[2];occ.push([x-4,y-4,x+30+(p.classList.contains('lab')?p.querySelector('i').textContent.length*7.5:0),y+(p.classList.contains('lab')?54:32)])}});
-  const D=c.D,d0=DSTOP(),ovD=overview().D,far=scene.fog.far*.75,cx=camera.position.x,cz=camera.position.z,rad=Math.min(far,D*4.5+40);let shown=0;
+  const D=c.D,d0=DSTOP(),ovD=overview().D,far=c.gta?D*9:scene.fog.far*.75,cx=camera.position.x,cz=camera.position.z,rad=Math.min(far,D*4.5+40);let shown=0;
   LBL.forEach(L=>{let ok=shown<160&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
     if(ok&&(Math.abs(L.x-TGT.x)>rad*1.6||Math.abs(L.z-TGT.z)>rad*1.6))ok=false;
     if(ok){V.set(L.x,LAND_H+.3,L.z);if(V.distanceTo(camera.position)>far)ok=false}
@@ -434,19 +451,21 @@ const headOf=(dx,dy)=>Math.atan2(dx,-dy); // camera azimuth: 0 looks north
 function layout(){sw=innerWidth;sh=innerHeight;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.75:2));renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
 const DSTOP=()=>phone()?118:96;
 function overview(){const hh=$('hero').offsetHeight;const r=phone()?{x0:12,x1:sw-12,y0:64,y1:sh-hh-100}:{x0:Math.min(sw*.4,540),x1:sw-32,y0:70,y1:sh-78};const upp=Math.max(G.W/(r.x1-r.x0),G.H/(r.y1-r.y0));return{tx:-((r.x0+r.x1)/2-sw/2)*upp,tz:-((r.y0+r.y1)/2-sh/2)*upp,D:upp*sh/(2*TF),pitch:89,az:0}}
-const drone=()=>MODE==='top';
+const drone=()=>MODE==='top';const gta=()=>MODE==='gta'&&!EXP.on;const DG=()=>phone()?24:20;
 function stopHead(i){if(!stops.length)return 0;if(P[i+1])return headOf(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(P[i-1])return headOf(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return 0}
 function camAt(t){
   const N=stops.length,ov=overview();
   if(!N)return{...ov,idx:-1,seg:-1,f:0,bike:null};
-  const pStop=drone()?62:34,D0=DSTOP();
-  const st=i=>({tx:P[i][0]-W2,tz:P[i][1]-H2,D:D0,pitch:pStop,az:drone()?0:stopHead(i),bike:{x:P[i][0],y:P[i][1],h:stopHead(i),park:1}});
+  const G3=gta(),pStop=G3?10:drone()?62:34,D0=G3?DG():DSTOP();
+  const ah=(x,y,h,d)=>G3?[x+Math.sin(h)*d,y-Math.cos(h)*d]:[x,y];
+  const st=i=>{const h=stopHead(i),a=ah(P[i][0],P[i][1],h,D0*.6);return{tx:a[0]-W2,tz:a[1]-H2,D:D0,pitch:pStop,az:drone()?0:h,gta:G3,bike:{x:P[i][0],y:P[i][1],h,park:1}}};
   if(t<1){const e=ease(t),s=st(0);return{tx:lerp(ov.tx,s.tx,e),tz:lerp(ov.tz,s.tz,e),D:ov.D*Math.pow(s.D/ov.D,e),pitch:lerp(ov.pitch,s.pitch,ease(Math.min(1,t*1.15))),az:s.az*e,idx:t<.6?-1:0,seg:-1,f:0,ov:1-e,bike:t>.55?s.bike:null}}
   const u=t-1,i=Math.min(Math.floor(u),N-1),f=u-i;
   if(u>N-1+.5){const ff=ease((u-(N-1)-.5)/1.1),s=st(N-1);return{tx:lerp(s.tx,ov.tx,ff),tz:lerp(s.tz,ov.tz,ff),D:s.D*Math.pow(ov.D/s.D,ff),pitch:lerp(s.pitch,ov.pitch,ff),az:s.az*(1-ff),idx:ff<.55?N-1:-1,seg:N-2,f:1,fin:1,ov:ff,bike:ff<.35?s.bike:null}}
   if(i>=N-1||f<HOLD)return{...st(i),idx:i,seg:i-1,f:1};
   const g=ease((f-HOLD)/(1-HOLD)),S=SEG[i],p=bez(S,g),dv=bezD(S,g),h=headOf(dv[0],dv[1]);
   if(S.jump){const Dj=Math.max(D0*2.5,Math.min(D0*9,S.L*1.5)),bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*Math.pow(Dj/D0,bj),pitch:Math.min(86,pStop+48*bj),az:drone()?0:lerp(stopHead(i),stopHead(i+1),g),idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,bike:null}}
+  if(G3){const a=ah(p[0],p[1],h,D0*.6);return{tx:a[0]-W2,tz:a[1]-H2,D:D0,pitch:pStop,az:h,gta:1,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}}
   const Dm=Math.max(D0,Math.min(D0*3,S.L*1.25)),b=bell(g),D=D0*Math.pow(Dm/D0,b);
   return{tx:p[0]-W2,tz:p[1]-H2,D,pitch:pStop+(drone()?14:16)*b,az:drone()?0:h,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}
 }
@@ -456,14 +475,16 @@ function project(x,y,z){V.set(x,y,z).project(camera);return[(V.x+1)/2*sw,(1-V.y)
 function render(force,dt){
   if(!renderer)return;
   dt=dt||0;const c=EXP.on?expCam():camAt(cur);
-  const kAz=force||RM||!CAM.init||c.explore?1:1-Math.exp(-dt/.7);CAM.az+=angD(CAM.az,c.az)*kAz;CAM.init=true;
-  const offR=phone()||c.explore?0:c.D*.17*(c.idx<0?0:1),offF=phone()&&c.idx>=0&&!c.explore?c.D*.14:0;
+  const kAz=force||RM||!CAM.init||c.explore?1:1-Math.exp(-dt/(c.gta?.45:.7));CAM.az+=angD(CAM.az,c.az)*kAz;CAM.init=true;
+  const offR=phone()||c.explore||c.gta?0:c.D*.17*(c.idx<0?0:1),offF=phone()&&c.idx>=0&&!c.explore&&!c.gta?c.D*.14:0;
   const fx=Math.sin(CAM.az),fz=-Math.cos(CAM.az),rx=Math.cos(CAM.az),rz=Math.sin(CAM.az);
   TGT.set(c.tx+rx*offR-fx*offF,LAND_H,c.tz+rz*offR-fz*offF);
   const pr=c.pitch*Math.PI/180,hd=c.D*Math.cos(pr);
   camera.position.set(TGT.x-fx*hd,LAND_H+c.D*Math.sin(pr),TGT.z-fz*hd);camera.lookAt(TGT);
-  scene.fog.near=c.D*1.5;scene.fog.far=c.D*(c.pitch>80?20:5.5);
-  ensureTubes(Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
+  const wantFov=c.gta?(c.travel&&Math.abs(target-cur)>.0004?62:56):FOV;CAM.fov=CAM.fov||FOV;CAM.fov+=(wantFov-CAM.fov)*(force?1:1-Math.exp(-(dt||.016)/.4));if(Math.abs(camera.fov-CAM.fov)>.01){camera.fov=CAM.fov;camera.updateProjectionMatrix()}
+  const sky=MODE==='gta'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex())}
+  scene.fog.near=c.D*(sky?4:1.5);scene.fog.far=c.D*(c.pitch>80?20:sky?22:5.5);
+  ensureTubes(c.gta?BIKE_BASE*c.D/DSTOP()*.16:Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
   for(let k=0;k<TUBES.length;k++)setDone(k,c.travel?(k<c.seg?1:k===c.seg?c.f:0):(k<c.seg+1?1:0));
   // bike
   const bk=c.bike,BS=BIKE_BASE*c.D/DSTOP();
@@ -489,7 +510,7 @@ function render(force,dt){
   // pins
   const zoomed=c.D<DSTOP()*1.7;
   pins.forEach((p,i)=>{const [x,y,z]=project(P[i][0]-W2,LAND_H+.4,P[i][1]-H2);if(z>1||x<-80||x>sw+80||y<-80||y>sh+80){p.style.visibility='hidden';return}p.style.visibility='';p.style.transform='translate('+(x-13)+'px,'+(y-30)+'px)';const vis=c.idx,hm=stops[i].home&&stops[vis]&&stops[vis].home;p.classList.toggle('on',i===vis||!!hm);p.classList.toggle('done',vis>=0&&i<vis);p.classList.toggle('lab',zoomed&&(!phone()||Math.abs(i-vis)<=1))});
-  placeLabels(c);
+  placeLabels(c);drawRadar(c,bk);
   // hero & card
   if(c.explore)$('compass').style.transform='rotate('+(-CAM.az*180/Math.PI).toFixed(1)+'deg)';
   const hv=c.idx<0&&!c.explore;$('hint').lastChild.textContent=c.fin?' That is every road so far. Pick a trip to ride it again':' Scroll to ride along, or jump to a trip';$('hero').style.opacity=hv?1:0;$('hero').style.transform=hv?'none':'translateY(20px)';$('hero').style.pointerEvents=hv?'':'none';
@@ -602,8 +623,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('plist').hidden=true}});
 $('editBtn').onclick=()=>{$('drawer').hidden=false;listRender();loadForm(null)};
 $('dClose').onclick=()=>{$('drawer').hidden=true;if(dirty)status('')};
 const R='<'+'/script';
-function applyLook(){const n=MODE==='night',bg=n?0x03090c:0x082730;scene.background.setHex(bg);scene.fog.color.setHex(bg);MAT.sea.color.setHex(n?0x061419:0x0d3640);MAT.land.color.setHex(n?0x0a1519:0x1a4a54);MAT.top.color.setHex(n?0x2a3a3e:0xffffff);MAT.side.color.setHex(n?0x10191c:0xa8946a);MAT.town.color.setHex(n?0xffd36b:0x9a8c6e);MAT.grid.color.setHex(n?0x16343b:0x2f7380);MAT.future.color.setHex(n?0x9fb7b4:0x15211f);MAT.glow.opacity=n?.45:.2;hemi.intensity=n?.22:.62;hemi.color.setHex(n?0x8fb3ff:0xfff4e0);sun.intensity=n?.12:.5;BIKE.spot.intensity=n?2.4:0;BIKE.cone.visible=n}
-function setMode(m){MODE=['side','top','night'].includes(m)?m:'side';T.rider=MODE;try{localStorage.setItem('rmode',MODE)}catch(e){}document.body.classList.toggle('night',MODE==='night');document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===MODE)));applyLook();CAM.init=false;render(true)}
+function applyLook(){const n=MODE==='night',bg=n?0x03090c:0x082730;BGC.setHex(bg);CAM.sky=null;scene.background=BGC;scene.fog.color.setHex(bg);MAT.sea.color.setHex(n?0x061419:0x0d3640);MAT.land.color.setHex(n?0x0a1519:0x1a4a54);MAT.top.color.setHex(n?0x2a3a3e:0xffffff);MAT.side.color.setHex(n?0x10191c:0xa8946a);MAT.town.color.setHex(n?0xffd36b:0x9a8c6e);MAT.grid.color.setHex(n?0x16343b:0x2f7380);MAT.future.color.setHex(n?0x9fb7b4:0x15211f);MAT.glow.opacity=n?.45:.2;hemi.intensity=n?.22:.62;hemi.color.setHex(n?0x8fb3ff:0xfff4e0);sun.intensity=n?.12:.5;BIKE.spot.intensity=n?2.4:0;BIKE.cone.visible=n}
+function setMode(m){MODE=['side','top','night','gta'].includes(m)?m:'side';document.body.classList.toggle('gta',MODE==='gta');T.rider=MODE;try{localStorage.setItem('rmode',MODE)}catch(e){}document.body.classList.toggle('night',MODE==='night');document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===MODE)));applyLook();CAM.init=false;render(true)}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 function docHTML(){
   const raw=$('src').textContent.split('<\\/script').join(R);
