@@ -3,6 +3,12 @@
   "title": "Every road so far",
   "handle": "charan_chapters",
   "rider": "side",
+  "home": {
+    "place": "Hyderabad",
+    "state": "Telangana",
+    "lat": 17.385,
+    "lng": 78.487
+  },
   "stops": [
     {
       "id": "u2",

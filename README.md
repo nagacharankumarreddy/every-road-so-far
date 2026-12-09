@@ -17,6 +17,7 @@ Edit `trips.json`. Each stop looks like this:
 - Stops are sorted by the `from` date automatically.
 - Set `"sample": false` once the sample trips are replaced.
 - `trip` groups stops into one ride. Between different trips the camera flies over with the trip name instead of riding.
+- `home` in `trips.json` (Hyderabad) is the base: every trip starts and ends there automatically, so don't add it as a stop.
 - Add `"arrive":"flight"` or `"arrive":"train"` to a stop you reached without the bike.
 
 ## Project layout (for editing the code)

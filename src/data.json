@@ -1,4 +1,4 @@
-{"sample": false, "title": "Every road so far", "handle": "charan_chapters", "rider": "side","stops":[
+{"sample": false, "title": "Every road so far", "handle": "charan_chapters", "rider": "side", "home": {"place": "Hyderabad", "state": "Telangana", "lat": 17.385, "lng": 78.487},"stops":[
 {"id": "u2", "trip": "Uttarakhand · Nov 2024", "place": "Mussoorie", "state": "Uttarakhand", "lat": 30.46, "lng": 78.07, "from": "2024-11-28", "to": "2024-11-29", "kind": "hills", "note": "Kempty Falls, Lal Tibba in Landour, a forest trail and George Everest's peak, then Robber's Cave in Dehradun.", "photos": [], "arrive": "flight"},
 {"id": "u3", "trip": "Uttarakhand · Nov 2024", "place": "Rishikesh", "state": "Uttarakhand", "lat": 30.09, "lng": 78.27, "from": "2024-11-30", "to": "2024-11-30", "kind": "temple", "note": "Morning by the Ganga, lunch at Chotiwala.", "photos": []},
 {"id": "u4", "trip": "Uttarakhand · Nov 2024", "place": "Haridwar", "state": "Uttarakhand", "lat": 29.95, "lng": 78.16, "from": "2024-11-30", "to": "2024-12-01", "kind": "temple", "note": "Evening at Har Ki Pauri, Mansa Devi ropeway the next morning.", "photos": []},
