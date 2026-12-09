@@ -1,0 +1,30 @@
+"""Build the site from src/.
+
+Writes:
+  index.html            GitHub Pages version (loads trips.json at runtime)
+  trips.json            copy of src/data.json
+  docs/claude-artifact.html  self-republishing version used on claude.ai
+Run from the repo root:  python3 tools/build.py
+"""
+import json, pathlib
+root = pathlib.Path(__file__).resolve().parent.parent
+src = (root/'src/page.src.html').read_text()
+for p in ['%%DATA%%', '%%GEO%%', '%%SRC%%']:
+    assert src.count(p) == 1, p
+data = json.loads((root/'src/data.json').read_text())
+geo = (root/'src/geo.json').read_text()
+dj = json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('<', '\\u003c')
+
+# claude.ai artifact: page carries its own source so it can republish itself
+enc = src.replace('</script', '<\\/script')
+art = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%SRC%%', '<script type="text/plain" id="src">' + enc + '</script>', 1)
+(root/'docs/claude-artifact.html').write_text(art)
+
+# GitHub Pages
+main = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%SRC%%', '', 1)
+main = main.replace('<script type="application/json" id="trips">', '<script type="application/json" id="trips" data-src="trips.json">', 1)
+head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+        '<style>:root{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>\n')
+(root/'index.html').write_text(head + main + '\n</body></html>\n')
+(root/'trips.json').write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+print('built index.html, trips.json, docs/claude-artifact.html')
