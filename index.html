@@ -143,7 +143,7 @@ body.exploring #zoomui{display:flex}
 #zoomui button:hover{background:#f1e8d3}
 #expHelp{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:rgba(8,39,48,.9);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;z-index:4;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
 body.exploring #card{top:auto;bottom:90px;right:calc(var(--sider) + 60px)}
-#plBtn{min-height:38px;padding:0 14px;font-size:14px;background:var(--gold);color:var(--ink)}
+#plBtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;font-size:14px;background:var(--gold);color:var(--ink)}
 #tchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #years{display:inline-flex;gap:2px;background:rgba(251,246,234,.12);border-radius:999px;padding:3px;margin:0 0 4px}
 #years button{border:0;background:none;color:var(--paper);font:700 14px Inter,sans-serif;padding:0 14px;min-height:36px;border-radius:999px}
@@ -190,7 +190,18 @@ textarea{min-height:70px;resize:vertical}
 #pickbar button{border:0;background:#fff;color:var(--route);border-radius:999px;padding:6px 12px;font-weight:700}
 body.picking #stage{cursor:crosshair}
 @media(max-width:760px){
-#playBtn{bottom:auto;top:118px;left:auto;right:var(--sider);transform:none;padding:8px 14px;font-size:14px}
+#playBtn{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64px);left:auto;right:var(--sider);transform:none;padding:0 14px;min-height:38px;font-size:13px}
+#top{padding-bottom:62px;gap:10px}
+#brand{white-space:nowrap;font-size:14px}
+#brand small{font-size:12px}
+#tright{flex-wrap:nowrap;gap:6px}
+#tright>.btn{min-height:38px;font-size:13px}
+#plBtn{width:38px;padding:0;justify-content:center}
+#plBtn .pltx{display:none}
+#mode{position:fixed;left:var(--side);top:calc(env(safe-area-inset-top,0px) + 64px)}
+#mode button{min-height:32px;font-size:13px}
+#recBar,#pickbar{top:calc(env(safe-area-inset-top,0px) + 112px)}
+#tl .d{width:13px;height:13px;margin-left:-6.5px;top:10px;border-width:2px}
 #heroPlay{padding:10px 18px;font-size:15px}
 #ph{inset:64px 12px 45svh 12px}
 #expBtn{padding:0 10px}
@@ -199,7 +210,6 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 #expHelp{bottom:auto;top:120px;font-size:13px;border-radius:14px}
 #tchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--sider))}
 #tchips button{flex:0 0 auto}
-#plBtn{padding:0 12px}
 #mode button{padding:0 10px}
 #hero h1{font-size:36px;margin-bottom:10px}
 #stats strong{font-size:22px}
@@ -228,7 +238,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <div id="recBar" hidden><i></i><span id="recTime">Recording 0:00</span><button type="button" id="recStop">Stop</button></div>
 <button class="btn" id="playBtn" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Ride</button>
 <div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="currentColor"/><path id="sndWave" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".35"/><path id="sndX" d="M13.5 7.5l4 5M17.5 7.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button">All places</button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
+<header id="top"><div id="brand"></div><div id="tright"><button class="btn" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="currentColor"/><path id="sndWave" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".35"/><path id="sndX" d="M13.5 7.5l4 5M17.5 7.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="btn" id="expBtn" type="button">Explore map</button><button class="btn" id="plBtn" type="button" aria-label="All places"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.3" fill="currentColor"/><circle cx="3.5" cy="10" r="1.3" fill="currentColor"/><circle cx="3.5" cy="15" r="1.3" fill="currentColor"/></svg><span class="pltx">All places</span></button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit trips</button></div></header>
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="wrapStats" hidden></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><button class="btn" id="recBtn" type="button"><i></i> Record video</button><div id="years" role="group" aria-label="Show trips by year"></div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
 <article id="card" class="off" aria-live="polite"><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><a id="gmap" target="_blank" rel="noopener">Open in Maps</a></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
@@ -465,12 +475,12 @@ function buildLabels(){const box=$('labels');box.textContent='';LBL=[];const see
   TOWNS.filter(c=>c[3]===3).forEach(c=>add(c[0],c[1],c[2],'t3'));TOWNS.filter(c=>c[3]===4).forEach(c=>add(c[0],c[1],c[2],'t4'))}
 function lblEl(L){if(L.e)return L.e;const e=document.createElement('div');e.className='lbl '+L.t;if(L.t!=='st')e.appendChild(document.createElement('i'));e.appendChild(document.createTextNode(L.n));$('labels').appendChild(e);L.e=e;return e}
 function placeLabels(c){const occ=[];const hit=(a)=>occ.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
-  pins.forEach(p=>{if(!p._v||p.style.display==='none')return;const x=p._x-13,y=p._y-30,lb=p.classList.contains('lab');occ.push([x-4,y-4,x+30+(lb?p.querySelector('i').textContent.length*7.5:0),y+(lb?54:32)])});
+  pins.forEach(p=>{if(!p._v||p.style.display==='none')return;const x=p._x-13,y=p._y-30,lb=p.classList.contains('lab');occ.push([x-8,y-6,x+34+(lb?p.querySelector('i').textContent.length*7.5:0),y+(lb?54:32)])});
   const D=c.D,d0=DSTOP(),ovD=overview().D,far=c.gta?D*9:scene.fog.far*.75,cx=camera.position.x,cz=camera.position.z,rad=Math.min(far,D*4.5+40);let shown=0;
-  const ord=LBL.filter(L=>L.vis).concat(LBL.filter(L=>!L.vis));ord.forEach(L=>{let ok=shown<(phone()?70:140)&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
+  const ord=LBL.filter(L=>L.vis).concat(LBL.filter(L=>!L.vis));ord.forEach(L=>{let ok=shown<(phone()?70:140)&&!(phone()&&D>ovD*.8)&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
     if(ok&&(Math.abs(L.x-TGT.x)>rad*1.6||Math.abs(L.z-TGT.z)>rad*1.6))ok=false;
     if(ok){V.set(L.x,LAND_H+.3,L.z);if(V.distanceTo(camera.position)>far)ok=false}
-    if(ok){V.project(camera);if(V.z>1)ok=false;else{const x=(V.x+1)/2*sw,y=(1-V.y)/2*sh,r=L.t==='st'?[x-L.w/2,y-L.h/2,x+L.w/2,y+L.h/2]:[x-4,y-L.h/2,x+L.w,y+L.h/2];if(r[2]<0||r[0]>sw||r[3]<60||r[1]>sh-70||hit(r))ok=false;else{occ.push(r);shown++;lblEl(L).style.transform='translate3d('+r[0].toFixed(1)+'px,'+r[1].toFixed(1)+'px,0)'}}}
+    if(ok){V.project(camera);if(V.z>1)ok=false;else{const x=(V.x+1)/2*sw,y=(1-V.y)/2*sh,r=L.t==='st'?[x-L.w/2,y-L.h/2,x+L.w/2,y+L.h/2]:[x-4,y-L.h/2,x+L.w,y+L.h/2];if(r[2]<0||r[0]>sw||r[1]<(phone()?112:60)||r[1]>sh-70||hit(r))ok=false;else{occ.push(r);shown++;lblEl(L).style.transform='translate3d('+r[0].toFixed(1)+'px,'+r[1].toFixed(1)+'px,0)'}}}
     L.vis=ok;if(L.e)setS(L.e,'visibility',ok?'':'hidden')})}
 const CLOUD=[[.1,.2,.55,.9],[.45,.7,.75,.8],[.8,.35,.6,.85],[.25,.9,.9,.7],[.65,.05,.8,.75]];let CUM=[0];
 function setup(){
@@ -639,7 +649,7 @@ const AUD={on:false,ctx:null};
 function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;const x=new A();AUD.ctx=x;AUD.master=x.createGain();AUD.master.gain.value=.0;AUD.master.connect(x.destination);try{AUD.dest=x.createMediaStreamDestination();AUD.master.connect(AUD.dest)}catch(e){}
   const eg=x.createGain();eg.gain.value=0;const lp=x.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.Q.value=4;lp.connect(eg);eg.connect(AUD.master);
   const o1=x.createOscillator(),o2=x.createOscillator();o1.type='sawtooth';o2.type='square';o1.frequency.value=42;o2.frequency.value=21;const g2=x.createGain();g2.gain.value=.35;o1.connect(lp);o2.connect(g2);g2.connect(lp);
-  const lfo=x.createOscillator(),lg=x.createGain();lfo.frequency.value=9;lg.gain.value=4;lfo.connect(lg);lg.connect(o1.frequency);o1.start();o2.start();lfo.start();
+  const lfo=x.createOscillator(),lg=x.createGain();lfo.frequency.value=9;lg.gain.value=4;lfo.connect(lg);lg.connect(o1.frequency);/* bike engine sound removed: oscillators never start */
   const nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=x.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.6;const wg=x.createGain();wg.gain.value=0;ns.connect(bp);bp.connect(wg);wg.connect(AUD.master);ns.start();
   const mg=x.createGain();mg.gain.value=.22;const mf=x.createBiquadFilter();mf.type='lowpass';mf.frequency.value=2200;mg.connect(mf);mf.connect(AUD.master);
   AUD.eng={o1,o2,eg,lp,lfo,wg};AUD.mus=mg;AUD.step=0;AUD.next=x.currentTime+.1;
@@ -651,7 +661,7 @@ function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)
     AUD.next+=.24}},80);return true}
 function audSet(on){if(on&&!AUD.ctx&&!audInit()){alertMsg('Sound is not supported in this browser.');return}AUD.on=on;if(AUD.ctx){if(on)AUD.ctx.resume();AUD.master.gain.setTargetAtTime(on?.55:0,AUD.ctx.currentTime,.15)}$('sndBtn').setAttribute('aria-pressed',String(on))}
 function audUpdate(moving,c){if(!AUD.on||!AUD.ctx)return;const t=AUD.ctx.currentTime,E=AUD.eng,sp=moving?1:0,fl=!!c.flight;E.o1.frequency.setTargetAtTime(fl?0:(38+sp*30),t,.3);E.o2.frequency.setTargetAtTime(19+sp*15,t,.3);E.lp.frequency.setTargetAtTime(300+sp*500,t,.3);E.lfo.frequency.setTargetAtTime(7+sp*10,t,.3);
-  E.eg.gain.setTargetAtTime(c.bike&&!fl?(.1+sp*.12):0,t,.25);E.wg.gain.setTargetAtTime(fl?.08:sp*.035,t,.4)}
+  E.eg.gain.setTargetAtTime(0,t,.25);E.wg.gain.setTargetAtTime(fl?.06:0,t,.4)}
 $('sndBtn').onclick=()=>audSet(!AUD.on);
 /* ---------- record the ride as a vertical video (9:16, for Reels / Shorts) ---------- */
 const REC={on:false,cv:null,ctx:null,rec:null,chunks:[],t0:0};
