@@ -477,6 +477,11 @@ const PLANE=makePlane();scene.add(PLANE.root);PLANE.root.visible=false;const TRA
 const BIKE=makeBike();scene.add(BIKE.root);BIKE.root.visible=false;
 const DUST=[],DG3=new THREE.SphereGeometry(.18,8,6);for(let k=0;k<48;k++){const m=new THREE.Mesh(DG3,new THREE.MeshBasicMaterial({color:0xd8c39a,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);DUST.push(m)}
 let dustI=0,dustAcc=0,smI=0,smAcc=0;const SMOKE=[],SG3=new THREE.SphereGeometry(.22,8,6);for(let k=0;k<36;k++){const m=new THREE.Mesh(SG3,new THREE.MeshBasicMaterial({color:0x9aa3a6,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);SMOKE.push(m)}const RW=new THREE.Vector3();
+/* tyre marks left on the road while the bike drifts; a small reused pool that fades out */
+const SKID=[],SKG=new THREE.PlaneGeometry(1,1);let skI=0,skAcc=0;const SKP=new THREE.Vector3();
+function skidStep(dt,on,BS,yaw){if(!scene)return;if(!SKID.length)for(let k=0;k<(phone()?90:160);k++){const m=new THREE.Mesh(SKG,new THREE.MeshBasicMaterial({color:0x2a2420,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;m.visible=false;m.renderOrder=2;scene.add(m);SKID.push(m)}
+  if(on&&!RM){skAcc+=dt*60;while(skAcc>1){skAcc--;const m=SKID[skI++%SKID.length];BIKE.root.updateMatrixWorld();SKP.set(-.72,0,0);BIKE.root.localToWorld(SKP);m.position.set(SKP.x,LAND_H+.02*BS,SKP.z);m.rotation.z=yaw;m.scale.set(.4*BS,.09*BS,1);m.userData.life=1;m.material.opacity=.55;m.visible=true}}
+  let any=false;for(const m of SKID){if(!m.visible)continue;m.userData.life-=dt/7;if(m.userData.life<=0){m.visible=false;continue}m.material.opacity=.55*Math.min(1,m.userData.life*2);any=true}return any}
 function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);while(dustAcc>1){dustAcc--;const m=DUST[dustI++%DUST.length];BIKE.root.updateMatrixWorld();RW.set(-.95,.12,(Math.random()-.5)*.25);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.6*BS,(.5+Math.random()*.6)*BS,(Math.random()-.5)*.6*BS];m.visible=true}}
   DUST.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*1.25;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;const sc=u.s*(1.6-u.life*1.1);m.scale.setScalar(sc);m.material.opacity=.45*u.life*u.life});
   if(moving&&!RM){smAcc+=dt*(phone()?7:12);while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-.92,.46,.17);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
@@ -632,11 +637,11 @@ function render(force,dt){
   if(bk){
     let bx=bk.x-W2,bz=bk.y-H2;const hx=Math.sin(bk.h),hz=-Math.cos(bk.h);
     BIKE.root.visible=true;BIKE.root.position.set(bx,LAND_H,bz);BIKE.root.scale.setScalar(BS);
-    let drift=0;if(c.travel&&!RM&&c.f>.82&&SEG[c.seg]&&!SEG[c.seg].jump&&(c.seg*7)%3===0){const u=(c.f-.82)/.18;drift=(c.seg%2?1:-1)*.85*Math.sin(Math.PI*Math.pow(u,.8))}CAM.drift=drift;
+    let drift=0;if(c.travel&&!RM&&c.f>.74&&SEG[c.seg]&&!SEG[c.seg].jump&&(c.seg*7)%3!==1){const u=(c.f-.74)/.26;drift=(c.seg%2?1:-1)*1.35*Math.sin(Math.PI*Math.pow(u,.75))}CAM.drift=drift;
     BIKE.root.rotation.y=Math.atan2(-hz,hx)+drift;
     let leanT=0;if(c.travel){const S=SEG[c.seg],d2=bezD(S,Math.min(1,c.f+.04)),h2=headOf(d2[0],d2[1]);leanT=Math.max(-.38,Math.min(.38,angD(bk.h,h2)*3.2))}
-    CAM.leanT=leanT;const kl=force||RM?1:1-Math.exp(-dt/.35);CAM.lean+=(leanT-CAM.lean)*kl;BIKE.lean.rotation.x=CAM.lean-(CAM.drift||0)*.35;
-    const moving=c.travel&&(Math.abs(target-cur)>.0004||PLAY.on);audUpdate(moving,c);CAM.dust=dustStep(dt,moving||Math.abs(CAM.drift||0)>.15,BS);
+    CAM.leanT=leanT;const kl=force||RM?1:1-Math.exp(-dt/.35);CAM.lean+=(leanT-CAM.lean)*kl;BIKE.lean.rotation.x=CAM.lean-(CAM.drift||0)*.42;
+    const moving=c.travel&&(Math.abs(target-cur)>.0004||PLAY.on);audUpdate(moving,c);CAM.dust=dustStep(dt,moving||Math.abs(CAM.drift||0)>.15,BS);CAM.skid=skidStep(dt,Math.abs(CAM.drift||0)>.12,BS,BIKE.root.rotation.y);
     BIKE.wl.rotation.z=c.travel&&!RM&&c.f<.12?.32*Math.sin(Math.PI*c.f/.12):0;
     CAM.spin-=(moving?Math.max(PLAY.on?14:0,Math.min(25,Math.abs(target-cur)*260)):0)*dt;BIKE.wheels.forEach(w=>w.rotation.z=CAM.spin);
     BIKE.lean.position.y=RM?0:moving?.02*Math.sin(performance.now()/45):PLAY.on?.006*Math.sin(performance.now()/22):0;
@@ -690,7 +695,7 @@ function goStop(i){if(picking)return;if(EXP.on){expFocus(i);return}const tt=1+i+
 function goTop(){if(cur>1.6){cur=.4;target=cur;CAM.init=false}scrollTo({top:0,behavior:RM?'auto':'smooth'});target=0;if(!raf)raf=requestAnimationFrame(tick)}
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();goStop(Math.min(stops.length-1,Math.max(0,lastIdx+1)))}if(e.key==='ArrowLeft'){e.preventDefault();lastIdx<=0?scrollTo({top:0,behavior:'smooth'}):goStop(lastIdx-1)}});
 let raf=0;
-function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;if(PLAY.on)playStep(dt);const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;let moving=false;if(EXP.on)moving=expStep(dt);const busy=render(false,dt);if(PLAY.on||Math.abs(d)>.002)qWatch(dt);if(cur!==target||busy||moving||PLAY.on||CAM.dust||introE()<1)raf=requestAnimationFrame(tick);else lastT=0}
+function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;if(PLAY.on)playStep(dt);const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;let moving=false;if(EXP.on)moving=expStep(dt);const busy=render(false,dt);if(PLAY.on||Math.abs(d)>.002)qWatch(dt);if(cur!==target||busy||moving||PLAY.on||CAM.dust||CAM.skid||introE()<1)raf=requestAnimationFrame(tick);else lastT=0}
 /* ---------- sound: engine, wind and a soft music loop, all generated in the browser ---------- */
 const AUD={on:false,ctx:null};
 function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;const x=new A();AUD.ctx=x;AUD.master=x.createGain();AUD.master.gain.value=.0;AUD.master.connect(x.destination);try{AUD.dest=x.createMediaStreamDestination();AUD.master.connect(AUD.dest)}catch(e){}
