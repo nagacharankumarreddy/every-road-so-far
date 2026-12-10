@@ -53,7 +53,7 @@ body.exploring #playBtn{display:none}
 #speed{position:fixed;inset:-4%;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s ease;background:repeating-conic-gradient(from 0deg at 50% 64%,rgba(255,255,255,0) 0deg 3.1deg,rgba(255,255,255,.16) 3.1deg 3.4deg,rgba(255,255,255,0) 3.4deg 7.3deg);-webkit-mask:radial-gradient(ellipse at 50% 64%,transparent 38%,#000 85%);mask:radial-gradient(ellipse at 50% 64%,transparent 38%,#000 85%);animation:spd 1.4s linear infinite alternate;will-change:transform}
 #angBtn{position:fixed;right:var(--sider);top:50%;transform:translateY(-50%);z-index:5;display:none;flex-direction:column;align-items:center;gap:3px;padding:8px 8px 6px;min-width:58px;font-size:11px;font-weight:700;background:rgba(8,39,48,.82);color:var(--paper);border-radius:14px}
 body.gta:not(.exploring) #angBtn{display:flex}
-body.recording #angBtn{display:none!important}
+body.recording #angBtn,body.ovw #angBtn{display:none!important}
 #wx{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 1.2s ease}
 body.wx-mist #wx{opacity:1;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,0) 30%,rgba(235,240,242,.55) 100%)}
 body.wx-rain #wx{opacity:.55;background:repeating-linear-gradient(104deg,rgba(220,235,255,0) 0 14px,rgba(220,235,255,.45) 14px 15px,rgba(220,235,255,0) 15px 34px);background-size:60px 120px;animation:rain .45s linear infinite}
@@ -358,7 +358,7 @@ function buildRoute(){
   TUBES=[];tubeR=0;
 }
 const TRIPC=[0xff5b1f,0x1fb8ff,0x9b5cff,0x2fd47a,0xffc53d,0xff4fa3,0x00d1c1];const TMAT={};
-function tripColor(tr){const ks=[...new Set(stops.map(x=>x.trip||''))];return TRIPC[Math.max(0,ks.indexOf(tr||''))%TRIPC.length]}
+function tripColor(tr){const ks=[...new Set(T.stops.slice().sort((a,b)=>pd(a.from)-pd(b.from)).map(x=>x.trip||''))];return TRIPC[Math.max(0,ks.indexOf(tr||''))%TRIPC.length]}
 function segMat(k){const tr=(stops[k+1]&&stops[k+1].trip)||(stops[k]&&stops[k].trip)||'';const c=tripColor(tr);if(!TMAT[c])TMAT[c]={a:new THREE.MeshBasicMaterial({color:c}),b:new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.2,depthWrite:false})};return TMAT[c]}
 function ensureTubes(r){
   if(TUBES.length===CURVES.length&&tubeR&&Math.abs(r/tubeR-1)<.18)return;
@@ -482,10 +482,11 @@ function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);whil
 const BIKE_BASE=4.6;
 
 let HRS=[],WRAP=null,stops=[],P=[],SEG=[],pins=[],RN=[],RC=0,LBL=[],YEAR='all',YEARS=[];
-{const h=(location.hash||'').replace('#','');YEAR=/^\d{4}$/.test(h)?h:h==='all'?'all':'2026'}
+const tslug=n=>String(n||'').split('·')[0].trim().toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let PEND='';
+{const h=decodeURIComponent((location.hash||'').replace('#',''));if(/^\d{4}$/.test(h))YEAR=h;else if(h==='all')YEAR='all';else if(h&&T.stops.some(x=>tslug(x.trip)===h)){YEAR='all';PEND=h}else YEAR='2026'}
 function renderYears(){const y=$('years');if(!y)return;y.textContent='';if(YEARS.length<2)return;['all'].concat(YEARS).forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v==='all'?'All years':v;b.setAttribute('aria-pressed',String(v===YEAR));b.onclick=()=>setYear(v);y.appendChild(b)})}
 function setYear(v){if(v===YEAR)return;YEAR=v;try{history.replaceState(null,'',v==='all'?location.pathname+location.search:'#'+v)}catch(e){}if(typeof stopPlay==='function')stopPlay();scrollTo(0,0);cur=target=0;CAM.init=false;setup()}
-addEventListener('hashchange',()=>{const h=(location.hash||'').replace('#','');setYear(/^\d{4}$/.test(h)?h:'all')});
+addEventListener('hashchange',()=>{const h=decodeURIComponent((location.hash||'').replace('#',''));if(/^\d{4}$/.test(h)||!h||h==='all'){setYear(/^\d{4}$/.test(h)?h:'all');return}setYear('all');const g=tripsOf().find(x=>tslug(x.name)===h);if(g)setTimeout(()=>goStop(g.start),60)});
 const STATES=[["Andhra Pradesh",15.6,79.6],["Telangana",17.9,79.2],["Karnataka",14.6,75.9],["Kerala",10.3,76.6],["Tamil Nadu",11.1,78.5],["Maharashtra",19.5,76.2],["Goa",15.35,74.08],["Odisha",20.5,84.4],["Chhattisgarh",21.3,82.0],["Madhya Pradesh",23.5,78.3],["Gujarat",22.6,71.6],["Rajasthan",26.6,73.8],["Uttar Pradesh",27.0,80.6],["Bihar",25.7,85.7],["Jharkhand",23.6,85.4],["West Bengal",23.6,87.9],["Uttarakhand",30.1,79.2],["Himachal Pradesh",31.9,77.2],["Punjab",30.9,75.4],["Haryana",29.1,76.1],["Jammu & Kashmir",33.6,75.1],["Ladakh",34.3,77.6],["Assam",26.3,92.8],["Meghalaya",25.5,91.3],["Arunachal Pradesh",28.0,94.5],["Nagaland",26.1,94.4],["Manipur",24.7,93.9],["Mizoram",23.3,92.8],["Tripura",23.8,91.7],["Sikkim",27.6,88.5]];
 const CITIES1=[["New Delhi",28.61,77.21],["Mumbai",19.08,72.88],["Kolkata",22.57,88.36],["Chennai",13.08,80.27],["Bengaluru",12.97,77.59],["Hyderabad",17.385,78.487],["Ahmedabad",23.03,72.58],["Pune",18.52,73.86],["Jaipur",26.91,75.79],["Lucknow",26.85,80.95]];
 const CITIES2=[["Visakhapatnam",17.69,83.22],["Vijayawada",16.51,80.65],["Kochi",9.93,76.27],["Thiruvananthapuram",8.52,76.94],["Coimbatore",11.02,76.96],["Madurai",9.93,78.12],["Mysuru",12.3,76.64],["Mangaluru",12.91,74.86],["Hubballi",15.36,75.12],["Nagpur",21.15,79.09],["Bhopal",23.26,77.41],["Indore",22.72,75.86],["Surat",21.17,72.83],["Patna",25.59,85.14],["Bhubaneswar",20.3,85.82],["Guwahati",26.14,91.74],["Chandigarh",30.73,76.78],["Dehradun",30.32,78.03],["Varanasi",25.32,82.97],["Nashik",20.0,73.79],["Chhatrapati Sambhajinagar",19.88,75.34],["Raipur",21.25,81.63],["Ranchi",23.34,85.31],["Srinagar",34.08,74.8],["Kurnool",15.83,78.04],["Nellore",14.44,79.99],["Belagavi",15.85,74.5],["Kozhikode",11.26,75.78],["Salem",11.66,78.15],["Tiruchirappalli",10.79,78.7],["Davanagere",14.46,75.92],["Kalaburagi",17.33,76.83],["Solapur",17.66,75.91],["Kolhapur",16.7,74.24],["Rajahmundry",17.0,81.8],["Guntur",16.31,80.44],["Anantapur",14.68,77.6],["Kadapa",14.47,78.82],["Ballari",15.14,76.92],["Karimnagar",18.44,79.13],["Nizamabad",18.67,78.09],["Khammam",17.25,80.15],["Tirupati",13.63,79.42],["Warangal",17.97,79.59],["Panaji",15.49,73.83],["Thrissur",10.52,76.21],["Kannur",11.87,75.37],["Hosur",12.74,77.83],["Vellore",12.92,79.13],["Tumakuru",13.34,77.1]];
@@ -639,6 +640,7 @@ function render(force,dt){
   renderer.render(scene,camera);if(REC.on)drawRec(c);
   const ch=$('chapter');if(c.jump){ch.textContent=SEG[c.seg].next;ch.style.opacity=Math.min(1,bell(c.f)*1.6).toFixed(3)}else if(c.travel&&SEG[c.seg]&&SEG[c.seg].via&&Math.abs(c.f-.5)<.2){setT(ch,'via '+SEG[c.seg].via);ch.style.opacity=(1-Math.abs(c.f-.5)/.2).toFixed(3)}else ch.style.opacity=0;
   {const w=c.idx>=0&&stops[c.idx]?stops[c.idx].weather||'':'';setC(document.body,'wx-rain',w==='rain'&&!c.explore);setC(document.body,'wx-mist',w==='mist'&&!c.explore)}
+  setC(document.body,'ovw',!c.bike);
   {const sp=$('speed');if(sp)setS(sp,'opacity',c.gta&&c.travel&&!c.jump&&!RM&&(Math.abs(target-cur)>.0004||PLAY.on)?'1':'0')}
   // letterbox, clouds
   const lbk=c.travel?Math.min(1,Math.sin(Math.PI*c.f)*2.4):0,lbh=lbk*Math.min(sh*.09,80);const lbhs=lbh.toFixed(0)+'px';setS($('lbT'),'height',lbhs);const lbB=$('lbB');setS(lbB,'height',lbhs);setS(lbB,'bottom',BARH+'px');
@@ -816,7 +818,7 @@ function renderPlaces(){const q=$('plSearch').value.trim().toLowerCase(),b=$('pl
     its.forEach(i=>{const s=stops[i],r=document.createElement('button');r.type='button';r.className='prow';r.innerHTML='<b></b><span><span></span><small></small></span><em></em>';r.querySelector('span span').textContent=s.place;r.querySelector('small').textContent=s.state||'';r.querySelector('em').textContent=fmt(pd(s.from)).replace(/ \d{4}$/,'')+' '+String(pd(s.from).getFullYear()).slice(2).replace(/^/,"'");r.onclick=()=>{$('plist').hidden=true;goStop(i)};sec.appendChild(r);n++});b.appendChild(sec)});
   if(!n)b.innerHTML='<p class="muted">No place matches that search.</p>';
   $('plSum').textContent=tripsOf().length+' trips · '+new Set(stops.filter(s=>!s.home).map(s=>s.place)).size+' places, all starting from home'+(T.home&&T.home.place?' in '+T.home.place:'')+'. Tap one to fly there.'}
-function renderChips(){const c=$('tchips');c.textContent='';tripsOf().forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g.name;const dt=document.createElement('i');dt.className='tdot';dt.style.background='#'+tripColor(g.name).toString(16).padStart(6,'0');b.prepend(dt);b.onclick=()=>goStop(g.start);c.appendChild(b)})}
+function renderChips(){const c=$('tchips');c.textContent='';tripsOf().forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g.name;const dt=document.createElement('i');dt.className='tdot';dt.style.background='#'+tripColor(g.name).toString(16).padStart(6,'0');b.prepend(dt);b.onclick=()=>{goStop(g.start);try{history.replaceState(null,'','#'+tslug(g.name))}catch(e){}};c.appendChild(b)})}
 $('plBtn').onclick=()=>{$('plist').hidden=false;$('plSearch').value='';renderPlaces()};
 $('plClose').onclick=()=>{$('plist').hidden=true};
 $('plSearch').addEventListener('input',renderPlaces);
@@ -836,6 +838,6 @@ function docHTML(){
 $('publish').onclick=async()=>{if(!art){status('Publishing is not available in this view.');return}if(!dirty){status('Nothing new to publish.');return}status('Publishing…');$('publish').disabled=true;
   try{await art.publish(docHTML());status('Published. Reloading…')}catch(e){const c=e&&e.code;status(c==='conflict'?'A newer version was saved elsewhere. Reloading to it.':c==='not_writer'||c==='not_granted'?'This view is read-only.':c==='too_large'?'Too much data to save in one page. Remove a few stops.':'Could not publish. Try again in a moment.');$('publish').disabled=false}};
 (async()=>{try{const cl=window.claude;if(!cl||!cl.use)return;const [u,a,as]=await Promise.all([cl.use('user').catch(()=>null),cl.use('artifact').catch(()=>null),cl.use('assets').catch(()=>null)]);art=a;assets=as;const can=u?await u.canEdit():false;if(can&&art)$('editBtn').hidden=false}catch(e){}})();
-layout();setup();{const ph=$('ph');if(ph&&renderer){requestAnimationFrame(()=>{ph.classList.add('gone');setTimeout(()=>ph.remove(),700)})}}if($('trips').dataset.src){fetch($('trips').dataset.src,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stops)){T=j;setup()}}).catch(()=>{})}let m0=null;try{m0=localStorage.getItem('rmode')}catch(e){}setMode(m0||T.rider||'side');target=cur=scrollY/(VH*SPAN);render(true);
+layout();setup();if(PEND){const g=tripsOf().find(x=>tslug(x.name)===PEND);if(g)setTimeout(()=>goStop(g.start),400)}{const ph=$('ph');if(ph&&renderer){requestAnimationFrame(()=>{ph.classList.add('gone');setTimeout(()=>ph.remove(),700)})}}if($('trips').dataset.src){fetch($('trips').dataset.src,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stops)){T=j;setup()}}).catch(()=>{})}let m0=null;try{m0=localStorage.getItem('rmode')}catch(e){}setMode(m0||T.rider||'side');target=cur=scrollY/(VH*SPAN);render(true);
 }
 </script>
