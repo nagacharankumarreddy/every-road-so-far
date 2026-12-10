@@ -647,7 +647,7 @@ function render(force,dt){
   if(c.train){const F=c.train;TRAIN.root.visible=true;TRAIN.root.position.set(F.x-W2,LAND_H,F.y-H2);TRAIN.root.scale.setScalar(c.D*.06);const hx=Math.sin(F.h),hz=-Math.cos(F.h);TRAIN.root.rotation.set(0,Math.atan2(-hz,hx),0)}else TRAIN.root.visible=false;
   renderer.render(scene,camera);if(REC.on)drawRec(c);
   const ch=$('chapter');if(c.jump){ch.textContent=SEG[c.seg].next;ch.style.opacity=Math.min(1,bell(c.f)*1.6).toFixed(3)}else if(c.travel&&SEG[c.seg]&&SEG[c.seg].via&&Math.abs(c.f-.5)<.2){setT(ch,'via '+SEG[c.seg].via);ch.style.opacity=(1-Math.abs(c.f-.5)/.2).toFixed(3)}else ch.style.opacity=0;
-  {const w=c.idx>=0&&stops[c.idx]?stops[c.idx].weather||'':'';setC(document.body,'wx-rain',w==='rain'&&!c.explore);setC(document.body,'wx-mist',w==='mist'&&!c.explore)}
+  {const w=c.idx>=0&&stops[c.idx]?stops[c.idx].weather||'':'';setC(document.body,'wx-mist',w==='mist'&&!c.explore)}
   setC(document.body,'ovw',!c.bike);
   {const sp=$('speed');if(sp)setS(sp,'opacity',c.gta&&c.travel&&!c.jump&&!RM&&(Math.abs(target-cur)>.0004||PLAY.on)?'1':'0')}
   // letterbox, clouds
