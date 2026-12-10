@@ -757,7 +757,7 @@ function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);whil
 const BIKE_BASE=4.6;
 
 let HRS=[],WRAP=null,stops=[],P=[],SEG=[],pins=[],RN=[],RC=0,LBL=[],YEAR='all',YEARS=[];
-{const h=(location.hash||'').replace('#','');if(/^\d{4}$/.test(h))YEAR=h}
+{const h=(location.hash||'').replace('#','');YEAR=/^\d{4}$/.test(h)?h:h==='all'?'all':'2026'}
 function renderYears(){const y=$('years');if(!y)return;y.textContent='';if(YEARS.length<2)return;['all'].concat(YEARS).forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v==='all'?'All years':v;b.setAttribute('aria-pressed',String(v===YEAR));b.onclick=()=>setYear(v);y.appendChild(b)})}
 function setYear(v){if(v===YEAR)return;YEAR=v;try{history.replaceState(null,'',v==='all'?location.pathname+location.search:'#'+v)}catch(e){}if(typeof stopPlay==='function')stopPlay();scrollTo(0,0);cur=target=0;CAM.init=false;setup()}
 addEventListener('hashchange',()=>{const h=(location.hash||'').replace('#','');setYear(/^\d{4}$/.test(h)?h:'all')});
@@ -1315,7 +1315,7 @@ function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);whil
 const BIKE_BASE=4.6;
 
 let HRS=[],WRAP=null,stops=[],P=[],SEG=[],pins=[],RN=[],RC=0,LBL=[],YEAR='all',YEARS=[];
-{const h=(location.hash||'').replace('#','');if(/^\d{4}$/.test(h))YEAR=h}
+{const h=(location.hash||'').replace('#','');YEAR=/^\d{4}$/.test(h)?h:h==='all'?'all':'2026'}
 function renderYears(){const y=$('years');if(!y)return;y.textContent='';if(YEARS.length<2)return;['all'].concat(YEARS).forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v==='all'?'All years':v;b.setAttribute('aria-pressed',String(v===YEAR));b.onclick=()=>setYear(v);y.appendChild(b)})}
 function setYear(v){if(v===YEAR)return;YEAR=v;try{history.replaceState(null,'',v==='all'?location.pathname+location.search:'#'+v)}catch(e){}if(typeof stopPlay==='function')stopPlay();scrollTo(0,0);cur=target=0;CAM.init=false;setup()}
 addEventListener('hashchange',()=>{const h=(location.hash||'').replace('#','');setYear(/^\d{4}$/.test(h)?h:'all')});
