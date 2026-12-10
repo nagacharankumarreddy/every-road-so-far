@@ -67,6 +67,7 @@ body.exploring #playBtn{display:none}
 .pin.lab i,.pin:hover i,.pin.on i{opacity:1}
 #top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 16px) var(--sider) 22px var(--side);background:linear-gradient(rgba(8,39,48,.92) 55%,transparent);pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 #top>*{pointer-events:auto}
+#tchips .tdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
 #tright{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #mode{display:flex;background:rgba(251,246,234,.12);border-radius:999px;padding:3px}
 #mode button{border:0;background:none;color:var(--paper);font-weight:600;font-size:14px;padding:0 14px;min-height:38px;border-radius:999px}
@@ -350,7 +351,8 @@ function buildRoute(){
   TUBES=[];tubeR=0;
 }
 const TRIPC=[0xff5b1f,0x1fb8ff,0x9b5cff,0x2fd47a,0xffc53d,0xff4fa3,0x00d1c1];const TMAT={};
-function segMat(k){const tr=(stops[k+1]&&stops[k+1].trip)||(stops[k]&&stops[k].trip)||'';const ks=[...new Set(stops.map(x=>x.trip||''))];const c=TRIPC[Math.max(0,ks.indexOf(tr))%TRIPC.length];if(!TMAT[c])TMAT[c]={a:new THREE.MeshBasicMaterial({color:c}),b:new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.2,depthWrite:false})};return TMAT[c]}
+function tripColor(tr){const ks=[...new Set(stops.map(x=>x.trip||''))];return TRIPC[Math.max(0,ks.indexOf(tr||''))%TRIPC.length]}
+function segMat(k){const tr=(stops[k+1]&&stops[k+1].trip)||(stops[k]&&stops[k].trip)||'';const c=tripColor(tr);if(!TMAT[c])TMAT[c]={a:new THREE.MeshBasicMaterial({color:c}),b:new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.2,depthWrite:false})};return TMAT[c]}
 function ensureTubes(r){
   if(TUBES.length===CURVES.length&&tubeR&&Math.abs(r/tubeR-1)<.18)return;
   TUBES.forEach(t=>{routeG.remove(t.a);routeG.remove(t.b);t.a.geometry.dispose();t.b.geometry.dispose()});tubeR=r;
@@ -783,7 +785,7 @@ function renderPlaces(){const q=$('plSearch').value.trim().toLowerCase(),b=$('pl
     its.forEach(i=>{const s=stops[i],r=document.createElement('button');r.type='button';r.className='prow';r.innerHTML='<b></b><span><span></span><small></small></span><em></em>';r.querySelector('span span').textContent=s.place;r.querySelector('small').textContent=s.state||'';r.querySelector('em').textContent=fmt(pd(s.from)).replace(/ \d{4}$/,'')+' '+String(pd(s.from).getFullYear()).slice(2).replace(/^/,"'");r.onclick=()=>{$('plist').hidden=true;goStop(i)};sec.appendChild(r);n++});b.appendChild(sec)});
   if(!n)b.innerHTML='<p class="muted">No place matches that search.</p>';
   $('plSum').textContent=tripsOf().length+' trips · '+new Set(stops.filter(s=>!s.home).map(s=>s.place)).size+' places, all starting from home'+(T.home&&T.home.place?' in '+T.home.place:'')+'. Tap one to fly there.'}
-function renderChips(){const c=$('tchips');c.textContent='';tripsOf().forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g.name;b.onclick=()=>goStop(g.start);c.appendChild(b)})}
+function renderChips(){const c=$('tchips');c.textContent='';tripsOf().forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g.name;const dt=document.createElement('i');dt.className='tdot';dt.style.background='#'+tripColor(g.name).toString(16).padStart(6,'0');b.prepend(dt);b.onclick=()=>goStop(g.start);c.appendChild(b)})}
 $('plBtn').onclick=()=>{$('plist').hidden=false;$('plSearch').value='';renderPlaces()};
 $('plClose').onclick=()=>{$('plist').hidden=true};
 $('plSearch').addEventListener('input',renderPlaces);
