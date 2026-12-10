@@ -45,7 +45,8 @@
       "note": "Kempty Falls, Lal Tibba in Landour, a forest trail and George Everest's peak, then Robber's Cave in Dehradun.",
       "photos": [],
       "arrive": "flight",
-      "time": "11:53"
+      "time": "11:53",
+      "weather": "mist"
     },
     {
       "id": "u3",
@@ -87,7 +88,8 @@
       "kind": "hills",
       "note": "Forest highway and pine woods on the way in, Naini Lake at dusk, Snow View ropeway.",
       "photos": [],
-      "time": "16:49"
+      "time": "16:49",
+      "weather": "mist"
     },
     {
       "id": "u6",
@@ -101,7 +103,8 @@
       "kind": "hills",
       "note": "Paragliding off the hill and the lake zipline.",
       "photos": [],
-      "time": "10:13"
+      "time": "10:13",
+      "weather": "mist"
     },
     {
       "id": "k2",
@@ -212,7 +215,8 @@
       "kind": "hills",
       "note": "Mulshi lake backwaters and the Savlya Ghat valley trek.",
       "photos": [],
-      "time": "13:29"
+      "time": "13:29",
+      "weather": "rain"
     },
     {
       "id": "p3",
@@ -226,7 +230,8 @@
       "kind": "falls",
       "note": "Farm stay, the Andharban trail and waterfall, Tamhini ridge in the monsoon.",
       "photos": [],
-      "time": "07:55"
+      "time": "07:55",
+      "weather": "rain"
     },
     {
       "id": "p4",
@@ -240,7 +245,8 @@
       "kind": "falls",
       "note": "Devkund waterfall, Bhira dam backwater and a secret rock-arch pool.",
       "photos": [],
-      "time": "15:18"
+      "time": "15:18",
+      "weather": "rain"
     },
     {
       "id": "o1",
@@ -295,7 +301,8 @@
       "kind": "falls",
       "note": "Baba Budangiri viewpoints, the ghat road up and the Hebbe Falls trail.",
       "photos": [],
-      "time": "15:34"
+      "time": "15:34",
+      "weather": "mist"
     },
     {
       "id": "o5",
@@ -309,7 +316,8 @@
       "kind": "hills",
       "note": "The summit and its temple, then Manikyadhara and Jhari falls and the jeep track to Attigundi.",
       "photos": [],
-      "time": "12:34"
+      "time": "12:34",
+      "weather": "mist"
     },
     {
       "id": "o6",
