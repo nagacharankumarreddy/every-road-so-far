@@ -574,13 +574,14 @@ function arrHead(i){const S=SEG[i-1];if(!S||S.jump)return null;const d=bezD(S,1)
 function depHead(i){const S=SEG[i];if(!S||S.jump)return null;const d=bezD(S,0);return headOf(d[0],d[1])}
 function holdHead(i,fr){const a=arrHead(i),d=depHead(i);if(a!=null&&d!=null)return a+angD(a,d)*ease((fr-.35)/.65);return d!=null?d:a!=null?a:stopHead(i)}
 function stopHead(i){if(!stops.length)return 0;if(P[i+1])return headOf(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(P[i-1])return headOf(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return 0}
+function zs(i){let m=1e9;[i-1,i].forEach(k=>{const S=SEG[k];if(S&&!S.jump&&S.L>.01)m=Math.min(m,S.L)});return m>1e8?1:Math.max(.32,Math.min(1,m/55))}
 function heroAmt(seg,g){if(!gta()||RM||!SEG[seg]||SEG[seg].jump||SEG[seg].L<60||(seg*5)%3!==1)return 0;const x=(g-.3)/.4;return x<=0||x>=1?0:Math.pow(Math.sin(Math.PI*x),2)}
 function camAt(t){
   const N=stops.length,ov=overview();
   if(!N)return{...ov,idx:-1,seg:-1,f:0,bike:null};
   const G3=gta(),pStop=G3?10:drone()?62:34,D0=G3?DG():DSTOP();
   const ah=(x,y,h,d)=>G3?[x+Math.sin(h)*d,y-Math.cos(h)*d]:[x,y];
-  const st=(i,fr)=>{const h=holdHead(i,fr===undefined?1:fr);return{ahead:G3?D0*.6:0,tx:P[i][0]-W2,tz:P[i][1]-H2,D:D0,pitch:pStop,az:drone()?0:h,gta:G3,bike:{x:P[i][0],y:P[i][1],h,park:1}}};
+  const st=(i,fr)=>{const h=holdHead(i,fr===undefined?1:fr),z=zs(i);return{ahead:G3?D0*.6*z:0,tx:P[i][0]-W2,tz:P[i][1]-H2,D:D0*z,pitch:pStop,az:drone()?0:h,gta:G3,bike:{x:P[i][0],y:P[i][1],h,park:1}}};
   if(t<1){const e=ease(t),s=st(0,0);return{tx:lerp(ov.tx,s.tx,e),tz:lerp(ov.tz,s.tz,e),D:ov.D*Math.pow(s.D/ov.D,e),pitch:lerp(ov.pitch,s.pitch,ease(Math.min(1,t*1.15))),az:s.az*e,ahead:s.ahead*e,gta:s.gta,idx:t<.6?-1:0,seg:-1,f:0,ov:1-e,bike:t>.55?s.bike:null}}
   const u=t-1,i=Math.min(Math.floor(u),N-1),f=u-i;
   if(u>N-1+.5){const ff=ease((u-(N-1)-.5)/1.1),s=st(N-1,0);return{tx:lerp(s.tx,ov.tx,ff),tz:lerp(s.tz,ov.tz,ff),D:s.D*Math.pow(ov.D/s.D,ff),pitch:lerp(s.pitch,ov.pitch,ff),az:s.az*(1-ff),ahead:s.ahead*(1-ff),gta:s.gta,idx:ff<.55?N-1:-1,seg:N-2,f:1,fin:1,ov:ff,bike:ff<.35?s.bike:null}}
@@ -590,9 +591,9 @@ function camAt(t){
   if(S.jump&&S.mode==='train'){const bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*(drone()?3:2.2+1.6*bj),pitch:drone()?62:G3?16+10*bj:38,az:drone()?0:h,ahead:0,gta:G3,idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,train:{x:p[0],y:p[1],h},bike:null}}
   if(S.jump&&S.mode==='flight'){const alt=flightAlt(S,g),g2=Math.min(1,g+.02),p2=bez(S,g2),climb=Math.atan2(flightAlt(S,g2)-alt,Math.hypot(p2[0]-p[0],p2[1]-p[1])||1),bj=bell(g),Df=D0*(2.4+2.2*bj);return{tx:p[0]-W2,tz:p[1]-H2,ty:alt,D:Df,pitch:G3?14+10*bj:38,az:h,ahead:0,gta:G3,idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,flight:{x:p[0],y:p[1],alt,h,climb},bike:null}}
   if(S.jump){const Dj=Math.max(D0*2.5,Math.min(D0*9,S.L*1.5)),bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*Math.pow(Dj/D0,bj),pitch:Math.min(86,pStop+48*bj),az:drone()?0:holdHead(i,1)+angD(holdHead(i,1),holdHead(i+1,0))*g,ahead:G3?D0*.6*(1-Math.sin(Math.PI*g)):0,gta:G3,idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,bike:g>.78?{x:P[i+1][0],y:P[i+1][1],h:holdHead(i+1,0),park:1}:g<.18?{x:P[i][0],y:P[i][1],h:holdHead(i,1),park:1}:null}}
-  const HZ=heroAmt(i,g),ph=(i*2.39)%6.283,env=Math.pow(Math.sin(Math.PI*g),.7),orb=RM?0:env*Math.sin(2*Math.PI*g*1.15+ph),tilt=RM?0:env*Math.sin(2*Math.PI*g*1.7+ph*1.3);
-  if(G3){const ao=.45*orb;return{ahead:D0*.6*Math.cos(ao*1.6)*(1-HZ),tx:p[0]-W2,tz:p[1]-H2,D:D0*(1-.12*env)*(1-.28*HZ),pitch:Math.max(4,pStop+5*tilt-5*HZ),az:h+ao+2.5*HZ,gta:1,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}}
-  const Dm=Math.max(D0,Math.min(D0*1.7,S.L*1.1)),b=bell(g),D=D0*Math.pow(Dm/D0,b)*(drone()?1:1-.3*env);
+  const ZZ=S.jump?1:lerp(zs(i),zs(i+1),g),HZ=heroAmt(i,g),ph=(i*2.39)%6.283,env=Math.pow(Math.sin(Math.PI*g),.7),orb=RM?0:env*Math.sin(2*Math.PI*g*1.15+ph),tilt=RM?0:env*Math.sin(2*Math.PI*g*1.7+ph*1.3);
+  if(G3){const ao=.45*orb;return{ahead:D0*ZZ*.6*Math.cos(ao*1.6)*(1-HZ),tx:p[0]-W2,tz:p[1]-H2,D:D0*ZZ*(1-.12*env)*(1-.28*HZ),pitch:Math.max(4,pStop+5*tilt-5*HZ),az:h+ao+2.5*HZ,gta:1,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}}
+  const D1=D0*ZZ,Dm=Math.max(D1,Math.min(D1*1.7,S.L*1.1)),b=bell(g),D=D1*Math.pow(Dm/D1,b)*(drone()?1:1-.3*env);
   return{tx:p[0]-W2,tz:p[1]-H2,D,pitch:drone()?pStop+14*b:Math.max(12,pStop+4*b+12*tilt),az:drone()?0:h+1.25*orb,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}
 }
 const CAM={az:0,lean:0,spin:0,vel:0,init:false};let HH=0,BARH=67;
