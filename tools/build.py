@@ -24,10 +24,12 @@ art = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%TOWNS
 (root/'docs/claude-artifact.html').write_text(art)
 
 # GitHub Pages
-main = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%TOWNS%%', towns, 1).replace('%%BGM%%', BGM, 1).replace('%%SRC%%', '', 1)
+main = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%TOWNS%%', towns, 1).replace('%%BGM%%', '', 1).replace('%%SRC%%', '', 1).replace('<script type="text/plain" id="bgm">', '<script type="text/plain" id="bgm" data-src="bgm.mp3">', 1)
 main = main.replace('<script type="application/json" id="trips">', '<script type="application/json" id="trips" data-src="trips.json">', 1)
 head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<style>:root{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>\n')
 (root/'index.html').write_text(head + main + '\n</body></html>\n')
 (root/'trips.json').write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+import shutil
+shutil.copy(root/'src'/'bgm.mp3', root/'bgm.mp3')
 print('built index.html, trips.json, docs/claude-artifact.html')

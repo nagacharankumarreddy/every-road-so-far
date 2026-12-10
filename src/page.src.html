@@ -347,7 +347,7 @@ let CURVES=[],TUBES=[],tubeR=0;const TS=96,RS=8;
 function buildRoute(){
   while(routeG.children.length){const o=routeG.children.pop();o.geometry&&o.geometry.dispose()}
   CURVES=SEG.map(s=>new THREE.QuadraticBezierCurve3(wp(s.a[0],s.a[1],RY),wp(s.c[0],s.c[1],RY),wp(s.b[0],s.b[1],RY)));
-  CURVES.forEach((c,k)=>{if(SEG[k].mode==='flight'){const pts=[];for(let q=0;q<=90;q++){const g=q/90,v=c.getPoint(g);v.y+=flightAlt(SEG[k],g);pts.push(v)}const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),MAT.flight);l.computeLineDistances();routeG.add(l);return}if(SEG[k].jump)return;const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(c.getPoints(90)),MAT.future);l.computeLineDistances();routeG.add(l)});
+  CURVES.forEach((c,k)=>{if(SEG[k].mode==='flight'){const pts=[];for(let q=0;q<=90;q++){const g=q/90,v=c.getPoint(g);v.y+=flightAlt(SEG[k],g);pts.push(v)}const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),MAT.flight);l.computeLineDistances();routeG.add(l);return}if(SEG[k].jump&&SEG[k].mode!=='train')return;const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(c.getPoints(90)),MAT.future);l.computeLineDistances();routeG.add(l)});
   TUBES=[];tubeR=0;
 }
 const TRIPC=[0xff5b1f,0x1fb8ff,0x9b5cff,0x2fd47a,0xffc53d,0xff4fa3,0x00d1c1];const TMAT={};
@@ -432,6 +432,16 @@ function makeBike(opt){
 
 function flightAlt(S,g){return Math.sin(Math.PI*g)*Math.min(90,Math.max(25,S.L*.07))}
 MAT.flight=new THREE.LineDashedMaterial({color:0xffffff,dashSize:6,gapSize:5,transparent:true,opacity:.75});
+function makeTrain(){const root=new THREE.Group(),b=new THREE.Group();root.add(b);const R=0xc0392b,Cr=0xf3e6c8,D=0x1f2a30,Gl=new THREE.MeshBasicMaterial({color:0x223844});
+  box(.9,.42,.4,R,.55,.29,0,b);box(.32,.5,.42,D,.12,.33,0,b);box(.16,.16,.16,D,.92,.6,0,b);const fr=box(.12,.3,.38,D,1.02,.22,0,b);
+  for(let k=0;k<2;k++){const x=-.55-k*1.05;box(.95,.44,.4,Cr,x,.3,0,b);box(.95,.06,.42,R,x,.53,0,b);for(let w=0;w<4;w++){box(.14,.12,.01,Gl,x-.33+w*.22,.36,.205,b);box(.14,.12,.01,Gl,x-.33+w*.22,.36,-.205,b)}}
+  for(let x=-1.9;x<=1;x+=.35){[-.18,.18].forEach(z=>{const w=mesh(new THREE.CylinderGeometry(.07,.07,.04,10),D,b);w.rotation.x=Math.PI/2;w.position.set(x,.08,z)})}
+  return{root,b}}
+/* van model kept ready for future trips (not used yet) */
+function makeVan(){const root=new THREE.Group(),b=new THREE.Group();root.add(b);const W=0xf5f5f0,D=0x1f2a30,Gl=new THREE.MeshBasicMaterial({color:0x223844});
+  box(1.5,.62,.68,W,0,.46,0,b);box(.4,.4,.66,W,.82,.36,0,b);box(.02,.26,.6,Gl,1.02,.52,0,b);box(1.1,.2,.01,Gl,-.1,.6,.345,b);box(1.1,.2,.01,Gl,-.1,.6,-.345,b);box(1.9,.06,.7,0xff5b1f,.1,.24,0,b);
+  [[.7,.34],[.7,-.34],[-.5,.34],[-.5,-.34]].forEach(([x,z])=>{const w=mesh(new THREE.CylinderGeometry(.17,.17,.12,14),D,b);w.rotation.x=Math.PI/2;w.position.set(x,.17,z)});
+  return{root,b}}
 function makePlane(){const root=new THREE.Group(),b=new THREE.Group();root.add(b);const W=0xf4f4f2,O=0xff5b1f,D=0x2a3237;
   const fus=mesh(new THREE.CylinderGeometry(.13,.11,1.7,16),W,b);fus.rotation.z=Math.PI/2;
   const nose=mesh(new THREE.SphereGeometry(.13,16,12),W,b);nose.scale.set(1.8,1,1);nose.position.x=.85;
@@ -453,7 +463,7 @@ function applyHour(hr,sky){let k=0;while(k<HK.length-2&&HK[k+1][0]<=hr)k++;const
   if(sky)scene.fog.color.copy(hor);hemi.intensity=.16+.5*L;hemi.color.copy(lc('#8fb3ff','#fff4e0',L));sun.intensity=.06+.5*L;sun.color.copy(lc('#ff9a5a','#fff2dc',Math.min(1,L*1.4)));
   const v=.32+.68*L;MAT.top.color.setRGB(v,v*(.96+.04*L),v*(.92+.08*L));MAT.sea.color.copy(lc('#061419','#0d3640',L));
   const night=L<.4;BIKE.spot.intensity=night?2.2:0;BIKE.cone.visible=night;MAT.town.color.setHex(night?0xffd36b:0x9a8c6e);document.body.classList.toggle('dusk',night)}
-const PLANE=makePlane();scene.add(PLANE.root);PLANE.root.visible=false;
+const PLANE=makePlane();scene.add(PLANE.root);PLANE.root.visible=false;const TRAIN=makeTrain();scene.add(TRAIN.root);TRAIN.root.visible=false;
 const BIKE=makeBike();scene.add(BIKE.root);BIKE.root.visible=false;
 const DUST=[],DG3=new THREE.SphereGeometry(.18,8,6);for(let k=0;k<48;k++){const m=new THREE.Mesh(DG3,new THREE.MeshBasicMaterial({color:0xd8c39a,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);DUST.push(m)}
 let dustI=0,dustAcc=0,smI=0,smAcc=0;const SMOKE=[],SG3=new THREE.SphereGeometry(.22,8,6);for(let k=0;k<36;k++){const m=new THREE.Mesh(SG3,new THREE.MeshBasicMaterial({color:0x9aa3a6,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);SMOKE.push(m)}const RW=new THREE.Vector3();
@@ -504,7 +514,7 @@ function setup(){
   HRS=[];let lastH=null,lastT=null;stops.forEach((x,i)=>{if(x.trip!==lastT){lastT=x.trip;lastH=null}const m=/^(\d{1,2}):(\d{2})/.exec(x.time||'');if(m)lastH=+m[1]+(+m[2])/60;HRS[i]=lastH});
   for(let i=stops.length-1,nx=null,tt=null;i>=0;i--){if(stops[i].trip!==tt){tt=stops[i].trip;nx=null}if(HRS[i]==null)HRS[i]=nx;else nx=HRS[i]}HRS=HRS.map(v=>v==null?11:v);
   P=stops.map(s=>proj(+s.lat,+s.lng));
-  SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(i%2?1:-1)*.18;const VV=((stops[i+1].via||[])[0])||((stops[i].viaOut||[])[0]),vp=VV?proj(+VV.lat,+VV.lng):null;SEG.push({via:VV?VV.place:'',a,b,c:vp?[2*vp[0]-(a[0]+b[0])/2,2*vp[1]-(a[1]+b[1])/2]:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,mode:stops[i+1].arrive||'',next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
+  SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);let k=(i%2?1:-1)*.18;if(!stops[i+1].arrive)k=landK(a,b,k);const VV=((stops[i+1].via||[])[0])||((stops[i].viaOut||[])[0]),vp=VV?proj(+VV.lat,+VV.lng):null;SEG.push({via:VV?VV.place:'',a,b,c:vp?[2*vp[0]-(a[0]+b[0])/2,2*vp[1]-(a[1]+b[1])/2]:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,mode:stops[i+1].arrive||'',next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
   buildRoute();buildLabels();
   const vis=new Set(stops.map(s=>s.place.toLowerCase())),m4=new THREE.Matrix4();
   PLACES.forEach((p,k)=>{const [x,y]=proj(p[2],p[3]);const h=vis.has(p[0].toLowerCase());m4.makeScale(h?0:1,1,h?0:1);m4.setPosition(x-W2,LAND_H+.1,y-H2);towns.setMatrixAt(k,m4)});towns.instanceMatrix.needsUpdate=true;
@@ -524,6 +534,9 @@ function setup(){
   buildTimeline();renderChips();HH=$('hero').offsetHeight;BARH=$('bar').offsetHeight;lastIdx=-2;render(true);
 }
 function hav(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+let LANDP=null,LANDX=null;
+function onLand(x,y){try{if(!LANDP){LANDP=new Path2D(G.india);LANDX=document.createElement('canvas').getContext('2d')}return LANDX.isPointInPath(LANDP,x,y)}catch(e){return true}}
+function landK(a,b,k0){const dx=b[0]-a[0],dy=b[1]-a[1];let best=k0,bs=-1;for(const k of [k0,-k0,k0/2,-k0/2,k0/4,-k0/4,0,.3,-.3,.42,-.42,.55,-.55]){const c=[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k];let n=0;for(let q=1;q<20;q++){const t=q/20,u=1-t;if(onLand(u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]))n++}if(n===19)return k;if(n>bs){bs=n;best=k}}return best}
 const bez=(s,t)=>{const u=1-t;return[u*u*s.a[0]+2*u*t*s.c[0]+t*t*s.b[0],u*u*s.a[1]+2*u*t*s.c[1]+t*t*s.b[1]]};
 const bezD=(s,t)=>[2*(1-t)*(s.c[0]-s.a[0])+2*t*(s.b[0]-s.c[0]),2*(1-t)*(s.c[1]-s.a[1])+2*t*(s.b[1]-s.c[1])];
 
@@ -555,6 +568,7 @@ function arrHead(i){const S=SEG[i-1];if(!S||S.jump)return null;const d=bezD(S,1)
 function depHead(i){const S=SEG[i];if(!S||S.jump)return null;const d=bezD(S,0);return headOf(d[0],d[1])}
 function holdHead(i,fr){const a=arrHead(i),d=depHead(i);if(a!=null&&d!=null)return a+angD(a,d)*ease((fr-.35)/.65);return d!=null?d:a!=null?a:stopHead(i)}
 function stopHead(i){if(!stops.length)return 0;if(P[i+1])return headOf(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(P[i-1])return headOf(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return 0}
+function heroAmt(seg,g){if(!gta()||RM||!SEG[seg]||SEG[seg].jump||SEG[seg].L<60||(seg*5)%3!==1)return 0;const x=(g-.3)/.4;return x<=0||x>=1?0:Math.pow(Math.sin(Math.PI*x),2)}
 function camAt(t){
   const N=stops.length,ov=overview();
   if(!N)return{...ov,idx:-1,seg:-1,f:0,bike:null};
@@ -566,10 +580,11 @@ function camAt(t){
   if(u>N-1+.5){const ff=ease((u-(N-1)-.5)/1.1),s=st(N-1,0);return{tx:lerp(s.tx,ov.tx,ff),tz:lerp(s.tz,ov.tz,ff),D:s.D*Math.pow(ov.D/s.D,ff),pitch:lerp(s.pitch,ov.pitch,ff),az:s.az*(1-ff),ahead:s.ahead*(1-ff),gta:s.gta,idx:ff<.55?N-1:-1,seg:N-2,f:1,fin:1,ov:ff,bike:ff<.35?s.bike:null}}
   if(i>=N-1||f<HOLD)return{...st(i,i>=N-1?0:f/HOLD),idx:i,seg:i-1,f:1};
   const g=ease((f-HOLD)/(1-HOLD)),S=SEG[i],p=bez(S,g),dv=bezD(S,g),h=headOf(dv[0],dv[1]);
+  if(S.jump&&S.mode==='train'){const bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*(drone()?3:2.2+1.6*bj),pitch:drone()?62:G3?16+10*bj:38,az:drone()?0:h,ahead:0,gta:G3,idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,train:{x:p[0],y:p[1],h},bike:null}}
   if(S.jump&&S.mode==='flight'&&!drone()){const alt=flightAlt(S,g),g2=Math.min(1,g+.02),p2=bez(S,g2),climb=Math.atan2(flightAlt(S,g2)-alt,Math.hypot(p2[0]-p[0],p2[1]-p[1])||1),bj=bell(g),Df=D0*(2.4+2.2*bj);return{tx:p[0]-W2,tz:p[1]-H2,ty:alt,D:Df,pitch:G3?14+10*bj:38,az:h,ahead:0,gta:G3,idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,flight:{x:p[0],y:p[1],alt,h,climb},bike:null}}
   if(S.jump){const Dj=Math.max(D0*2.5,Math.min(D0*9,S.L*1.5)),bj=bell(g);return{tx:p[0]-W2,tz:p[1]-H2,D:D0*Math.pow(Dj/D0,bj),pitch:Math.min(86,pStop+48*bj),az:drone()?0:holdHead(i,1)+angD(holdHead(i,1),holdHead(i+1,0))*g,ahead:G3?D0*.6*(1-Math.sin(Math.PI*g)):0,gta:G3,idx:g<.5?i:i+1,seg:i,f:g,travel:1,jump:1,bike:g>.78?{x:P[i+1][0],y:P[i+1][1],h:holdHead(i+1,0),park:1}:g<.18?{x:P[i][0],y:P[i][1],h:holdHead(i,1),park:1}:null}}
-  const ph=(i*2.39)%6.283,env=Math.pow(Math.sin(Math.PI*g),.7),orb=RM?0:env*Math.sin(2*Math.PI*g*1.15+ph),tilt=RM?0:env*Math.sin(2*Math.PI*g*1.7+ph*1.3);
-  if(G3){const ao=.45*orb;return{ahead:D0*.6*Math.cos(ao*1.6),tx:p[0]-W2,tz:p[1]-H2,D:D0*(1-.12*env),pitch:pStop+5*tilt,az:h+ao,gta:1,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}}
+  const HZ=heroAmt(i,g),ph=(i*2.39)%6.283,env=Math.pow(Math.sin(Math.PI*g),.7),orb=RM?0:env*Math.sin(2*Math.PI*g*1.15+ph),tilt=RM?0:env*Math.sin(2*Math.PI*g*1.7+ph*1.3);
+  if(G3){const ao=.45*orb;return{ahead:D0*.6*Math.cos(ao*1.6)*(1-HZ),tx:p[0]-W2,tz:p[1]-H2,D:D0*(1-.12*env)*(1-.28*HZ),pitch:Math.max(4,pStop+5*tilt-5*HZ),az:h+ao+2.5*HZ,gta:1,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}}
   const Dm=Math.max(D0,Math.min(D0*1.7,S.L*1.1)),b=bell(g),D=D0*Math.pow(Dm/D0,b)*(drone()?1:1-.3*env);
   return{tx:p[0]-W2,tz:p[1]-H2,D,pitch:drone()?pStop+14*b:Math.max(12,pStop+4*b+12*tilt),az:drone()?0:h+1.25*orb,idx:g<.5?i:i+1,seg:i,f:g,travel:1,bike:{x:p[0],y:p[1],h,park:0}}
 }
@@ -596,10 +611,11 @@ function render(force,dt){
   if(bk){
     let bx=bk.x-W2,bz=bk.y-H2;const hx=Math.sin(bk.h),hz=-Math.cos(bk.h);
     BIKE.root.visible=true;BIKE.root.position.set(bx,LAND_H,bz);BIKE.root.scale.setScalar(BS);
-    BIKE.root.rotation.y=Math.atan2(-hz,hx);
+    let drift=0;if(c.travel&&!RM&&c.f>.82&&SEG[c.seg]&&!SEG[c.seg].jump&&(c.seg*7)%3===0){const u=(c.f-.82)/.18;drift=(c.seg%2?1:-1)*.85*Math.sin(Math.PI*Math.pow(u,.8))}CAM.drift=drift;
+    BIKE.root.rotation.y=Math.atan2(-hz,hx)+drift;
     let leanT=0;if(c.travel){const S=SEG[c.seg],d2=bezD(S,Math.min(1,c.f+.04)),h2=headOf(d2[0],d2[1]);leanT=Math.max(-.38,Math.min(.38,angD(bk.h,h2)*3.2))}
-    CAM.leanT=leanT;const kl=force||RM?1:1-Math.exp(-dt/.35);CAM.lean+=(leanT-CAM.lean)*kl;BIKE.lean.rotation.x=CAM.lean;
-    const moving=c.travel&&(Math.abs(target-cur)>.0004||PLAY.on);audUpdate(moving,c);CAM.dust=dustStep(dt,moving,BS);
+    CAM.leanT=leanT;const kl=force||RM?1:1-Math.exp(-dt/.35);CAM.lean+=(leanT-CAM.lean)*kl;BIKE.lean.rotation.x=CAM.lean-(CAM.drift||0)*.35;
+    const moving=c.travel&&(Math.abs(target-cur)>.0004||PLAY.on);audUpdate(moving,c);CAM.dust=dustStep(dt,moving||Math.abs(CAM.drift||0)>.15,BS);
     BIKE.wl.rotation.z=c.travel&&!RM&&c.f<.12?.32*Math.sin(Math.PI*c.f/.12):0;
     CAM.spin-=(moving?Math.max(PLAY.on?14:0,Math.min(25,Math.abs(target-cur)*260)):0)*dt;BIKE.wheels.forEach(w=>w.rotation.z=CAM.spin);
     BIKE.lean.position.y=RM?0:moving?.02*Math.sin(performance.now()/45):PLAY.on?.006*Math.sin(performance.now()/22):0;
@@ -607,6 +623,7 @@ function render(force,dt){
   }else{BIKE.root.visible=false;sun.position.set(-300,900,300);sun.target.position.set(0,0,0)}
   if(!bk)audUpdate(false,c);
   if(c.flight){const F=c.flight,PS=c.D*.085;PLANE.root.visible=true;PLANE.root.position.set(F.x-W2,LAND_H+F.alt,F.y-H2);PLANE.root.scale.setScalar(PS);const hx=Math.sin(F.h),hz=-Math.cos(F.h);PLANE.root.rotation.set(0,Math.atan2(-hz,hx),0);PLANE.b.rotation.z=F.climb;PLANE.b.rotation.x=RM?0:.05*Math.sin(performance.now()/700)}else PLANE.root.visible=false;
+  if(c.train){const F=c.train;TRAIN.root.visible=true;TRAIN.root.position.set(F.x-W2,LAND_H,F.y-H2);TRAIN.root.scale.setScalar(c.D*.045);const hx=Math.sin(F.h),hz=-Math.cos(F.h);TRAIN.root.rotation.set(0,Math.atan2(-hz,hx),0)}else TRAIN.root.visible=false;
   renderer.render(scene,camera);if(REC.on)drawRec(c);
   const ch=$('chapter');if(c.jump){ch.textContent=SEG[c.seg].next;ch.style.opacity=Math.min(1,bell(c.f)*1.6).toFixed(3)}else if(c.travel&&SEG[c.seg]&&SEG[c.seg].via&&Math.abs(c.f-.5)<.2){setT(ch,'via '+SEG[c.seg].via);ch.style.opacity=(1-Math.abs(c.f-.5)/.2).toFixed(3)}else ch.style.opacity=0;
   {const sp=$('speed');if(sp)setS(sp,'opacity',c.gta&&c.travel&&!c.jump&&!RM&&(Math.abs(target-cur)>.0004||PLAY.on)?'1':'0')}
@@ -659,7 +676,7 @@ function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)
   const lfo=x.createOscillator(),lg=x.createGain();lfo.frequency.value=9;lg.gain.value=4;lfo.connect(lg);lg.connect(o1.frequency);/* bike engine sound removed: oscillators never start */
   const nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=x.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.6;const wg=x.createGain();wg.gain.value=0;ns.connect(bp);bp.connect(wg);wg.connect(AUD.master);ns.start();
   const mg=x.createGain();mg.gain.value=.22;const mf=x.createBiquadFilter();mf.type='lowpass';mf.frequency.value=2200;mg.connect(mf);mf.connect(AUD.master);
-  mg.gain.value=0;const b64=($('bgm').textContent||'').trim();if(b64){const au=new Audio('data:audio/mpeg;base64,'+b64);au.loop=true;au.preload='auto';const bg=x.createGain();bg.gain.value=.5;x.createMediaElementSource(au).connect(bg);bg.connect(AUD.master);AUD.au=au;AUD.bg=bg}
+  mg.gain.value=0;const b64=($('bgm').textContent||'').trim(),bsrc=$('bgm').dataset.src;if(b64||bsrc){const au=new Audio(b64?'data:audio/mpeg;base64,'+b64:bsrc);au.loop=true;au.preload='auto';const bg=x.createGain();bg.gain.value=.5;x.createMediaElementSource(au).connect(bg);bg.connect(AUD.master);AUD.au=au;AUD.bg=bg}
   AUD.eng={o1,o2,eg,lp,lfo,wg};AUD.mus=mg;AUD.step=0;AUD.next=x.currentTime+.1;
   const scale=[0,3,5,7,10,12,15],root=196;const chords=[[0,7,12],[5,12,15],[3,10,15],[7,12,19]];
   AUD.tick=setInterval(()=>{if(!AUD.on||AUD.au)return;while(AUD.next<x.currentTime+.25){const t=AUD.next,st=AUD.step++;const ch=chords[Math.floor(st/16)%4];
@@ -704,7 +721,7 @@ $('recBtn').onclick=startRec;$('recStop').onclick=()=>{stopPlay();finishRec()};
 /* ---------- autoplay: the bike rides by itself ---------- */
 const PLAY={on:false};
 function tEnd(){return stops.length+.5+1.1}
-function playStep(dt){const N=stops.length;let r;if(target<1)r=1/3;else{const u=target-1,i=Math.floor(u),f=u-i;if(i>=N-1)r=1/5;else if(f<HOLD)r=HOLD/.45;else{const S=SEG[i];r=(1-HOLD)/(S.jump?(S.mode==='flight'?5:3):Math.max(1.4,Math.min(9,S.L/95)))}}
+function playStep(dt){const N=stops.length;let r;if(target<1)r=1/3;else{const u=target-1,i=Math.floor(u),f=u-i;if(i>=N-1)r=1/5;else if(f<HOLD)r=HOLD/.45;else{const S=SEG[i];r=(1-HOLD)/(S.jump?(S.mode==='flight'?5:3):Math.max(1.4,Math.min(9,S.L/95)));r*=1-.55*heroAmt(i,(f-HOLD)/(1-HOLD))}}
   target=Math.min(tEnd(),target+r*dt);if(target>=tEnd())stopPlay()}
 function startPlay(){if(EXP.on)exitExplore();if(target>=tEnd()-.05){cur=target=0;scrollTo(0,0)}PLAY.on=true;$('playBtn').classList.add('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" fill="currentColor"/></svg> Pause';lastT=0;kick()}
 function stopPlay(){if(!PLAY.on)return;PLAY.on=false;PLAY.sync=true;scrollTo(0,target*VH*SPAN);if(REC.on)setTimeout(finishRec,1200);lastIdx=-9;kick();$('playBtn').classList.remove('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> '+(target>.05&&target<tEnd()-.05?'Resume ride':'Ride');}
