@@ -104,19 +104,6 @@
       "time": "10:13"
     },
     {
-      "id": "k1",
-      "trip": "Coastal Karnataka & Badami · Nov 2025",
-      "place": "Shivamogga",
-      "state": "Karnataka",
-      "lat": 13.93,
-      "lng": 75.57,
-      "from": "2025-11-15",
-      "to": "2025-11-15",
-      "kind": "hills",
-      "note": "Start of the coastal loop.",
-      "photos": []
-    },
-    {
       "id": "k2",
       "trip": "Coastal Karnataka & Badami · Nov 2025",
       "place": "Udupi & Malpe",
@@ -127,7 +114,14 @@
       "to": "2025-11-16",
       "kind": "beach",
       "note": "Udupi town and the Malpe coast.",
-      "photos": []
+      "photos": [],
+      "via": [
+        {
+          "place": "Shivamogga",
+          "lat": 13.9299,
+          "lng": 75.5681
+        }
+      ]
     },
     {
       "id": "k3",
@@ -168,7 +162,14 @@
       "to": "2025-11-19",
       "kind": "ruins",
       "note": "The red sandstone gorge by the caves.",
-      "photos": []
+      "photos": [],
+      "viaOut": [
+        {
+          "place": "Zaheerabad",
+          "lat": 17.6814,
+          "lng": 77.6074
+        }
+      ]
     },
     {
       "id": "h2",

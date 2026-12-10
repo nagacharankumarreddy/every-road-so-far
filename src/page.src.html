@@ -347,10 +347,12 @@ function buildRoute(){
   CURVES.forEach((c,k)=>{if(SEG[k].mode==='flight'){const pts=[];for(let q=0;q<=90;q++){const g=q/90,v=c.getPoint(g);v.y+=flightAlt(SEG[k],g);pts.push(v)}const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),MAT.flight);l.computeLineDistances();routeG.add(l);return}if(SEG[k].jump)return;const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(c.getPoints(90)),MAT.future);l.computeLineDistances();routeG.add(l)});
   TUBES=[];tubeR=0;
 }
+const TRIPC=[0xff5b1f,0x1fb8ff,0x9b5cff,0x2fd47a,0xffc53d,0xff4fa3,0x00d1c1];const TMAT={};
+function segMat(k){const tr=(stops[k+1]&&stops[k+1].trip)||(stops[k]&&stops[k].trip)||'';const ks=[...new Set(stops.map(x=>x.trip||''))];const c=TRIPC[Math.max(0,ks.indexOf(tr))%TRIPC.length];if(!TMAT[c])TMAT[c]={a:new THREE.MeshBasicMaterial({color:c}),b:new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.2,depthWrite:false})};return TMAT[c]}
 function ensureTubes(r){
   if(TUBES.length===CURVES.length&&tubeR&&Math.abs(r/tubeR-1)<.18)return;
   TUBES.forEach(t=>{routeG.remove(t.a);routeG.remove(t.b);t.a.geometry.dispose();t.b.geometry.dispose()});tubeR=r;
-  TUBES=CURVES.map(c=>{const b=new THREE.Mesh(new THREE.TubeGeometry(c,TS,r*2.3,RS,false),MAT.glow),a=new THREE.Mesh(new THREE.TubeGeometry(c,TS,r,RS,false),MAT.done);routeG.add(b);routeG.add(a);if(SEG[CURVES.indexOf(c)].jump)a.visible=b.visible=false;return{a,b}});
+  TUBES=CURVES.map((c,k)=>{const m=segMat(k),b=new THREE.Mesh(new THREE.TubeGeometry(c,TS,r*2.3,RS,false),m.b),a=new THREE.Mesh(new THREE.TubeGeometry(c,TS,r,RS,false),m.a);routeG.add(b);routeG.add(a);if(SEG[CURVES.indexOf(c)].jump)a.visible=b.visible=false;return{a,b}});
 }
 function setDone(k,f){if(!TUBES[k])return;const n=Math.round(Math.max(0,Math.min(1,f))*TS)*RS*6;TUBES[k].a.geometry.setDrawRange(0,n);TUBES[k].b.geometry.setDrawRange(0,n)}
 
@@ -469,6 +471,7 @@ const CITIES2=[["Visakhapatnam",17.69,83.22],["Vijayawada",16.51,80.65],["Kochi"
 let TOWNS=[];try{TOWNS=JSON.parse($('towns').textContent)}catch(e){}
 function buildLabels(){const box=$('labels');box.textContent='';LBL=[];const seen=new Set(stops.map(s=>s.place.toLowerCase()));
   const add=(n,la,lo,t)=>{const k=n.toLowerCase();if(seen.has(k))return;seen.add(k);const [x,y]=proj(la,lo);LBL.push({n,x:x-W2,z:y-H2,t,e:null,w:n.length*(t==='t1'?8:t==='st'?8.2:t==='t4'?6:6.6)+14,h:t==='t1'?18:16})};
+  stops.forEach(s=>[...(s.via||[]),...(s.viaOut||[])].forEach(v=>add(v.place,+v.lat,+v.lng,'t1')));
   TOWNS.filter(c=>c[3]===1).forEach(c=>add(c[0],c[1],c[2],'t1'));STATES.forEach(c=>add(c[0],c[1],c[2],'st'));
   TOWNS.filter(c=>c[3]===2).forEach(c=>add(c[0],c[1],c[2],'t2'));PLACES.forEach(c=>add(c[0],c[2],c[3],'t3'));
   TOWNS.filter(c=>c[3]===3).forEach(c=>add(c[0],c[1],c[2],'t3'));TOWNS.filter(c=>c[3]===4).forEach(c=>add(c[0],c[1],c[2],'t4'))}
@@ -497,7 +500,7 @@ function setup(){
   HRS=[];let lastH=null,lastT=null;stops.forEach((x,i)=>{if(x.trip!==lastT){lastT=x.trip;lastH=null}const m=/^(\d{1,2}):(\d{2})/.exec(x.time||'');if(m)lastH=+m[1]+(+m[2])/60;HRS[i]=lastH});
   for(let i=stops.length-1,nx=null,tt=null;i>=0;i--){if(stops[i].trip!==tt){tt=stops[i].trip;nx=null}if(HRS[i]==null)HRS[i]=nx;else nx=HRS[i]}HRS=HRS.map(v=>v==null?11:v);
   P=stops.map(s=>proj(+s.lat,+s.lng));
-  SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(i%2?1:-1)*.18;SEG.push({a,b,c:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,mode:stops[i+1].arrive||'',next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
+  SEG=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),k=(i%2?1:-1)*.18;const VV=((stops[i+1].via||[])[0])||((stops[i].viaOut||[])[0]),vp=VV?proj(+VV.lat,+VV.lng):null;SEG.push({a,b,c:vp?[2*vp[0]-(a[0]+b[0])/2,2*vp[1]-(a[1]+b[1])/2]:[(a[0]+b[0])/2-dy*k,(a[1]+b[1])/2+dx*k],L,jump:(stops[i].trip||'')!==(stops[i+1].trip||'')||!!stops[i+1].arrive||L<.01,mode:stops[i+1].arrive||'',next:(stops[i].trip||'')!==(stops[i+1].trip||'')?(stops[i+1].trip||stops[i+1].place):'By '+stops[i+1].arrive+' to '+stops[i+1].place})}
   buildRoute();buildLabels();
   const vis=new Set(stops.map(s=>s.place.toLowerCase())),m4=new THREE.Matrix4();
   PLACES.forEach((p,k)=>{const [x,y]=proj(p[2],p[3]);const h=vis.has(p[0].toLowerCase());m4.makeScale(h?0:1,1,h?0:1);m4.setPosition(x-W2,LAND_H+.1,y-H2);towns.setMatrixAt(k,m4)});towns.instanceMatrix.needsUpdate=true;
@@ -786,7 +789,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('plist').hidden=true}});
 $('editBtn').onclick=()=>{$('drawer').hidden=false;listRender();loadForm(null)};
 $('dClose').onclick=()=>{$('drawer').hidden=true;if(dirty)status('')};
 const R='<'+'/script';
-function applyLook(){const n=MODE==='night',bg=n?0x03090c:0x082730;BGC.setHex(bg);CAM.sky=null;scene.background=BGC;scene.fog.color.setHex(bg);MAT.sea.color.setHex(n?0x061419:0x0d3640);MAT.land.color.setHex(n?0x08131a:0x123e48);MAT.top.color.setHex(n?0x2a3a3e:0xffffff);MAT.side.color.setHex(n?0x10191c:0xa8946a);MAT.town.color.setHex(n?0xffd36b:0x9a8c6e);MAT.grid.color.setHex(n?0x16343b:0x2f7380);MAT.future.color.setHex(n?0x9fb7b4:0x15211f);MAT.glow.opacity=n?.45:.2;hemi.intensity=n?.22:.62;hemi.color.setHex(n?0x8fb3ff:0xfff4e0);sun.intensity=n?.12:.5;BIKE.spot.intensity=n?2.4:0;BIKE.cone.visible=n}
+function applyLook(){const n=MODE==='night',bg=n?0x03090c:0x082730;BGC.setHex(bg);CAM.sky=null;scene.background=BGC;scene.fog.color.setHex(bg);MAT.sea.color.setHex(n?0x061419:0x0d3640);MAT.land.color.setHex(n?0x08131a:0x123e48);MAT.top.color.setHex(n?0x2a3a3e:0xffffff);MAT.side.color.setHex(n?0x10191c:0xa8946a);MAT.town.color.setHex(n?0xffd36b:0x9a8c6e);MAT.grid.color.setHex(n?0x16343b:0x2f7380);MAT.future.color.setHex(n?0x9fb7b4:0x15211f);MAT.glow.opacity=n?.45:.2;Object.values(TMAT).forEach(m=>m.b.opacity=n?.45:.2);hemi.intensity=n?.22:.62;hemi.color.setHex(n?0x8fb3ff:0xfff4e0);sun.intensity=n?.12:.5;BIKE.spot.intensity=n?2.4:0;BIKE.cone.visible=n}
 function setMode(m){MODE=m==='gta'?'side':['side','top','night'].includes(m)?m:'side';document.body.classList.toggle('gta',MODE!=='top');T.rider=MODE;try{localStorage.setItem('rmode',MODE)}catch(e){}document.body.classList.toggle('night',MODE==='night');document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===MODE)));applyLook();CAM.init=false;render(true)}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 function docHTML(){
