@@ -33,6 +33,20 @@
   },
   "stops": [
     {
+      "id": "d1",
+      "trip": "Uttarakhand · Nov 2024",
+      "place": "Delhi",
+      "state": "Delhi",
+      "lat": 28.61,
+      "lng": 77.21,
+      "from": "2024-11-28",
+      "to": "2024-11-28",
+      "kind": "city",
+      "note": "Landed in Delhi, then on the road up to Mussoorie.",
+      "photos": [],
+      "arrive": "flight"
+    },
+    {
       "id": "u2",
       "trip": "Uttarakhand · Nov 2024",
       "place": "Mussoorie",
@@ -44,7 +58,6 @@
       "kind": "hills",
       "note": "Kempty Falls, Lal Tibba in Landour, a forest trail and George Everest's peak, then Robber's Cave in Dehradun.",
       "photos": [],
-      "arrive": "flight",
       "time": "11:53",
       "weather": "mist"
     },
@@ -105,6 +118,19 @@
       "photos": [],
       "time": "10:13",
       "weather": "mist"
+    },
+    {
+      "id": "d2",
+      "trip": "Uttarakhand · Nov 2024",
+      "place": "Delhi",
+      "state": "Delhi",
+      "lat": 28.61,
+      "lng": 77.21,
+      "from": "2024-12-02",
+      "to": "2024-12-02",
+      "kind": "city",
+      "note": "Back down to Delhi for the flight home.",
+      "photos": []
     },
     {
       "id": "k2",
