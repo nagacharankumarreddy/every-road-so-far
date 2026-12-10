@@ -56,8 +56,11 @@ body.gta:not(.exploring) #angBtn{display:flex}
 body.recording #angBtn,body.ovw #angBtn{display:none!important}
 #wx{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 1.2s ease}
 body.wx-mist #wx{opacity:1;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,0) 30%,rgba(235,240,242,.55) 100%)}
-body.wx-rain #wx{opacity:.55;background:repeating-linear-gradient(104deg,rgba(220,235,255,0) 0 14px,rgba(220,235,255,.45) 14px 15px,rgba(220,235,255,0) 15px 34px);background-size:60px 120px;animation:rain .45s linear infinite}
-@keyframes rain{to{background-position:-26px 120px}}
+#wx{overflow:hidden}
+#wx::before{content:'';position:absolute;left:-60px;right:-60px;top:-240px;bottom:-240px;opacity:0;background:repeating-linear-gradient(104deg,rgba(220,235,255,0) 0 22px,rgba(220,235,255,.35) 22px 23px,rgba(220,235,255,0) 23px 52px);will-change:transform}
+body.wx-rain #wx{opacity:.6}
+body.wx-rain #wx::before{opacity:1;animation:rain .5s linear infinite}
+@keyframes rain{from{transform:translate3d(0,-120px,0)}to{transform:translate3d(-26px,0,0)}}
 @keyframes spd{to{transform:rotate(2.2deg) scale(1.03)}}
 #chapter{position:fixed;left:var(--side);right:var(--sider);top:30%;text-align:center;font:900 clamp(30px,5vw,56px)/1.05 Anybody,Inter,sans-serif;font-stretch:115%;letter-spacing:-.02em;color:var(--paper);text-shadow:0 4px 30px rgba(0,0,0,.6);pointer-events:none;opacity:0}
 .lb{display:none!important}
@@ -568,7 +571,7 @@ const bell=g=>(1-Math.cos(2*Math.PI*g))/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const angD=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const headOf=(dx,dy)=>Math.atan2(dx,-dy); // camera azimuth: 0 looks north
-function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&CAM.sized){render(true);return}CAM.sized=true;sw=nw;sh=nh;HH=$('hero').offsetHeight;BARH=$('bar').offsetHeight;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone()?1.8:2));renderer.shadowMap.enabled=!phone();renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
+function layout(){const st=$('stage');const nw=innerWidth,nh=st.clientHeight||innerHeight;if(nw!==lastW||Math.abs(innerHeight-VH)>160){VH=innerHeight;lastW=nw}if(nw===sw&&nh===sh&&CAM.sized){render(true);return}CAM.sized=true;sw=nw;sh=nh;HH=$('hero').offsetHeight;BARH=$('bar').offsetHeight;if(renderer){renderer.setPixelRatio(prFor(nw,nh));renderer.shadowMap.enabled=!phone();renderer.setSize(sw,sh,false)}camera.aspect=sw/sh;camera.updateProjectionMatrix();render(true)}
 const DSTOP=()=>phone()?118:96;
 function overview(){const hh=HH||$('hero').offsetHeight;const r=phone()?{x0:12,x1:sw-12,y0:64,y1:sh-hh-100}:{x0:Math.min(sw*.4,540),x1:sw-32,y0:70,y1:sh-78};const upp=Math.max(G.W/(r.x1-r.x0),G.H/(r.y1-r.y0));return{tx:-((r.x0+r.x1)/2-sw/2)*upp,tz:-((r.y0+r.y1)/2-sh/2)*upp,D:upp*sh/(2*TF),pitch:89,az:0}}
 const drone=()=>MODE==='top';const gta=()=>(MODE==='side'||MODE==='night')&&!EXP.on;const DG=()=>phone()?24:20;
@@ -577,6 +580,11 @@ function depHead(i){const S=SEG[i];if(!S||S.jump)return null;const d=bezD(S,0);r
 function holdHead(i,fr){const a=arrHead(i),d=depHead(i);if(a!=null&&d!=null)return a+angD(a,d)*ease((fr-.35)/.65);return d!=null?d:a!=null?a:stopHead(i)}
 function stopHead(i){if(!stops.length)return 0;if(P[i+1])return headOf(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(P[i-1])return headOf(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return 0}
 function zs(i){let m=1e9;[i-1,i].forEach(k=>{const S=SEG[k];if(S&&!S.jump&&S.L>.01)m=Math.min(m,S.L)});return m>1e8?1:Math.max(.32,Math.min(1,m/55))}
+/* keep the GPU load steady on big screens: cap total pixels, and step down if frames run slow */
+const Q={lvl:1,slow:0,ok:0};
+function prFor(w,h){const want=Math.min(devicePixelRatio||1,phone()?1.8:2),cap=Math.sqrt((phone()?2.2e6:3.2e6)/Math.max(1,w*h));return Math.max(.75,Math.min(want,cap)*Q.lvl)}
+function qWatch(dt){if(!renderer||document.hidden||!dt)return;if(dt>.034){Q.slow+=dt;Q.ok=0}else{Q.ok+=dt;Q.slow=Math.max(0,Q.slow-dt*.5)}
+  if(Q.slow>1.5&&Q.lvl>.55){Q.lvl=Math.max(.55,Q.lvl*.8);Q.slow=0;renderer.setPixelRatio(prFor(sw,sh));renderer.setSize(sw,sh,false);if(renderer.shadowMap.enabled&&Q.lvl<.8){renderer.shadowMap.enabled=false}}}
 function heroAmt(seg,g){if(!gta()||RM||!SEG[seg]||SEG[seg].jump||SEG[seg].L<60||(seg*5)%3!==1)return 0;const x=(g-.3)/.4;return x<=0||x>=1?0:Math.pow(Math.sin(Math.PI*x),2)}
 function camAt(t){
   const N=stops.length,ov=overview();
@@ -682,7 +690,7 @@ function goStop(i){if(picking)return;if(EXP.on){expFocus(i);return}const tt=1+i+
 function goTop(){if(cur>1.6){cur=.4;target=cur;CAM.init=false}scrollTo({top:0,behavior:RM?'auto':'smooth'});target=0;if(!raf)raf=requestAnimationFrame(tick)}
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();goStop(Math.min(stops.length-1,Math.max(0,lastIdx+1)))}if(e.key==='ArrowLeft'){e.preventDefault();lastIdx<=0?scrollTo({top:0,behavior:'smooth'}):goStop(lastIdx-1)}});
 let raf=0;
-function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;if(PLAY.on)playStep(dt);const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;let moving=false;if(EXP.on)moving=expStep(dt);const busy=render(false,dt);if(cur!==target||busy||moving||PLAY.on||CAM.dust||introE()<1)raf=requestAnimationFrame(tick);else lastT=0}
+function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;if(PLAY.on)playStep(dt);const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;let moving=false;if(EXP.on)moving=expStep(dt);const busy=render(false,dt);if(PLAY.on||Math.abs(d)>.002)qWatch(dt);if(cur!==target||busy||moving||PLAY.on||CAM.dust||introE()<1)raf=requestAnimationFrame(tick);else lastT=0}
 /* ---------- sound: engine, wind and a soft music loop, all generated in the browser ---------- */
 const AUD={on:false,ctx:null};
 function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;const x=new A();AUD.ctx=x;AUD.master=x.createGain();AUD.master.gain.value=.0;AUD.master.connect(x.destination);try{AUD.dest=x.createMediaStreamDestination();AUD.master.connect(AUD.dest)}catch(e){}
