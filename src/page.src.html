@@ -268,6 +268,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <script type="application/json" id="trips">%%DATA%%</script>
 <script type="application/json" id="geo">%%GEO%%</script>
 <script type="application/json" id="towns">%%TOWNS%%</script>
+<script type="text/plain" id="bgm">%%BGM%%</script>
 %%SRC%%
 <script>{try{const g=JSON.parse(document.getElementById('geo').textContent),st=document.getElementById('stage'),d=document.createElement('div');d.id='ph';d.innerHTML='<svg viewBox="0 0 '+g.W+' '+g.H+'" preserveAspectRatio="xMidYMid meet"><path d="'+g.land+'" fill="#1a4a54"/><path d="'+g.india+'" fill="#efe2c4" stroke="#fbf3dd" stroke-width="1.5"/></svg><p>Loading the 3D map…</p>';st.appendChild(d)}catch(e){}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -650,16 +651,17 @@ function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)
   const lfo=x.createOscillator(),lg=x.createGain();lfo.frequency.value=9;lg.gain.value=4;lfo.connect(lg);lg.connect(o1.frequency);/* bike engine sound removed: oscillators never start */
   const nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=x.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.6;const wg=x.createGain();wg.gain.value=0;ns.connect(bp);bp.connect(wg);wg.connect(AUD.master);ns.start();
   const mg=x.createGain();mg.gain.value=.22;const mf=x.createBiquadFilter();mf.type='lowpass';mf.frequency.value=2200;mg.connect(mf);mf.connect(AUD.master);
+  mg.gain.value=0;const b64=($('bgm').textContent||'').trim();if(b64){const au=new Audio('data:audio/mpeg;base64,'+b64);au.loop=true;au.preload='auto';const bg=x.createGain();bg.gain.value=.5;x.createMediaElementSource(au).connect(bg);bg.connect(AUD.master);AUD.au=au;AUD.bg=bg}
   AUD.eng={o1,o2,eg,lp,lfo,wg};AUD.mus=mg;AUD.step=0;AUD.next=x.currentTime+.1;
   const scale=[0,3,5,7,10,12,15],root=196;const chords=[[0,7,12],[5,12,15],[3,10,15],[7,12,19]];
-  AUD.tick=setInterval(()=>{if(!AUD.on)return;while(AUD.next<x.currentTime+.25){const t=AUD.next,st=AUD.step++;const ch=chords[Math.floor(st/16)%4];
+  AUD.tick=setInterval(()=>{if(!AUD.on||AUD.au)return;while(AUD.next<x.currentTime+.25){const t=AUD.next,st=AUD.step++;const ch=chords[Math.floor(st/16)%4];
     if(st%16===0)ch.forEach(n=>{const o=x.createOscillator(),g=x.createGain();o.type='triangle';o.frequency.value=root/2*Math.pow(2,n/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.6);g.gain.linearRampToValueAtTime(0,t+4);o.connect(g);g.connect(mg);o.start(t);o.stop(t+4.1)});
     if(st%2===0){const n=ch[0]+scale[(st*5+Math.floor(st/8))%scale.length];const o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.value=root*Math.pow(2,n/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.5)}
     if(st%4===0){const o=x.createOscillator(),g=x.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.18);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.25)}
     AUD.next+=.24}},80);return true}
-function audSet(on){if(on&&!AUD.ctx&&!audInit()){alertMsg('Sound is not supported in this browser.');return}AUD.on=on;if(AUD.ctx){if(on)AUD.ctx.resume();AUD.master.gain.setTargetAtTime(on?.55:0,AUD.ctx.currentTime,.15)}$('sndBtn').setAttribute('aria-pressed',String(on))}
+function audSet(on){if(on&&!AUD.ctx&&!audInit()){alertMsg('Sound is not supported in this browser.');return}AUD.on=on;if(AUD.ctx){if(on)AUD.ctx.resume();if(AUD.au){if(on)AUD.au.play().catch(()=>{});else setTimeout(()=>{if(!AUD.on)AUD.au.pause()},400)}AUD.master.gain.setTargetAtTime(on?.55:0,AUD.ctx.currentTime,.15)}$('sndBtn').setAttribute('aria-pressed',String(on))}
 function audUpdate(moving,c){if(!AUD.on||!AUD.ctx)return;const t=AUD.ctx.currentTime,E=AUD.eng,sp=moving?1:0,fl=!!c.flight;E.o1.frequency.setTargetAtTime(fl?0:(38+sp*30),t,.3);E.o2.frequency.setTargetAtTime(19+sp*15,t,.3);E.lp.frequency.setTargetAtTime(300+sp*500,t,.3);E.lfo.frequency.setTargetAtTime(7+sp*10,t,.3);
-  E.eg.gain.setTargetAtTime(0,t,.25);E.wg.gain.setTargetAtTime(fl?.06:0,t,.4)}
+  E.eg.gain.setTargetAtTime(0,t,.25);E.wg.gain.setTargetAtTime(fl?.06:0,t,.4);if(AUD.bg)AUD.bg.gain.setTargetAtTime(moving?1:.45,t,.6)}
 $('sndBtn').onclick=()=>audSet(!AUD.on);
 /* ---------- record the ride as a vertical video (9:16, for Reels / Shorts) ---------- */
 const REC={on:false,cv:null,ctx:null,rec:null,chunks:[],t0:0};
@@ -791,7 +793,7 @@ document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dat
 function docHTML(){
   const raw=$('src').textContent.split('<\\/script').join(R);
   const data=JSON.stringify(T).replace(/</g,'\\u003c');
-  const main=raw.replace('%%'+'DATA%%',()=>data).replace('%%'+'GEO%%',()=>$('geo').textContent).replace('%%'+'TOWNS%%',()=>$('towns').textContent).replace('%%'+'SRC%%',()=>'<script type="text/plain" id="src">'+raw.split(R).join('<\\/script')+R+'>');
+  const main=raw.replace('%%'+'DATA%%',()=>data).replace('%%'+'GEO%%',()=>$('geo').textContent).replace('%%'+'TOWNS%%',()=>$('towns').textContent).replace('%%'+'BGM%%',()=>$('bgm').textContent).replace('%%'+'SRC%%',()=>'<script type="text/plain" id="src">'+raw.split(R).join('<\\/script')+R+'>');
   return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'+main+'</body></html>';
 }
 $('publish').onclick=async()=>{if(!art){status('Publishing is not available in this view.');return}if(!dirty){status('Nothing new to publish.');return}status('Publishing…');$('publish').disabled=true;

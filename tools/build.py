@@ -9,7 +9,7 @@ Run from the repo root:  python3 tools/build.py
 import json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root/'src/page.src.html').read_text()
-for p in ['%%DATA%%', '%%GEO%%', '%%TOWNS%%', '%%SRC%%']:
+for p in ['%%DATA%%', '%%GEO%%', '%%TOWNS%%', '%%BGM%%', '%%SRC%%']:
     assert src.count(p) == 1, p
 data = json.loads((root/'src/data.json').read_text())
 geo = (root/'src/geo.json').read_text()
@@ -18,11 +18,13 @@ dj = json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('<', '\
 
 # claude.ai artifact: page carries its own source so it can republish itself
 enc = src.replace('</script', '<\\/script')
-art = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%TOWNS%%', towns, 1).replace('%%SRC%%', '<script type="text/plain" id="src">' + enc + '</script>', 1)
+import base64
+BGM = base64.b64encode((root/'src'/'bgm.mp3').read_bytes()).decode()
+art = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%TOWNS%%', towns, 1).replace('%%BGM%%', BGM, 1).replace('%%SRC%%', '<script type="text/plain" id="src">' + enc + '</script>', 1)
 (root/'docs/claude-artifact.html').write_text(art)
 
 # GitHub Pages
-main = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%TOWNS%%', towns, 1).replace('%%SRC%%', '', 1)
+main = src.replace('%%DATA%%', dj, 1).replace('%%GEO%%', geo, 1).replace('%%TOWNS%%', towns, 1).replace('%%BGM%%', BGM, 1).replace('%%SRC%%', '', 1)
 main = main.replace('<script type="application/json" id="trips">', '<script type="application/json" id="trips" data-src="trips.json">', 1)
 head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<style>:root{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>\n')
