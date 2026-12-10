@@ -637,7 +637,7 @@ function render(force,dt){
   }else{BIKE.root.visible=false;sun.position.set(-300,900,300);sun.target.position.set(0,0,0)}
   if(!bk)audUpdate(false,c);
   if(c.flight){const F=c.flight,PS=c.D*.085;PLANE.root.visible=true;PLANE.root.position.set(F.x-W2,LAND_H+F.alt,F.y-H2);PLANE.root.scale.setScalar(PS);const hx=Math.sin(F.h),hz=-Math.cos(F.h);PLANE.root.rotation.set(0,Math.atan2(-hz,hx),0);PLANE.b.rotation.z=F.climb;PLANE.b.rotation.x=RM?0:.05*Math.sin(performance.now()/700)}else PLANE.root.visible=false;
-  if(c.train){const F=c.train;TRAIN.root.visible=true;TRAIN.root.position.set(F.x-W2,LAND_H,F.y-H2);TRAIN.root.scale.setScalar(c.D*.045);const hx=Math.sin(F.h),hz=-Math.cos(F.h);TRAIN.root.rotation.set(0,Math.atan2(-hz,hx),0)}else TRAIN.root.visible=false;
+  if(c.train){const F=c.train;TRAIN.root.visible=true;TRAIN.root.position.set(F.x-W2,LAND_H,F.y-H2);TRAIN.root.scale.setScalar(c.D*.06);const hx=Math.sin(F.h),hz=-Math.cos(F.h);TRAIN.root.rotation.set(0,Math.atan2(-hz,hx),0)}else TRAIN.root.visible=false;
   renderer.render(scene,camera);if(REC.on)drawRec(c);
   const ch=$('chapter');if(c.jump){ch.textContent=SEG[c.seg].next;ch.style.opacity=Math.min(1,bell(c.f)*1.6).toFixed(3)}else if(c.travel&&SEG[c.seg]&&SEG[c.seg].via&&Math.abs(c.f-.5)<.2){setT(ch,'via '+SEG[c.seg].via);ch.style.opacity=(1-Math.abs(c.f-.5)/.2).toFixed(3)}else ch.style.opacity=0;
   {const w=c.idx>=0&&stops[c.idx]?stops[c.idx].weather||'':'';setC(document.body,'wx-rain',w==='rain'&&!c.explore);setC(document.body,'wx-mist',w==='mist'&&!c.explore)}
@@ -736,7 +736,7 @@ $('recBtn').onclick=startRec;$('recStop').onclick=()=>{stopPlay();finishRec()};
 /* ---------- autoplay: the bike rides by itself ---------- */
 const PLAY={on:false};
 function tEnd(){return stops.length+.5+1.1}
-function playStep(dt){const N=stops.length;let r;if(target<1)r=1/3;else{const u=target-1,i=Math.floor(u),f=u-i;if(i>=N-1)r=1/5;else if(f<HOLD)r=HOLD/(stops[i].home&&String(stops[i].id).startsWith('home-e')?3:.45);else{const S=SEG[i];r=(1-HOLD)/(S.jump?(S.mode==='flight'?5:3):Math.max(1.4,Math.min(9,S.L/95)));r*=1-.55*heroAmt(i,(f-HOLD)/(1-HOLD));if(!S.jump&&(f-HOLD)/(1-HOLD)>.86)r*=.5}}
+function playStep(dt){const N=stops.length;let r;if(target<1)r=1/3;else{const u=target-1,i=Math.floor(u),f=u-i;if(i>=N-1)r=1/5;else if(f<HOLD)r=HOLD/(stops[i].home&&String(stops[i].id).startsWith('home-e')?3:.45);else{const S=SEG[i];r=(1-HOLD)/(S.jump?(S.mode==='flight'?5:S.mode==='train'?5:3):Math.max(1.4,Math.min(9,S.L/95)));r*=1-.55*heroAmt(i,(f-HOLD)/(1-HOLD));if(!S.jump&&(f-HOLD)/(1-HOLD)>.86)r*=.5}}
   target=Math.min(tEnd(),target+r*dt);if(target>=tEnd())stopPlay()}
 function startPlay(){if(EXP.on)exitExplore();if(AUD.on&&AUD.au){AUD.started=1;AUD.au.play().catch(()=>{})}if(target>=tEnd()-.05){cur=target=0;scrollTo(0,0)}PLAY.on=true;$('playBtn').classList.add('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" fill="currentColor"/></svg> Pause';lastT=0;kick()}
 function stopPlay(){if(!PLAY.on)return;PLAY.on=false;PLAY.sync=true;scrollTo(0,target*VH*SPAN);if(REC.on)setTimeout(finishRec,1200);lastIdx=-9;kick();$('playBtn').classList.remove('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> '+(target>.05&&target<tEnd()-.05?'Resume ride':'Ride');}
