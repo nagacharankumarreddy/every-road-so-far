@@ -628,7 +628,7 @@ function render(force,dt){
 function showCard(i){
   const card=$('card');if(i<0||!stops[i]){card.classList.add('off');return}
   const s=stops[i];card.classList.remove('off');
-  $('cnum').textContent=s.trip||'';$('cdate').textContent=range(s);$('cplace').textContent=s.place;$('cstate').textContent=s.home?'Home base · '+(s.state||''):(s.state||'');$('cnote').textContent=s.note||'';
+  $('cnum').textContent=(s.trip||'').replace(/\s*·\s*[A-Za-z]{3,9}\.? \d{4}$/,'');$('cdate').textContent=range(s);$('cplace').textContent=s.place;$('cstate').textContent=s.home?'Home base · '+(s.state||''):(s.state||'');$('cnote').textContent=s.note||'';
   const sh_=$('shots');sh_.textContent='';
   if(s.photos&&s.photos.length){s.photos.forEach(id=>{const im=new Image();im.alt=s.place;im.loading='lazy';im.src=/[\/.]/.test(id)?(/^https:\/\//.test(id)||!/^[a-z]+:/i.test(id)?id:''):'/_blob/'+encodeURIComponent(id);sh_.appendChild(im)})}
   else{const d=document.createElement('div');d.innerHTML=postcard(s.kind,i+3);sh_.appendChild(d.firstChild)}
