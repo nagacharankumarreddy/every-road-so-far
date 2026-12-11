@@ -201,6 +201,187 @@
       ]
     },
     {
+      "id": "a1",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Bhupathipalem reservoir",
+      "state": "Andhra Pradesh",
+      "lat": 17.4422,
+      "lng": 81.7556,
+      "from": "2025-12-24",
+      "to": "2025-12-24",
+      "kind": "backwater",
+      "note": "Out of Hyderabad on NH65 past Kodad, NH16 by Eluru, through Rajahmundry to the reservoir at Rampachodavaram.",
+      "photos": [],
+      "via": [
+        {
+          "place": "Rajahmundry",
+          "lat": 17.0694,
+          "lng": 81.8847
+        }
+      ],
+      "color": "ff4fa3"
+    },
+    {
+      "id": "a2",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Maredumilli",
+      "state": "Andhra Pradesh",
+      "lat": 17.7015,
+      "lng": 81.7118,
+      "from": "2025-12-24",
+      "to": "2025-12-24",
+      "kind": "hills",
+      "note": "The forest road up into Maredumilli.",
+      "photos": []
+    },
+    {
+      "id": "a3",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Pollur waterfalls",
+      "state": "Andhra Pradesh",
+      "lat": 17.869,
+      "lng": 81.7239,
+      "from": "2025-12-25",
+      "to": "2025-12-25",
+      "kind": "falls",
+      "note": "Ghat road, the Pollur river bridge at Motugudem and the falls.",
+      "photos": [],
+      "via": [
+        {
+          "place": "Maredumilli ghat",
+          "lat": 17.8493,
+          "lng": 81.6486
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Maredumilli camping",
+      "state": "Andhra Pradesh",
+      "lat": 17.7015,
+      "lng": 81.7118,
+      "from": "2025-12-25",
+      "to": "2025-12-25",
+      "kind": "hills",
+      "note": "Back to camp in the Maredumilli forest.",
+      "photos": []
+    },
+    {
+      "id": "a5",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Gudisa hilltop",
+      "state": "Andhra Pradesh",
+      "lat": 17.7957,
+      "lng": 81.7435,
+      "from": "2025-12-26",
+      "to": "2025-12-26",
+      "kind": "hills",
+      "note": "Sunrise above the clouds at Gudisa.",
+      "photos": [],
+      "weather": "mist"
+    },
+    {
+      "id": "a6",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Lambasingi",
+      "state": "Andhra Pradesh",
+      "lat": 17.8327,
+      "lng": 82.486,
+      "from": "2025-12-26",
+      "to": "2025-12-26",
+      "kind": "hills",
+      "note": "Across to Lambasingi for the night.",
+      "photos": [],
+      "weather": "mist"
+    },
+    {
+      "id": "a7",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Cheruvulavenam viewpoint",
+      "state": "Andhra Pradesh",
+      "lat": 17.8178,
+      "lng": 82.4942,
+      "from": "2025-12-27",
+      "to": "2025-12-27",
+      "kind": "hills",
+      "note": "Lambasingi sunrise viewpoint, then the ghat road down to Visakhapatnam.",
+      "photos": [],
+      "weather": "mist"
+    },
+    {
+      "id": "a8",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Rushikonda",
+      "state": "Andhra Pradesh",
+      "lat": 17.8244,
+      "lng": 83.4157,
+      "from": "2025-12-28",
+      "to": "2025-12-28",
+      "kind": "beach",
+      "note": "Morning at Rushikonda.",
+      "photos": []
+    },
+    {
+      "id": "a9",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Kailasagiri hill park",
+      "state": "Andhra Pradesh",
+      "lat": 17.7479,
+      "lng": 83.3466,
+      "from": "2025-12-28",
+      "to": "2025-12-28",
+      "kind": "hills",
+      "note": "The hill park above the city.",
+      "photos": []
+    },
+    {
+      "id": "a10",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Kailasagiri glass skywalk",
+      "state": "Andhra Pradesh",
+      "lat": 17.7176,
+      "lng": 83.3311,
+      "from": "2025-12-28",
+      "to": "2025-12-28",
+      "kind": "city",
+      "note": "The glass skywalk.",
+      "photos": []
+    },
+    {
+      "id": "a11",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Tenneti Park beach",
+      "state": "Andhra Pradesh",
+      "lat": 17.747,
+      "lng": 83.3498,
+      "from": "2025-12-28",
+      "to": "2025-12-28",
+      "kind": "beach",
+      "note": "Tenneti Park and the beach below it.",
+      "photos": []
+    },
+    {
+      "id": "a12",
+      "trip": "Araku ride · Dec 2025",
+      "place": "Rushikonda beach",
+      "state": "Andhra Pradesh",
+      "lat": 17.8083,
+      "lng": 83.4067,
+      "from": "2025-12-28",
+      "to": "2025-12-28",
+      "kind": "beach",
+      "note": "Last evening on Rushikonda beach, then home on the 29th via a Rajahmundry breakfast and NH65 past Jaggayyapeta.",
+      "photos": [],
+      "viaOut": [
+        {
+          "place": "Rajahmundry",
+          "lat": 17.1547,
+          "lng": 81.9883
+        }
+      ]
+    },
+    {
       "id": "h2",
       "trip": "Hampi ride · Jul 2026",
       "place": "Hampi",
