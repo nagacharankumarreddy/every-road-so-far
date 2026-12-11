@@ -143,12 +143,15 @@ body.night .pin b{box-shadow:0 0 14px rgba(255,197,61,.45)}
 #tl .d.done{border-color:var(--gold);background:var(--gold)}
 #tl .d.on{border-color:#fff;background:var(--route)}
 #tl .yr{position:absolute;top:28px;font-size:12px;color:#86a6a6;transform:translateX(-50%);white-space:nowrap}
+#tl .yr.y{color:var(--gold);font-weight:700}
 #track{height:1000vh}
 #sndBtn{min-height:38px;width:38px;padding:0;display:grid;place-items:center;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(251,246,234,.5)}
-#sndBtn[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#sndBtn[aria-pressed=true],#musBtn[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#musBtn{min-height:38px;width:38px;padding:0;display:grid;place-items:center;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(251,246,234,.5)}
+#musBtn[aria-pressed=true] #musX{display:none}
 #sndBtn[aria-pressed=true] #sndX{display:none}
 #sndBtn[aria-pressed=true] #sndWave{opacity:1}
-#expBtn{min-height:38px;padding:0 14px;font-size:14px;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(251,246,234,.5)}
+#expBtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;font-size:14px;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(251,246,234,.5)}
 body.exploring #expBtn{background:var(--route);color:#fff;box-shadow:none}
 body.exploring{overflow:hidden}
 #stage{touch-action:pan-y}
@@ -216,7 +219,9 @@ body.picking #stage{cursor:crosshair}
 #brand small{font-size:12px}
 #tright{flex-wrap:nowrap;gap:6px}
 #tright>.btn{min-height:38px;font-size:13px;white-space:nowrap}
-#plBtn{width:38px;padding:0;justify-content:center}
+#plBtn,#expBtn{width:38px;padding:0;justify-content:center}
+#expTx{display:none}
+#tright{gap:4px!important}
 #plBtn .pltx{display:none}
 #mode{position:fixed;left:var(--side);top:calc(env(safe-area-inset-top,0px) + 64px)}
 #mode button{min-height:32px;font-size:13px}
@@ -224,7 +229,7 @@ body.picking #stage{cursor:crosshair}
 #tl .d{width:13px;height:13px;margin-left:-6.5px;top:10px;border-width:2px}
 #heroPlay{padding:10px 18px;font-size:15px}
 #ph{inset:64px 12px 45svh 12px}
-#expBtn{padding:0 10px}
+
 body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 #zoomui{bottom:84px}
 #expHelp{bottom:auto;top:120px;font-size:13px;border-radius:14px}
@@ -258,13 +263,13 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <div id="recBar" hidden><i></i><span id="recTime">Recording 0:00</span><button type="button" id="recStop">Stop</button></div>
 <button class="btn" id="playBtn" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Ride</button>
 <button class="btn" id="angBtn" type="button" aria-label="Change bike camera angle"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10a7 7 0 0 1 12-5M17 10a7 7 0 0 1-12 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M15 1.5V5h-3.5M5 18.5V15h3.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span id="angLbl">Behind</span></button><button class="btn" id="spdBtn" type="button" aria-label="Ride speed">1×</button><div id="recPick" hidden><span>Video size</span><button type="button" class="btn" data-f="reel">Reel 9:16</button><button type="button" class="btn" data-f="post">Post 4:5</button><button type="button" class="btn" data-f="yt">YouTube 16:9</button></div><div id="speed" aria-hidden="true"></div><div id="wx" aria-hidden="true"></div><div id="chapter" aria-live="polite"></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<header id="top"><button type="button" id="homeBtn" aria-label="Back to the start"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.5 8v8.5h3.5v-5h2v5h3.5V8" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div id="brand"></div></button><div id="tright"><button class="btn" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="currentColor"/><path id="sndWave" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".35"/><path id="sndX" d="M13.5 7.5l4 5M17.5 7.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="btn" id="expBtn" type="button">Explore</button><button class="btn" id="plBtn" type="button" aria-label="All places"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.3" fill="currentColor"/><circle cx="3.5" cy="10" r="1.3" fill="currentColor"/><circle cx="3.5" cy="15" r="1.3" fill="currentColor"/></svg><span class="pltx">All places</span></button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit</button></div></header>
+<header id="top"><button type="button" id="homeBtn" aria-label="Back to the start"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.5 8v8.5h3.5v-5h2v5h3.5V8" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div id="brand"></div></button><div id="tright"><button class="btn" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="currentColor"/><path id="sndWave" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".35"/><path id="sndX" d="M13.5 7.5l4 5M17.5 7.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="btn" id="musBtn" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3.5 12V10a6.5 6.5 0 0 1 13 0v2" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><rect x="2.5" y="11" width="4" height="6" rx="1.6" fill="currentColor"/><rect x="13.5" y="11" width="4" height="6" rx="1.6" fill="currentColor"/><path id="musX" d="M4 4l12 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="btn" id="expBtn" type="button" aria-label="Explore the map"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12.8 7.2 11 11l-3.8 1.8L9 9z" fill="currentColor"/></svg><span id="expTx">Explore</span></button><button class="btn" id="plBtn" type="button" aria-label="All places"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.3" fill="currentColor"/><circle cx="3.5" cy="10" r="1.3" fill="currentColor"/><circle cx="3.5" cy="15" r="1.3" fill="currentColor"/></svg><span class="pltx">All places</span></button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit</button></div></header>
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="wrapStats" hidden></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><button class="btn" id="recBtn" type="button"><i></i> Record video</button><div id="years" role="group" aria-label="Show trips by year"></div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
 <article id="card" class="off" aria-live="polite"><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><a id="gmap" target="_blank" rel="noopener">Open in Maps</a></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
 <div id="track"></div>
 <div id="pickbar" hidden>Tap the map where you were <button id="pickCancel">Cancel</button></div>
-<aside id="plist" hidden aria-label="All places"><div class="dh"><h2>All places</h2><button id="plClose" aria-label="Close">×</button></div><p class="muted" id="plSum"></p><input type="search" id="plSearch" placeholder="Search a place, state or trip" autocomplete="off"><div id="plBody"></div><p class="muted" style="margin-top:18px;font-size:12px">Map place names: GeoNames (CC BY 4.0) and Natural Earth.</p></aside>
+<aside id="plist" hidden aria-label="All places"><div class="dh"><h2>All places</h2><button id="plClose" aria-label="Close">×</button></div><p class="muted" id="plSum"></p><input type="search" id="plSearch" placeholder="Search a place, state or trip" autocomplete="off"><div id="plBody"></div><p class="muted" style="margin-top:18px;font-size:12px">Map place names: GeoNames (CC BY 4.0) and Natural Earth. Bike and rider 3D model: "Jhonny KID On Royal Enfield" by TG13730 on Sketchfab (CC BY 4.0).</p></aside>
 <aside id="drawer" hidden>
 <div class="dh"><h2>Your trips</h2><button id="dClose" aria-label="Close">×</button></div>
 <p class="muted" id="dIntro">Add each place you rode to, with dates and a few photos. Stops are ordered by date. Changes stay on this screen until you press Publish.</p>
@@ -291,9 +296,14 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <script type="application/json" id="geo">%%GEO%%</script>
 <script type="application/json" id="towns">%%TOWNS%%</script>
 <script type="text/plain" id="bgm">%%BGM%%</script>
+<script type="text/plain" id="hunter">%%HUNTER%%</script>
+<script type="text/plain" id="engsnd">%%ENGINE%%</script>
+<script type="text/plain" id="trainsnd">%%TRAIN%%</script>
 %%SRC%%
 <script>{try{const g=JSON.parse(document.getElementById('geo').textContent),st=document.getElementById('stage'),d=document.createElement('div');d.id='ph';d.innerHTML='<svg viewBox="0 0 '+g.W+' '+g.H+'" preserveAspectRatio="xMidYMid meet"><path d="'+g.land+'" fill="#1a4a54"/><path d="'+g.india+'" fill="#efe2c4" stroke="#fbf3dd" stroke-width="1.5"/></svg><p>Loading the 3D map…</p>';st.appendChild(d)}catch(e){}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -374,7 +384,7 @@ function tripColor(tr){const ks=[...new Set(T.stops.slice().sort((a,b)=>pd(a.fro
 function segMat(k){const tr=(stops[k+1]&&stops[k+1].trip)||(stops[k]&&stops[k].trip)||'';const c=tripColor(tr);if(!TMAT[c])TMAT[c]={a:new THREE.MeshBasicMaterial({color:c}),b:new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.2,depthWrite:false})};return TMAT[c]}
 function ensureTubes(r){
   if(TUBES.length===CURVES.length&&tubeR&&Math.abs(r/tubeR-1)<.18)return;
-  TUBES.forEach(t=>{routeG.remove(t.a);routeG.remove(t.b);t.a.geometry.dispose();t.b.geometry.dispose()});tubeR=r;
+  TUBES.forEach(t=>{routeG.remove(t.a);routeG.remove(t.b);t.a.geometry.dispose();t.b.geometry.dispose()});tubeR=r;CAM.tcl=null;
   TUBES=CURVES.map((c,k)=>{const m=segMat(k),b=new THREE.Mesh(new THREE.TubeGeometry(c,TS,r*2.3,RS,false),m.b),a=new THREE.Mesh(new THREE.TubeGeometry(c,TS,r,RS,false),m.a);routeG.add(b);routeG.add(a);if(SEG[CURVES.indexOf(c)].jump)a.visible=b.visible=false;return{a,b}});
 }
 function setDone(k,f){if(!TUBES[k])return;const n=Math.round(Math.max(0,Math.min(1,f))*TS)*RS*6;TUBES[k].a.geometry.setDrawRange(0,n);TUBES[k].b.geometry.setDrawRange(0,n)}
@@ -432,6 +442,7 @@ function makeBike(opt){
   rod([.44,1.03,.0],[.42,1.1,0],.02,BLK,body);
   const bar=mesh(new THREE.CylinderGeometry(.03,.03,.84,12),0xb8bec4,body);bar.rotation.x=Math.PI/2;bar.position.set(.4,1.17,0);[-1,1].forEach(sd=>{const gp=mesh(new THREE.CylinderGeometry(.042,.042,.16,12),BLK,body);gp.rotation.x=Math.PI/2;gp.position.set(.4,1.17,sd*.4);const rs=mesh(new THREE.CylinderGeometry(.022,.022,.12,8),0xb8bec4,body);rs.position.set(.42,1.11,sd*.09)});
   [-1,1].forEach(sd=>{rod([.4,1.12,.3*sd],[.4,1.28,.28*sd],.009,BLK,body);const mr=mesh(new THREE.CylinderGeometry(.045,.045,.014,14),gloss,body);mr.rotation.z=Math.PI/2;mr.position.set(.4,1.3,.28*sd)});
+  const PARTS=body.children.slice();
   if(opt.rider!==false){
   const J=0x141517,JR=0xc0181c,PN=0x1b1d20;
   const torso=box(.22,.52,.36,J,-.14,1.2,0,body);torso.rotation.z=-.38;
@@ -446,7 +457,7 @@ function makeBike(opt){
   const st=new THREE.Object3D();st.position.set(8,-.6,0);body.add(st);const spot=new THREE.SpotLight(0xfff1c4,0,90,.42,.55,1.2);spot.position.set(.62,.96,0);spot.target=st;body.add(spot);
   const cone=new THREE.Mesh(new THREE.ConeGeometry(1.1,5,24,1,true),new THREE.MeshBasicMaterial({color:0xfff1c4,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending,side:DS}));cone.rotation.z=Math.PI/2;cone.position.set(.62+2.5,.8,0);cone.visible=false;body.add(cone);
   root.traverse(o=>{if(o.isMesh&&o!==cone)o.castShadow=true});
-  return{root,lean,wl,wheels,spot,cone};
+  return{root,lean,wl,wheels,spot,cone,body,parts:PARTS};
 }
 
 function flightAlt(S,g){return Math.sin(Math.PI*g)*Math.min(90,Math.max(25,S.L*.07))}
@@ -503,7 +514,7 @@ function applyHour(hr,sky){let k=0;while(k<HK.length-2&&HK[k+1][0]<=hr)k++;const
   const v=.32+.68*L;MAT.top.color.setRGB(v,v*(.96+.04*L),v*(.92+.08*L));MAT.sea.color.copy(lc('#061419','#0d3640',L));
   const night=L<.4;BIKE.spot.intensity=night?2.2:0;BIKE.cone.visible=night;MAT.town.color.setHex(night?0xffd36b:0x9a8c6e);document.body.classList.toggle('dusk',night)}
 const PLANE=makePlane();scene.add(PLANE.root);PLANE.root.visible=false;const TRAIN=makeTrain();scene.add(TRAIN.root);TRAIN.root.visible=false;
-const BIKE=makeBike();scene.add(BIKE.root);{const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,236,180,.9)');gr.addColorStop(.5,'rgba(255,220,150,.35)');gr.addColorStop(1,'rgba(255,220,150,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);const pl=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));pl.rotation.x=-Math.PI/2;pl.scale.set(3,1.7,1);pl.position.set(2.4,.04,0);pl.visible=false;pl.renderOrder=3;(BIKE.spot.parent||BIKE.root).add(pl);BIKE.pool=pl}BIKE.root.visible=false;
+const BIKE=makeBike();scene.add(BIKE.root);loadHunter();{const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,236,180,.9)');gr.addColorStop(.5,'rgba(255,220,150,.35)');gr.addColorStop(1,'rgba(255,220,150,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);const pl=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));pl.rotation.x=-Math.PI/2;pl.scale.set(3,1.7,1);pl.position.set(2.4,.04,0);pl.visible=false;pl.renderOrder=3;(BIKE.spot.parent||BIKE.root).add(pl);BIKE.pool=pl}BIKE.root.visible=false;
 const DUST=[],DG3=new THREE.SphereGeometry(.18,8,6);for(let k=0;k<48;k++){const m=new THREE.Mesh(DG3,new THREE.MeshBasicMaterial({color:0xd8c39a,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);DUST.push(m)}
 let dustI=0,dustAcc=0,smI=0,smAcc=0;const SMOKE=[],SG3=new THREE.SphereGeometry(.22,8,6);for(let k=0;k<36;k++){const m=new THREE.Mesh(SG3,new THREE.MeshBasicMaterial({color:0x9aa3a6,transparent:true,opacity:0,depthWrite:false}));m.visible=false;m.userData.life=0;scene.add(m);SMOKE.push(m)}const RW=new THREE.Vector3();
 /* tyre marks left on the road while the bike drifts; a small reused pool that fades out */
@@ -511,6 +522,11 @@ const SKID=[],SKG=new THREE.PlaneGeometry(1,1);let skI=0,skAcc=0;const SKP=new T
 function skidStep(dt,on,BS,yaw){if(!scene)return;if(!SKID.length)for(let k=0;k<(phone()?90:160);k++){const m=new THREE.Mesh(SKG,new THREE.MeshBasicMaterial({color:0x2a2420,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;m.visible=false;m.renderOrder=2;scene.add(m);SKID.push(m)}
   if(on&&!RM){skAcc+=dt*60;while(skAcc>1){skAcc--;const m=SKID[skI++%SKID.length];BIKE.root.updateMatrixWorld();SKP.set(-.72,0,0);BIKE.root.localToWorld(SKP);m.position.set(SKP.x,LAND_H+.02*BS,SKP.z);m.rotation.z=yaw;m.scale.set(.4*BS,.09*BS,1);m.userData.life=1;m.material.opacity=.55;m.visible=true}}
   let any=false;for(const m of SKID){if(!m.visible)continue;m.userData.life-=dt/7;if(m.userData.life<=0){m.visible=false;continue}m.material.opacity=.55*Math.min(1,m.userData.life*2);any=true}return any}
+/* real Royal Enfield Hunter 350 (photo-scanned model, shrunk) replaces the hand-built bike once it loads */
+function loadHunter(){try{if(!THREE.GLTFLoader)return;const el=$('hunter'),b64=(el.textContent||'').trim(),src=el.dataset.src;const ld=new THREE.GLTFLoader();if(window.MeshoptDecoder)ld.setMeshoptDecoder(MeshoptDecoder);const done=g=>{const o=new THREE.Group(),sc=g.scene;sc.rotation.y=Math.PI/2;o.add(sc);o.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(o),sz=bb.getSize(new THREE.Vector3()),ct=bb.getCenter(new THREE.Vector3());const k=2.1/sz.x;o.scale.setScalar(k);o.position.set(-ct.x*k-.1,-bb.min.y*k,-ct.z*k);
+    o.traverse(m=>{if(m.isMesh){m.castShadow=true;if(m.geometry&&!m.geometry.attributes.normal)m.geometry.computeVertexNormals();const M=m.material;if(M){M.transparent=false;M.depthWrite=true;M.alphaTest=M.map?.4:0;m.renderOrder=4}if(M&&M.isMeshStandardMaterial){M.metalness=Math.min(M.metalness,.25);M.roughness=Math.max(M.roughness,.5);M.emissive=M.color.clone().multiplyScalar(.4);if(M.map)M.emissiveMap=M.map}}});
+    BIKE.body.children.forEach(m=>{if(m.isLight)return;if((m.children||[]).some(q=>q.isLight)){m.traverse(q=>{if(q.isMesh||q.isLine||q.isPoints)q.visible=false})}else m.visible=false});if(BIKE.cone)BIKE.cone.visible=false;BIKE.body.add(o);BIKE.real=o;o.traverse(q=>q.layers.enable(1));scene.traverse(q=>{if(q.isLight)q.layers.enable(1)});kick()};
+  if(b64){const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer;ld.parse(bin,'',done,()=>{})}else if(src)ld.load(src,done,undefined,()=>{})}catch(e){}}
 function dustStep(dt,moving,BS){if(moving&&!RM){dustAcc+=dt*(phone()?16:30);while(dustAcc>1){dustAcc--;const m=DUST[dustI++%DUST.length];BIKE.root.updateMatrixWorld();RW.set(-.95,.12,(Math.random()-.5)*.25);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.6*BS,(.5+Math.random()*.6)*BS,(Math.random()-.5)*.6*BS];m.visible=true}}
   DUST.forEach(m=>{if(!m.visible)return;const u=m.userData;u.life-=dt*1.25;if(u.life<=0){m.visible=false;return}m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;const sc=u.s*(1.6-u.life*1.1);m.scale.setScalar(sc);m.material.opacity=.45*u.life*u.life});
   if(moving&&!RM){smAcc+=dt*(phone()?7:12);while(smAcc>1){smAcc--;const m=SMOKE[smI++%SMOKE.length];BIKE.root.updateMatrixWorld();RW.set(-.92,.46,.17);BIKE.root.localToWorld(RW);m.position.copy(RW);m.userData.life=1;m.userData.s=BS;m.userData.v=[(Math.random()-.5)*.25*BS,(.35+Math.random()*.3)*BS,(Math.random()-.5)*.25*BS];m.visible=true}}
@@ -592,7 +608,7 @@ function buildTimeline(){
   if(!stops.length)return;
   t0=+pd(stops[0].from);t1=Math.max(+pd(stops.at(-1).from),t0+864e5);
   const pos=d=>((+d-t0)/(t1-t0)*100);
-  for(let y=new Date(t0).getFullYear();y<=new Date(t1).getFullYear();y++){[0,6].forEach(m=>{const d=new Date(y,m,1);if(+d<t0||+d>t1)return;const e=document.createElement('span');e.className='yr';e.style.left=pos(d)+'%';e.textContent=m?'Jul':String(y);tl.appendChild(e)})}
+  let lastL=-99;for(let y=new Date(t0).getFullYear();y<=new Date(t1).getFullYear();y++){let had=false;[0,6].forEach(m=>{const d=new Date(y,m,1);if(+d<t0||+d>t1)return;const e=document.createElement('span');e.className='yr'+(m?'':' y');const L=pos(d);if(L-lastL<9){if(!m)had=true;return}lastL=L;e.style.left=L+'%';e.textContent=m?'Jul':String(y);if(!m)had=true;tl.appendChild(e)});if(!had){const d=new Date(Math.max(t0,+new Date(y,0,1)));const L=Math.min(96,Math.max(2,pos(d)));if(L-lastL>=9){lastL=L;const e=document.createElement('span');e.className='yr y';e.style.left=L+'%';e.textContent=String(y);tl.appendChild(e)}}}
   stops.forEach((s,i)=>{if(s.home)return;const b=document.createElement('button');b.className='d';b.dataset.i=i;b.style.left=pos(pd(s.from))+'%';b.title=s.place;b.setAttribute('aria-label',s.place+', '+range(s));b.onclick=()=>goStop(i);tl.appendChild(b)});
 }
 
@@ -659,7 +675,7 @@ function render(force,dt){
   {const mvT=c.travel&&(PLAY.on||Math.abs(target-cur)>.0004)?1:0;CAM.mv=(CAM.mv||0)+(mvT-(CAM.mv||0))*(force?1:1-Math.exp(-(dt||.016)/.9))}const wantFov=c.gta?56+6*CAM.mv:FOV;CAM.fov=CAM.fov||FOV;CAM.fov+=(wantFov-CAM.fov)*(force?1:1-Math.exp(-(dt||.016)/.4));if(Math.abs(camera.fov-CAM.fov)>.01){camera.fov=CAM.fov;camera.updateProjectionMatrix()}
   const sky=MODE==='side'&&!c.explore&&c.pitch<60;if(sky!==CAM.sky){CAM.sky=sky;scene.background=sky?SKY:BGC;scene.fog.color.setHex(sky?0xe3dccb:BGC.getHex());CAM.hr=null}
   scene.fog.near=c.D*(sky?4:1.5);scene.fog.far=c.D*(c.pitch>80?20:sky?22:5.5);
-  ensureTubes(c.gta&&!c.finale?BIKE_BASE*(c.bD||c.D)/DSTOP()*.16:Math.min(c.D*.003,2.4));MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.flight.dashSize=c.D*.03;MAT.flight.gapSize=c.D*.022;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
+  ensureTubes(c.gta&&!c.finale?BIKE_BASE*(c.bD||c.D)/DSTOP()*(c.bD?.05:.07):Math.min(c.D*.003,2.4));{const cl=!!c.gta&&!c.finale;if(CAM.tcl!==cl){CAM.tcl=cl;(TUBES||[]).forEach((T,k)=>{if(!SEG[k]||!SEG[k].jump)T.b.visible=!cl})}}MAT.future.dashSize=MAT.future.gapSize=c.D*.012;MAT.flight.dashSize=c.D*.03;MAT.flight.gapSize=c.D*.022;MAT.future.opacity=c.ov!==undefined?(.35+.3*c.ov):.6;
   for(let k=0;k<TUBES.length;k++)setDone(k,c.travel?(k<c.seg?1:k===c.seg?c.f:0):(k<c.seg+1?1:0));
   // bike
   const bk=c.bike,BS=BIKE_BASE*(c.bD||c.D)/DSTOP();
@@ -679,7 +695,7 @@ function render(force,dt){
   if(!bk)audUpdate(false,c);
   if(c.flight){const F=c.flight,PS=c.D*.085;PLANE.root.visible=true;PLANE.root.position.set(F.x-W2,LAND_H+F.alt,F.y-H2);PLANE.root.scale.setScalar(PS);const hx=Math.sin(F.h),hz=-Math.cos(F.h);PLANE.root.rotation.set(0,Math.atan2(-hz,hx),0);PLANE.b.rotation.z=F.climb;PLANE.b.rotation.x=RM?0:.05*Math.sin(performance.now()/700)}else PLANE.root.visible=false;
   if(c.train){const F=c.train;TRAIN.root.visible=true;TRAIN.root.position.set(F.x-W2,LAND_H,F.y-H2);TRAIN.root.scale.setScalar(c.D*.06);const hx=Math.sin(F.h),hz=-Math.cos(F.h);TRAIN.root.rotation.set(0,Math.atan2(-hz,hx),0)}else TRAIN.root.visible=false;CAM.tsm=trainSmoke(dt||0,!!c.train,c.D*.06);CAM.ctr=contrail(dt||0,!!c.flight,PLANE.root.scale.x);
-  renderer.render(scene,camera);if(REC.on)drawRec(c);
+  renderer.render(scene,camera);if(c.gta&&BIKE.root.visible&&BIKE.real){/* draw the rider again on top so route ribbons never cut through him */const ac=renderer.autoClear;renderer.autoClear=false;renderer.clearDepth();camera.layers.set(1);const bg=scene.background,fg=scene.fog;scene.background=null;renderer.render(scene,camera);scene.background=bg;camera.layers.set(0);renderer.autoClear=ac}if(REC.on)drawRec(c);
   const ch=$('chapter');if(c.jump){ch.textContent=SEG[c.seg].next;ch.style.opacity=Math.min(1,bell(c.f)*1.6).toFixed(3)}else if(c.travel&&SEG[c.seg]&&SEG[c.seg].via&&Math.abs(c.f-.5)<.2){setT(ch,'via '+SEG[c.seg].via);ch.style.opacity=(1-Math.abs(c.f-.5)/.2).toFixed(3)}else ch.style.opacity=0;
   {const w=c.idx>=0&&stops[c.idx]?stops[c.idx].weather||'':'';setC(document.body,'wx-mist',w==='mist'&&!c.explore)}
   setC(document.body,'ovw',!c.bike);
@@ -727,13 +743,15 @@ let raf=0;
 function tick(now){raf=0;const dt=Math.min(.1,lastT?(now-lastT)/1000:.016);lastT=now;if(PLAY.on)playStep(dt);const d=target-cur,k=1-Math.exp(-dt/.5);cur=Math.abs(d)<.0006||RM?target:cur+d*k;let moving=false;if(EXP.on)moving=expStep(dt);const busy=render(false,dt);if(PLAY.on||Math.abs(d)>.002)qWatch(dt);if(cur!==target||busy||moving||PLAY.on||CAM.dust||CAM.skid||CAM.tsm||CAM.ctr||introE()<1)raf=requestAnimationFrame(tick);else lastT=0}
 /* ---------- sound: engine, wind and a soft music loop, all generated in the browser ---------- */
 const AUD={on:false,ctx:null};
-function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;const x=new A();AUD.ctx=x;AUD.master=x.createGain();AUD.master.gain.value=.0;AUD.master.connect(x.destination);try{AUD.dest=x.createMediaStreamDestination();AUD.master.connect(AUD.dest)}catch(e){}
+function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;const x=new A();AUD.ctx=x;AUD.master=x.createGain();AUD.fx=x.createGain();AUD.mu=x.createGain();AUD.fx.connect(AUD.master);AUD.mu.connect(AUD.master);AUD.fx.gain.value=AUD.sndOn?1:0;AUD.mu.gain.value=AUD.musOn?1:0;AUD.master.gain.value=.0;AUD.master.connect(x.destination);try{AUD.dest=x.createMediaStreamDestination();AUD.master.connect(AUD.dest)}catch(e){}
   const eg=x.createGain();eg.gain.value=0;const lp=x.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.Q.value=4;lp.connect(eg);eg.connect(AUD.master);
   const o1=x.createOscillator(),o2=x.createOscillator();o1.type='sawtooth';o2.type='square';o1.frequency.value=42;o2.frequency.value=21;const g2=x.createGain();g2.gain.value=.35;o1.connect(lp);o2.connect(g2);g2.connect(lp);
   const lfo=x.createOscillator(),lg=x.createGain();lfo.frequency.value=9;lg.gain.value=4;lfo.connect(lg);lg.connect(o1.frequency);/* bike engine sound removed: oscillators never start */
-  const nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=x.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.6;const wg=x.createGain();wg.gain.value=0;ns.connect(bp);bp.connect(wg);wg.connect(AUD.master);ns.start();
+  const nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=x.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.6;const wg=x.createGain();wg.gain.value=0;ns.connect(bp);bp.connect(wg);wg.connect(AUD.fx);ns.start();
   const mg=x.createGain();mg.gain.value=.22;const mf=x.createBiquadFilter();mf.type='lowpass';mf.frequency.value=2200;mg.connect(mf);mf.connect(AUD.master);
-  mg.gain.value=0;const b64=($('bgm').textContent||'').trim(),bsrc=$('bgm').dataset.src;if(b64||bsrc){const au=new Audio(b64?'data:audio/mpeg;base64,'+b64:bsrc);au.loop=true;au.preload='auto';const bg=x.createGain();bg.gain.value=.5;x.createMediaElementSource(au).connect(bg);bg.connect(AUD.master);AUD.au=au;AUD.bg=bg}
+  mg.gain.value=0;const b64=($('bgm').textContent||'').trim(),bsrc=$('bgm').dataset.src;if(b64||bsrc){const au=new Audio(b64?'data:audio/mpeg;base64,'+b64:bsrc);au.loop=true;au.preload='auto';const bg=x.createGain();bg.gain.value=.5;x.createMediaElementSource(au).connect(bg);bg.connect(AUD.mu);AUD.au=au;AUD.bg=bg}
+  {const el=$('engsnd'),e64=(el.textContent||'').trim(),esrc=el.dataset.src;if(e64||esrc){const ea=new Audio(e64?'data:audio/mpeg;base64,'+e64:esrc);ea.loop=true;ea.preload='auto';const eg2=x.createGain();eg2.gain.value=0;x.createMediaElementSource(ea).connect(eg2);eg2.connect(AUD.fx);AUD.ea=ea;AUD.eg2=eg2}}
+  {const el=$('trainsnd'),t64=(el.textContent||'').trim(),tsrc=el.dataset.src;if(t64||tsrc){const ta=new Audio(t64?'data:audio/mpeg;base64,'+t64:tsrc);ta.loop=true;ta.preload='auto';const tg=x.createGain();tg.gain.value=0;x.createMediaElementSource(ta).connect(tg);tg.connect(AUD.fx);AUD.ta=ta;AUD.tg=tg}}
   AUD.eng={o1,o2,eg,lp,lfo,wg};AUD.mus=mg;AUD.step=0;AUD.next=x.currentTime+.1;
   const scale=[0,3,5,7,10,12,15],root=196;const chords=[[0,7,12],[5,12,15],[3,10,15],[7,12,19]];
   AUD.tick=setInterval(()=>{if(!AUD.on||AUD.au)return;while(AUD.next<x.currentTime+.25){const t=AUD.next,st=AUD.step++;const ch=chords[Math.floor(st/16)%4];
@@ -741,10 +759,11 @@ function audInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)
     if(st%2===0){const n=ch[0]+scale[(st*5+Math.floor(st/8))%scale.length];const o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.value=root*Math.pow(2,n/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.5)}
     if(st%4===0){const o=x.createOscillator(),g=x.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.18);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.25)}
     AUD.next+=.24}},80);return true}
-function audSet(on){if(on&&!AUD.ctx&&!audInit()){alertMsg('Sound is not supported in this browser.');return}AUD.on=on;if(AUD.ctx){if(on)AUD.ctx.resume();if(AUD.au){if(on&&(PLAY.on||AUD.started))AUD.au.play().catch(()=>{});else if(!on) setTimeout(()=>{if(!AUD.on)AUD.au.pause()},400)}AUD.master.gain.setTargetAtTime(on?.55:0,AUD.ctx.currentTime,.15)}$('sndBtn').setAttribute('aria-pressed',String(on))}
+function audSet(on){if(on&&!AUD.ctx&&!audInit()){alertMsg('Sound is not supported in this browser.');return}AUD.on=on;if(AUD.ctx){if(on)AUD.ctx.resume();if(AUD.ea&&!on)setTimeout(()=>{if(!AUD.on){AUD.ea.pause();if(AUD.ta)AUD.ta.pause()}},400);if(AUD.au){if(on&&AUD.musOn&&(PLAY.on||AUD.started))AUD.au.play().catch(()=>{});else if(!on) setTimeout(()=>{if(!AUD.on)AUD.au.pause()},400)}AUD.master.gain.setTargetAtTime(on?.55:0,AUD.ctx.currentTime,.15)}}
+function audToggle(k){AUD[k]=!AUD[k];audSet(!!(AUD.sndOn||AUD.musOn));if(AUD.ctx){if(AUD.sndOn){[AUD.ea,AUD.ta].forEach(e=>{if(e&&e.paused)e.play().catch(()=>{})})}AUD.fx.gain.setTargetAtTime(AUD.sndOn?1:0,AUD.ctx.currentTime,.1);AUD.mu.gain.setTargetAtTime(AUD.musOn?1:0,AUD.ctx.currentTime,.1);if(AUD.au){if(AUD.musOn&&(PLAY.on||AUD.started))AUD.au.play().catch(()=>{});else if(!AUD.musOn)setTimeout(()=>{if(!AUD.musOn)AUD.au.pause()},300)}}$('sndBtn').setAttribute('aria-pressed',String(!!AUD.sndOn));$('musBtn').setAttribute('aria-pressed',String(!!AUD.musOn))}
 function audUpdate(moving,c){if(!AUD.on||!AUD.ctx)return;const t=AUD.ctx.currentTime,E=AUD.eng,sp=moving?1:0,fl=!!c.flight;E.o1.frequency.setTargetAtTime(fl?0:(38+sp*30),t,.3);E.o2.frequency.setTargetAtTime(19+sp*15,t,.3);E.lp.frequency.setTargetAtTime(300+sp*500,t,.3);E.lfo.frequency.setTargetAtTime(7+sp*10,t,.3);
-  E.eg.gain.setTargetAtTime(0,t,.25);E.wg.gain.setTargetAtTime(fl?.06:0,t,.4);if(AUD.bg)AUD.bg.gain.setTargetAtTime(moving?1:.45,t,.6);if(AUD.au&&moving&&AUD.au.paused){AUD.started=1;AUD.au.play().catch(()=>{})}}
-$('sndBtn').onclick=()=>audSet(!AUD.on);
+  E.eg.gain.setTargetAtTime(0,t,.25);E.wg.gain.setTargetAtTime(fl?.06:0,t,.4);if(AUD.bg)AUD.bg.gain.setTargetAtTime(moving?.6:.45,t,.6);if(AUD.au&&AUD.musOn&&moving&&AUD.au.paused){AUD.started=1;AUD.au.play().catch(()=>{})}if(AUD.eg2){const on=moving&&c.bike&&!c.jump;AUD.eg2.gain.setTargetAtTime(on?.9:0,t,on?.35:.6);if(on&&AUD.ea.paused)AUD.ea.play().catch(()=>{})}if(AUD.tg){const tr=!!c.train;AUD.tg.gain.setTargetAtTime(tr?1:0,t,tr?.3:.5);if(tr&&AUD.ta.paused)AUD.ta.play().catch(()=>{})}}
+$('sndBtn').onclick=()=>audToggle('sndOn');$('musBtn').onclick=()=>audToggle('musOn');
 /* ---------- record the ride as a vertical video (9:16, for Reels / Shorts) ---------- */
 const REC={on:false,cv:null,ctx:null,rec:null,chunks:[],t0:0};
 function recMime(){const c=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];for(const m of c){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return''}
@@ -784,7 +803,7 @@ const PLAY={on:false};
 function tEnd(){return stops.length+.5+1.1}
 function playStep(dt){dt*=PLAY.spd||1;const N=stops.length;let r;if(target<1)r=1/3;else{const u=target-1,i=Math.floor(u),f=u-i;if(i>=N-1)r=1/5;else if(f<HOLD)r=HOLD/(stops[i].home&&String(stops[i].id).startsWith('home-e')?3:.45);else{const S=SEG[i];r=(1-HOLD)/(S.jump?(S.mode==='flight'?5:S.mode==='train'?5:3):Math.max(1.4,Math.min(9,S.L/95)));r*=1-.55*heroAmt(i,(f-HOLD)/(1-HOLD));if(!S.jump&&(f-HOLD)/(1-HOLD)>.86)r*=.5}}
   target=Math.min(tEnd(),target+r*dt);if(target>=tEnd())stopPlay()}
-function startPlay(){if(EXP.on)exitExplore();if(AUD.on&&AUD.au){AUD.started=1;AUD.au.play().catch(()=>{})}if(target>=tEnd()-.05){cur=target=0;scrollTo(0,0)}PLAY.on=true;document.body.classList.add('playing');$('playBtn').classList.add('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" fill="currentColor"/></svg> Pause';lastT=0;kick()}
+function startPlay(){if(EXP.on)exitExplore();if(AUD.musOn&&AUD.au){AUD.started=1;AUD.au.play().catch(()=>{})}if(AUD.sndOn)[AUD.ea,AUD.ta].forEach(e=>{if(e&&e.paused)e.play().catch(()=>{})});if(AUD.on)AUD.started=1;if(target>=tEnd()-.05){cur=target=0;scrollTo(0,0)}PLAY.on=true;document.body.classList.add('playing');$('playBtn').classList.add('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" fill="currentColor"/></svg> Pause';lastT=0;kick()}
 function stopPlay(){if(!PLAY.on)return;PLAY.on=false;document.body.classList.remove('playing');PLAY.sync=true;scrollTo(0,target*VH*SPAN);if(REC.on){REC.endT=performance.now();(function hold(){if(!REC.on)return;drawRec(camAt(cur));if(performance.now()-REC.endT<3400)requestAnimationFrame(hold);else finishRec()})()}lastIdx=-9;kick();$('playBtn').classList.remove('on');$('playBtn').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> '+(target>.05&&target<tEnd()-.05?'Resume ride':'Ride');}
 $('homeBtn').onclick=()=>{if(REC.on)return;if(PLAY.on)stopPlay();if(EXP.on)exitExplore();$('plist').hidden=true;$('recPick').hidden=true;try{history.replaceState(null,'',location.pathname+(YEAR==='2026'?'':'#'+YEAR))}catch(e){}scrollTo({top:0,behavior:'auto'});cur=target=0;CAM.init=false;CAM.mv=0;lastIdx=-9;render(true);kick()};
 $('playBtn').onclick=()=>PLAY.on?stopPlay():startPlay();$('spdBtn').onclick=()=>{PLAY.spd=(PLAY.spd||1)===1?2:1;$('spdBtn').textContent=PLAY.spd+'×'};$('heroPlay').onclick=startPlay;
@@ -797,8 +816,8 @@ const DMIN=()=>18,DMAX=()=>overview().D*1.4;
 function clampQ(q){q.D=Math.max(DMIN(),Math.min(DMAX(),q.D));q.pitch=Math.max(18,Math.min(89,q.pitch));q.tx=Math.max(-W2-300,Math.min(W2+300,q.tx));q.tz=Math.max(-H2-300,Math.min(H2+300,q.tz));return q}
 function expStep(dt){if(!EXP.goal)return false;const k=RM?1:1-Math.exp(-dt/.35),a=EXP.cur,b=EXP.goal;a.tx+=(b.tx-a.tx)*k;a.tz+=(b.tz-a.tz)*k;a.D*=Math.pow(b.D/a.D,k);a.pitch+=(b.pitch-a.pitch)*k;a.az+=angD(a.az,b.az)*k;
   if(Math.abs(b.tx-a.tx)+Math.abs(b.tz-a.tz)<.05&&Math.abs(Math.log(b.D/a.D))<.002&&Math.abs(b.pitch-a.pitch)<.05&&Math.abs(angD(a.az,b.az))<.001){Object.assign(a,b);EXP.goal=null;return false}return true}
-function enterExplore(){if(EXP.on)return;const c=camAt(cur);EXP.on=true;EXP.scroll=scrollY;EXP.sel=-1;EXP.cur=clampQ({tx:c.tx,tz:c.tz,D:c.D,pitch:c.pitch,az:CAM.az});EXP.goal=null;if(c.idx<0){const fit=Math.max(G.W/(sw-40),G.H/(sh-150))*sh/(2*TF);EXP.goal=clampQ({tx:0,tz:-H2*.05,D:fit,pitch:89,az:0})}document.body.classList.add('exploring');$('expBtn').textContent='Back';$('expHelp').hidden=false;$('expHelp').textContent=matchMedia('(pointer:coarse)').matches?'Drag to move · pinch to zoom · twist to rotate · slide two fingers up or down to tilt · tap a pin for details':'Drag to move · scroll or pinch to zoom · right-drag or Shift-drag to rotate and tilt · click a pin for details';clearTimeout(EXP.ht);EXP.ht=setTimeout(()=>{$('expHelp').hidden=true},6000);lastIdx=-9;render(true);kick()}
-function exitExplore(){if(!EXP.on)return;EXP.on=false;document.body.classList.remove('exploring');$('expBtn').textContent='Explore';$('expHelp').hidden=true;scrollTo(0,EXP.scroll);cur=target=EXP.scroll/(VH*SPAN);CAM.init=false;lastIdx=-9;render(true)}
+function enterExplore(){if(EXP.on)return;const c=camAt(cur);EXP.on=true;EXP.scroll=scrollY;EXP.sel=-1;EXP.cur=clampQ({tx:c.tx,tz:c.tz,D:c.D,pitch:c.pitch,az:CAM.az});EXP.goal=null;if(c.idx<0){const fit=Math.max(G.W/(sw-40),G.H/(sh-150))*sh/(2*TF);EXP.goal=clampQ({tx:0,tz:-H2*.05,D:fit,pitch:89,az:0})}document.body.classList.add('exploring');$('expTx').textContent='Back';$('expHelp').hidden=false;$('expHelp').textContent=matchMedia('(pointer:coarse)').matches?'Drag to move · pinch to zoom · twist to rotate · slide two fingers up or down to tilt · tap a pin for details':'Drag to move · scroll or pinch to zoom · right-drag or Shift-drag to rotate and tilt · click a pin for details';clearTimeout(EXP.ht);EXP.ht=setTimeout(()=>{$('expHelp').hidden=true},6000);lastIdx=-9;render(true);kick()}
+function exitExplore(){if(!EXP.on)return;EXP.on=false;document.body.classList.remove('exploring');$('expTx').textContent='Explore';$('expHelp').hidden=true;scrollTo(0,EXP.scroll);cur=target=EXP.scroll/(VH*SPAN);CAM.init=false;lastIdx=-9;render(true)}
 function expFocus(i){EXP.sel=i;const g=Object.assign({},EXP.goal||EXP.cur);g.tx=P[i][0]-W2;g.tz=P[i][1]-H2;g.D=Math.min(g.D,DSTOP()*1.3);if(g.pitch>70)g.pitch=48;EXP.goal=clampQ(g);lastIdx=-9;kick()}
 function upp(q){return 2*q.D*TF/sh}
 function groundAt(x,y){const r=new THREE.Raycaster();r.setFromCamera({x:x/sw*2-1,y:-(y/sh)*2+1},camera);const pt=new THREE.Vector3();return r.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-LAND_H),pt)?pt:null}
@@ -881,7 +900,7 @@ document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dat
 function docHTML(){
   const raw=$('src').textContent.split('<\\/script').join(R);
   const data=JSON.stringify(T).replace(/</g,'\\u003c');
-  const main=raw.replace('%%'+'DATA%%',()=>data).replace('%%'+'GEO%%',()=>$('geo').textContent).replace('%%'+'TOWNS%%',()=>$('towns').textContent).replace('%%'+'BGM%%',()=>$('bgm').textContent).replace('%%'+'SRC%%',()=>'<script type="text/plain" id="src">'+raw.split(R).join('<\\/script')+R+'>');
+  const main=raw.replace('%%'+'DATA%%',()=>data).replace('%%'+'GEO%%',()=>$('geo').textContent).replace('%%'+'TOWNS%%',()=>$('towns').textContent).replace('%%'+'BGM%%',()=>$('bgm').textContent).replace('%%'+'HUNTER%%',()=>$('hunter').textContent).replace('%%'+'ENGINE%%',()=>$('engsnd').textContent).replace('%%'+'TRAIN%%',()=>$('trainsnd').textContent).replace('%%'+'SRC%%',()=>'<script type="text/plain" id="src">'+raw.split(R).join('<\\/script')+R+'>');
   return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'+main+'</body></html>';
 }
 $('publish').onclick=async()=>{if(!art){status('Publishing is not available in this view.');return}if(!dirty){status('Nothing new to publish.');return}status('Publishing…');$('publish').disabled=true;
