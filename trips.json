@@ -57,9 +57,27 @@
       "to": "2024-11-29",
       "kind": "hills",
       "note": "Kempty Falls, Lal Tibba in Landour, a forest trail and George Everest's peak, then Robber's Cave in Dehradun.",
-      "photos": [],
+      "photos": [
+        "pics/u2-1.jpg",
+        "pics/u2-2.jpg",
+        "pics/u2-3.jpg"
+      ],
       "time": "11:53",
-      "weather": "mist"
+      "weather": "mist",
+      "via": [
+        {
+          "place": "",
+          "lat": 29.8986,
+          "lng": 77.8555,
+          "auto": 1
+        },
+        {
+          "place": "",
+          "lat": 30.2623,
+          "lng": 77.9819,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "u3",
@@ -72,8 +90,20 @@
       "to": "2024-11-30",
       "kind": "temple",
       "note": "Morning by the Ganga, lunch at Chotiwala.",
-      "photos": [],
-      "time": "10:54"
+      "photos": [
+        "pics/u3-1.jpg",
+        "pics/u3-2.jpg",
+        "pics/u3-3.jpg"
+      ],
+      "time": "10:54",
+      "via": [
+        {
+          "place": "",
+          "lat": 30.3573,
+          "lng": 78.0167,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "u4",
@@ -87,7 +117,15 @@
       "kind": "temple",
       "note": "Evening at Har Ki Pauri, Mansa Devi ropeway the next morning.",
       "photos": [],
-      "time": "19:38"
+      "time": "19:38",
+      "via": [
+        {
+          "place": "",
+          "lat": 30.1354,
+          "lng": 78.3907,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "u5",
@@ -100,9 +138,40 @@
       "to": "2024-12-02",
       "kind": "hills",
       "note": "Forest highway and pine woods on the way in, Naini Lake at dusk, Snow View ropeway.",
-      "photos": [],
+      "photos": [
+        "pics/u5-1.jpg",
+        "pics/u5-2.jpg",
+        "pics/u5-3.jpg",
+        "pics/u5-4.jpg"
+      ],
       "time": "16:49",
-      "weather": "mist"
+      "weather": "mist",
+      "via": [
+        {
+          "place": "Road from Haridwar",
+          "lat": 29.6025,
+          "lng": 78.3429,
+          "auto": 1
+        },
+        {
+          "place": "",
+          "lat": 29.282,
+          "lng": 78.8632,
+          "auto": 1
+        },
+        {
+          "place": "Forest highway toward Nainital (Kaladhungi side)",
+          "lat": 29.2324,
+          "lng": 79.2597,
+          "auto": 1
+        },
+        {
+          "place": "Road to Nainital",
+          "lat": 29.3349,
+          "lng": 79.3847,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "u6",
@@ -115,7 +184,11 @@
       "to": "2024-12-02",
       "kind": "hills",
       "note": "Paragliding off the hill and the lake zipline.",
-      "photos": [],
+      "photos": [
+        "pics/u6-1.jpg",
+        "pics/u6-2.jpg",
+        "pics/u6-3.jpg"
+      ],
       "time": "10:13",
       "weather": "mist"
     },
@@ -143,12 +216,16 @@
       "to": "2025-11-16",
       "kind": "beach",
       "note": "Udupi town and the Malpe coast.",
-      "photos": [],
+      "photos": [
+        "pics/k2-1.jpg",
+        "pics/k2-2.jpg",
+        "pics/k2-3.jpg"
+      ],
       "via": [
         {
           "place": "Shivamogga",
-          "lat": 13.9299,
-          "lng": 75.5681
+          "lat": 13.8411,
+          "lng": 75.5151
         }
       ]
     },
@@ -177,7 +254,10 @@
       "to": "2025-11-17",
       "kind": "hills",
       "note": "Forest roads near Dandeli.",
-      "photos": [],
+      "photos": [
+        "pics/k4-1.jpg",
+        "pics/k4-2.jpg"
+      ],
       "time": "16:55"
     },
     {
@@ -191,12 +271,21 @@
       "to": "2025-11-19",
       "kind": "ruins",
       "note": "The red sandstone gorge by the caves.",
-      "photos": [],
+      "photos": [
+        "pics/k5-1.jpg",
+        "pics/k5-2.jpg",
+        "pics/k5-3.jpg"
+      ],
       "viaOut": [
         {
+          "place": "Basavakalyan",
+          "lat": 17.6217,
+          "lng": 77.0173
+        },
+        {
           "place": "Zaheerabad",
-          "lat": 17.6814,
-          "lng": 77.6074
+          "lat": 17.6352,
+          "lng": 77.8816
         }
       ]
     },
@@ -211,15 +300,29 @@
       "to": "2025-12-24",
       "kind": "backwater",
       "note": "Out of Hyderabad on NH65 past Kodad, NH16 by Eluru, through Rajahmundry to the reservoir at Rampachodavaram.",
-      "photos": [],
+      "photos": [
+        "pics/a1-1.jpg",
+        "pics/a1-2.jpg",
+        "pics/a1-3.jpg"
+      ],
+      "color": "ff4fa3",
       "via": [
+        {
+          "place": "Kodad",
+          "lat": 17.0158,
+          "lng": 79.9285
+        },
+        {
+          "place": "Eluru",
+          "lat": 16.6639,
+          "lng": 81.007
+        },
         {
           "place": "Rajahmundry",
           "lat": 17.0694,
           "lng": 81.8847
         }
-      ],
-      "color": "ff4fa3"
+      ]
     },
     {
       "id": "a2",
@@ -232,7 +335,19 @@
       "to": "2025-12-24",
       "kind": "hills",
       "note": "The forest road up into Maredumilli.",
-      "photos": []
+      "photos": [
+        "pics/a2-1.jpg",
+        "pics/a2-2.jpg",
+        "pics/a2-3.jpg"
+      ],
+      "via": [
+        {
+          "place": "Forest road to Maredumilli",
+          "lat": 17.5691,
+          "lng": 81.7236,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "a3",
@@ -245,12 +360,23 @@
       "to": "2025-12-25",
       "kind": "falls",
       "note": "Ghat road, the Pollur river bridge at Motugudem and the falls.",
-      "photos": [],
+      "photos": [
+        "pics/a3-1.jpg",
+        "pics/a3-2.jpg",
+        "pics/a3-3.jpg"
+      ],
       "via": [
         {
-          "place": "Maredumilli ghat",
+          "place": "Ghat road beyond Maredumilli",
+          "lat": 17.7204,
+          "lng": 81.57,
+          "auto": 1
+        },
+        {
+          "place": "Ghat road beyond Maredumilli",
           "lat": 17.8493,
-          "lng": 81.6486
+          "lng": 81.6486,
+          "auto": 1
         }
       ]
     },
@@ -265,7 +391,10 @@
       "to": "2025-12-25",
       "kind": "hills",
       "note": "Back to camp in the Maredumilli forest.",
-      "photos": []
+      "photos": [
+        "pics/a4-1.jpg",
+        "pics/a4-2.jpg"
+      ]
     },
     {
       "id": "a5",
@@ -278,7 +407,11 @@
       "to": "2025-12-26",
       "kind": "hills",
       "note": "Sunrise above the clouds at Gudisa.",
-      "photos": [],
+      "photos": [
+        "pics/a5-1.jpg",
+        "pics/a5-2.jpg",
+        "pics/a5-3.jpg"
+      ],
       "weather": "mist"
     },
     {
@@ -292,7 +425,11 @@
       "to": "2025-12-26",
       "kind": "hills",
       "note": "Across to Lambasingi for the night.",
-      "photos": [],
+      "photos": [
+        "pics/a6-1.jpg",
+        "pics/a6-2.jpg",
+        "pics/a6-3.jpg"
+      ],
       "weather": "mist"
     },
     {
@@ -306,7 +443,10 @@
       "to": "2025-12-27",
       "kind": "hills",
       "note": "Lambasingi sunrise viewpoint, then the ghat road down to Visakhapatnam.",
-      "photos": [],
+      "photos": [
+        "pics/a7-1.jpg",
+        "pics/a7-2.jpg"
+      ],
       "weather": "mist"
     },
     {
@@ -320,7 +460,10 @@
       "to": "2025-12-28",
       "kind": "beach",
       "note": "Morning at Rushikonda.",
-      "photos": []
+      "photos": [
+        "pics/a8-1.jpg",
+        "pics/a8-2.jpg"
+      ]
     },
     {
       "id": "a9",
@@ -333,7 +476,11 @@
       "to": "2025-12-28",
       "kind": "hills",
       "note": "The hill park above the city.",
-      "photos": []
+      "photos": [
+        "pics/a9-1.jpg",
+        "pics/a9-2.jpg",
+        "pics/a9-3.jpg"
+      ]
     },
     {
       "id": "a10",
@@ -346,7 +493,9 @@
       "to": "2025-12-28",
       "kind": "city",
       "note": "The glass skywalk.",
-      "photos": []
+      "photos": [
+        "pics/a10-1.jpg"
+      ]
     },
     {
       "id": "a11",
@@ -359,7 +508,11 @@
       "to": "2025-12-28",
       "kind": "beach",
       "note": "Tenneti Park and the beach below it.",
-      "photos": []
+      "photos": [
+        "pics/a11-1.jpg",
+        "pics/a11-2.jpg",
+        "pics/a11-3.jpg"
+      ]
     },
     {
       "id": "a12",
@@ -372,12 +525,21 @@
       "to": "2025-12-28",
       "kind": "beach",
       "note": "Last evening on Rushikonda beach, then home on the 29th via a Rajahmundry breakfast and NH65 past Jaggayyapeta.",
-      "photos": [],
+      "photos": [
+        "pics/a12-1.jpg",
+        "pics/a12-2.jpg",
+        "pics/a12-3.jpg"
+      ],
       "viaOut": [
         {
           "place": "Rajahmundry",
           "lat": 17.1547,
           "lng": 81.9883
+        },
+        {
+          "place": "Jaggayyapeta",
+          "lat": 16.885,
+          "lng": 80.1597
         }
       ]
     },
@@ -393,7 +555,52 @@
       "kind": "ruins",
       "note": "Sunflower fields on the way, sunrise on Anjanadri Hill, Vittala and Virupaksha temples, Lotus Mahal and paddy fields by the Tungabhadra.",
       "photos": [],
-      "time": "17:25"
+      "time": "17:25",
+      "via": [
+        {
+          "place": "Highway to Hampi",
+          "lat": 16.4936,
+          "lng": 77.4976,
+          "auto": 1
+        },
+        {
+          "place": "Raichur",
+          "lat": 16.2517,
+          "lng": 77.355
+        },
+        {
+          "place": "Sunflower fields en route to Hampi",
+          "lat": 15.9913,
+          "lng": 76.9982,
+          "auto": 1
+        },
+        {
+          "place": "Sunflower fields en route to Hampi",
+          "lat": 15.9066,
+          "lng": 76.8828,
+          "auto": 1
+        },
+        {
+          "place": "Resort near Hampi",
+          "lat": 15.3883,
+          "lng": 76.5326,
+          "auto": 1
+        }
+      ],
+      "viaOut": [
+        {
+          "place": "Road from Hampi",
+          "lat": 15.2084,
+          "lng": 76.6501,
+          "auto": 1
+        },
+        {
+          "place": "Road from Hampi",
+          "lat": 15.4628,
+          "lng": 77.3297,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "p1",
@@ -422,7 +629,15 @@
       "kind": "hills",
       "note": "Mulshi lake backwaters and the Savlya Ghat valley trek.",
       "photos": [],
-      "time": "13:29"
+      "time": "13:29",
+      "via": [
+        {
+          "place": "Road toward Mulshi (west of Pune)",
+          "lat": 18.5291,
+          "lng": 73.572,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "p3",
@@ -467,19 +682,6 @@
       "time": "10:39"
     },
     {
-      "id": "o2",
-      "trip": "Karnataka & AP ride · Oct 2026",
-      "place": "Hassan",
-      "state": "Karnataka",
-      "lat": 13.0,
-      "lng": 76.1,
-      "from": "2026-10-18",
-      "to": "2026-10-18",
-      "kind": "city",
-      "note": "Night halt after Shravanabelagola and Channarayapatna.",
-      "photos": []
-    },
-    {
       "id": "o3",
       "trip": "Karnataka & AP ride · Oct 2026",
       "place": "Belur & Halebidu",
@@ -490,7 +692,11 @@
       "to": "2026-10-19",
       "kind": "temple",
       "note": "Chennakeshava at Belur in the morning, Hoysaleswara and Kedareshwara at Halebidu.",
-      "photos": [],
+      "photos": [
+        "pics/o3-1.jpg",
+        "pics/o3-2.jpg",
+        "pics/o3-3.jpg"
+      ],
       "time": "06:38"
     },
     {
@@ -504,9 +710,33 @@
       "to": "2026-10-20",
       "kind": "falls",
       "note": "Baba Budangiri viewpoints, the ghat road up and the Hebbe Falls trail.",
-      "photos": [],
+      "photos": [
+        "pics/o4-1.jpg",
+        "pics/o4-2.jpg",
+        "pics/o4-3.jpg"
+      ],
       "time": "15:34",
-      "weather": "mist"
+      "weather": "mist",
+      "via": [
+        {
+          "place": "Road from Belur toward Halebidu",
+          "lat": 13.215,
+          "lng": 75.9791,
+          "auto": 1
+        },
+        {
+          "place": "Mullayanagiri area",
+          "lat": 13.3788,
+          "lng": 75.7479,
+          "auto": 1
+        },
+        {
+          "place": "Ghat road toward Kemmangundi",
+          "lat": 13.5303,
+          "lng": 75.8248,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "o5",
@@ -519,9 +749,21 @@
       "to": "2026-10-21",
       "kind": "hills",
       "note": "The summit and its temple, then Manikyadhara and Jhari falls and the jeep track to Attigundi.",
-      "photos": [],
+      "photos": [
+        "pics/o5-1.jpg",
+        "pics/o5-2.jpg",
+        "pics/o5-3.jpg"
+      ],
       "time": "12:34",
-      "weather": "mist"
+      "weather": "mist",
+      "via": [
+        {
+          "place": "Mullayanagiri summit",
+          "lat": 13.3124,
+          "lng": 75.7795,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "o6",
@@ -534,8 +776,31 @@
       "to": "2026-10-22",
       "kind": "backwater",
       "note": "Boat safari on the reservoir and paddy fields from the drone.",
-      "photos": [],
-      "time": "14:37"
+      "photos": [
+        "pics/o6-1.jpg",
+        "pics/o6-2.jpg",
+        "pics/o6-3.jpg"
+      ],
+      "time": "14:37",
+      "via": [
+        {
+          "place": "Road between Baba Budangiri and Kemmangundi",
+          "lat": 13.4768,
+          "lng": 75.8027,
+          "auto": 1
+        },
+        {
+          "place": "Tarikere",
+          "lat": 13.6128,
+          "lng": 75.8372
+        },
+        {
+          "place": "Tarikere",
+          "lat": 13.7238,
+          "lng": 75.7881,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "o7",
@@ -548,8 +813,54 @@
       "to": "2026-10-23",
       "kind": "temple",
       "note": "Chennakeshava temple, then a night ride into Bengaluru.",
-      "photos": [],
-      "time": "15:03"
+      "photos": [
+        "pics/o7-1.jpg",
+        "pics/o7-2.jpg",
+        "pics/o7-3.jpg"
+      ],
+      "time": "15:03",
+      "via": [
+        {
+          "place": "Tarikere",
+          "lat": 13.7182,
+          "lng": 75.795
+        },
+        {
+          "place": "Homestay near Mullayanagiri, Chikkamagaluru",
+          "lat": 13.3843,
+          "lng": 75.7463,
+          "auto": 1
+        },
+        {
+          "place": "Road toward Halebidu/Hassan",
+          "lat": 13.1183,
+          "lng": 76.0026,
+          "auto": 1
+        },
+        {
+          "place": "Channarayapatna",
+          "lat": 12.8157,
+          "lng": 76.2182
+        },
+        {
+          "place": "Channarayapatna",
+          "lat": 12.7229,
+          "lng": 76.2862,
+          "auto": 1
+        },
+        {
+          "place": "Road toward Somanathapura",
+          "lat": 12.5517,
+          "lng": 76.3675,
+          "auto": 1
+        },
+        {
+          "place": "Road toward Somanathapura",
+          "lat": 12.4326,
+          "lng": 76.4278,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "o8",
@@ -562,8 +873,37 @@
       "to": "2026-10-24",
       "kind": "temple",
       "note": "Breakfast near Nandi Hills, the Veerabhadra temple, the giant Nandi and Jatayu Park.",
-      "photos": [],
-      "time": "12:28"
+      "photos": [
+        "pics/o8-1.jpg",
+        "pics/o8-2.jpg",
+        "pics/o8-3.jpg"
+      ],
+      "time": "12:28",
+      "via": [
+        {
+          "place": "Bengaluru (Ragigudda metro area)",
+          "lat": 12.9171,
+          "lng": 77.5873,
+          "auto": 1
+        },
+        {
+          "place": "Nandi Hills",
+          "lat": 13.2627,
+          "lng": 77.7171
+        },
+        {
+          "place": "Nandi Hills",
+          "lat": 13.4509,
+          "lng": 77.736,
+          "auto": 1
+        },
+        {
+          "place": "Highway to Lepakshi",
+          "lat": 13.8391,
+          "lng": 77.7163,
+          "auto": 1
+        }
+      ]
     },
     {
       "id": "o9",
@@ -576,8 +916,92 @@
       "to": "2026-10-25",
       "kind": "ruins",
       "note": "The fort, Madhavaraya temple and the gorge viewpoint.",
-      "photos": [],
-      "time": "09:33"
+      "photos": [
+        "pics/o9-1.jpg",
+        "pics/o9-2.jpg",
+        "pics/o9-3.jpg"
+      ],
+      "time": "09:33",
+      "via": [
+        {
+          "place": "Highway beyond Lepakshi, Andhra Pradesh",
+          "lat": 13.8725,
+          "lng": 77.7236,
+          "auto": 1
+        },
+        {
+          "place": "",
+          "lat": 14.1149,
+          "lng": 78.1602,
+          "auto": 1
+        },
+        {
+          "place": "Kadiri",
+          "lat": 14.259,
+          "lng": 78.289
+        },
+        {
+          "place": "Kadiri",
+          "lat": 14.2415,
+          "lng": 78.4003,
+          "auto": 1
+        },
+        {
+          "place": "Rural Andhra Pradesh",
+          "lat": 14.4525,
+          "lng": 78.4697,
+          "auto": 1
+        },
+        {
+          "place": "Rural Andhra Pradesh",
+          "lat": 14.7984,
+          "lng": 78.4305,
+          "auto": 1
+        }
+      ],
+      "viaOut": [
+        {
+          "place": "Highway from Gandikota, Andhra Pradesh",
+          "lat": 14.9703,
+          "lng": 78.4044,
+          "auto": 1
+        },
+        {
+          "place": "Highway from Gandikota, Andhra Pradesh",
+          "lat": 15.3602,
+          "lng": 78.2108,
+          "auto": 1
+        },
+        {
+          "place": "Highway from Gandikota, Andhra Pradesh",
+          "lat": 15.4051,
+          "lng": 77.8665,
+          "auto": 1
+        },
+        {
+          "place": "Highway from Gandikota, Andhra Pradesh",
+          "lat": 15.7455,
+          "lng": 78.031,
+          "auto": 1
+        },
+        {
+          "place": "Highway from Gandikota, Andhra Pradesh",
+          "lat": 16.2402,
+          "lng": 77.9597,
+          "auto": 1
+        },
+        {
+          "place": "Kurnool",
+          "lat": 16.3677,
+          "lng": 77.9373
+        },
+        {
+          "place": "Kurnool",
+          "lat": 16.4847,
+          "lng": 77.9356,
+          "auto": 1
+        }
+      ]
     }
   ]
 }
