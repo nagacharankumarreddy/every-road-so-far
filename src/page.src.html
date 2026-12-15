@@ -293,9 +293,27 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 #lbN{position:absolute;bottom:16px;color:#fff;font:600 13px system-ui;opacity:.8}
 @media(max-width:760px){#shotnav{display:none!important}}
 #card{position:fixed}#cClose{position:absolute;top:6px;right:6px;z-index:3;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer}
+#drawer .dh,#plist .dh{position:sticky;top:calc(-20px - env(safe-area-inset-top,0px));z-index:5;background:var(--paper);margin:calc(-20px - env(safe-area-inset-top,0px)) 0 8px;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 10px;border-bottom:1px solid var(--line)}
+#list li{grid-template-columns:96px minmax(0,1fr) auto}#list .dt{white-space:normal;line-height:1.3}
+.pin{width:26px;height:30px;overflow:visible}.pin i{position:absolute;top:34px;left:13px;transform:translateX(-50%);margin-top:0}
+
+/* glass card */
+#card{background:rgba(20,30,32,.42)!important;color:#fbf6ea!important;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 36px rgba(0,0,0,.25)!important}
+#card #cbody{background:transparent!important}#card #cstate,#card #cmeta,#card #cdate,#card #cnum{color:rgba(251,246,234,.75)!important}#card #cplace,#card #cnote{color:#fbf6ea!important}
+#card .btn{background:rgba(255,255,255,.16)!important;color:#fbf6ea!important;border-color:rgba(255,255,255,.35)!important}#card #nextBtn{background:var(--route)!important;border-color:var(--route)!important;color:#fff!important}
+/* glowing dot pins */
+.pin b{position:absolute!important;left:7px;top:24px;width:12px!important;height:12px!important;border-radius:50%!important;transform:none!important;background:var(--pc)!important;border:2px solid #fff!important;box-shadow:0 0 10px var(--pc)!important;transition:transform .25s}
+.pin b span{display:none}
+.pin b::before{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0%,transparent 68%);opacity:.5;animation:pz 2.6s ease-out infinite;pointer-events:none}
+.pin:nth-child(3n) b::before{animation-delay:-.9s}.pin:nth-child(3n+1) b::before{animation-delay:-1.7s}
+@keyframes pz{0%{transform:scale(.35);opacity:.75}100%{transform:scale(1.5);opacity:0}}
+.pin.on b,.pin.home b{transform:scale(1.4)!important}.pin.home b{border-color:#15211f!important}
+.pin.done b::before{animation:none;opacity:.25}
+.pin i{top:40px!important}
+@media(prefers-reduced-motion:reduce){.pin b::before{animation:none}}
 </style>
 
-<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · scroll or pinch to zoom · right-drag or two fingers to rotate · tap a pin for details</div>
+<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · pinch or double-tap to zoom · two-finger tap to zoom out · twist to rotate · two fingers up/down to tilt · Shift+arrows or right-drag on a computer</div>
 <div id="recBar" hidden><i></i><span id="recTime">Recording 0:00</span><button type="button" id="recStop">Stop</button></div>
 <button class="btn" id="playBtn" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Ride</button>
 <button class="btn" id="angBtn" type="button" aria-label="Change bike camera angle"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10a7 7 0 0 1 12-5M17 10a7 7 0 0 1-12 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M15 1.5V5h-3.5M5 18.5V15h3.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span id="angLbl">Behind</span></button><button class="btn" id="spdBtn" type="button" aria-label="Ride speed">1×</button><div id="recPick" hidden><span>Video size</span><button type="button" class="btn" data-f="reel">Reel 9:16</button><button type="button" class="btn" data-f="post">Post 4:5</button><button type="button" class="btn" data-f="yt">YouTube 16:9</button></div><div id="bikeLoad" hidden>Loading the bike…</div><div id="speed" aria-hidden="true"></div><div id="wx" aria-hidden="true"></div><div id="chapter" aria-live="polite"></div><div id="tsum" aria-live="polite"><small></small><b></b><div class="tsr"></div></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
@@ -311,6 +329,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <div class="dh"><h2>Your trips</h2><button id="dClose" aria-label="Close">×</button></div>
 <p class="muted" id="dIntro">Add each place you rode to, with dates and a few photos. Stops are ordered by date. Changes stay on this screen until you press Publish.</p>
 <ul id="list"></ul>
+<div id="ghBox" hidden><label for="ghTok">GitHub key</label><div class="acts2" style="margin-top:4px"><input id="ghTok" type="password" autocomplete="off" placeholder="Paste your GitHub token" style="flex:1"><button class="btn ghost" type="button" id="ghSave">Save</button></div><div class="muted" id="ghMsg">Publishing saves your photos and trip changes to your GitHub repo every-road-so-far. The key stays in this browser only.</div></div>
 <form id="form" autocomplete="off">
 <fieldset><legend id="fLegend">Add a stop</legend>
 <label for="fTrip">Trip</label><input id="fTrip" list="tripList" placeholder="e.g. Hampi ride · Jul 2026"><datalist id="tripList"></datalist>
@@ -617,7 +636,7 @@ function setup(){
   const vis=new Set(stops.map(s=>s.place.toLowerCase())),m4=new THREE.Matrix4();
   PLACES.forEach((p,k)=>{const [x,y]=proj(p[2],p[3]);const h=vis.has(p[0].toLowerCase());m4.makeScale(h?0:1,1,h?0:1);m4.setPosition(x-W2,LAND_H+.1,y-H2);towns.setMatrixAt(k,m4)});towns.instanceMatrix.needsUpdate=true;
   const pl=$('pins');pl.textContent='';
-  let homeShown=false;pins=stops.map((s,i)=>{const b=document.createElement('button');b.className='pin'+(s.home?' home':'');b.innerHTML='<b><span></span></b><i></i>';if(s.home){b.querySelector('span').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.5 1 6h1.6v4.5h2.8V7.6h1.2v2.9h2.8V6H11z" fill="currentColor"/></svg>';if(homeShown)b.style.display='none';homeShown=true}b.querySelector('i').textContent=s.place;b.setAttribute('aria-label','Go to '+s.place);b.onclick=()=>{if(EXP.on&&Date.now()-(EXP.lastDrag||0)<250)return;goStop(i)};pl.appendChild(b);return b});
+  let homeShown=false;pins=stops.map((s,i)=>{const b=document.createElement('button');b.className='pin'+(s.home?' home':'');b.style.setProperty('--pc',s.home?'#ffc53d':'#'+tripColor(s.trip).toString(16).padStart(6,'0'));b.innerHTML='<b><span></span></b><i></i>';if(s.home){b.querySelector('span').innerHTML='<svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.5 1 6h1.6v4.5h2.8V7.6h1.2v2.9h2.8V6H11z" fill="currentColor"/></svg>';if(homeShown)b.style.display='none';homeShown=true}b.querySelector('i').textContent=s.place;b.setAttribute('aria-label','Go to '+s.place);b.onclick=()=>{if(EXP.on&&Date.now()-(EXP.lastDrag||0)<250)return;goStop(i)};pl.appendChild(b);return b});
   let km=0;CUM=[0];for(let i=1;i<stops.length;i++){if(!SEG[i-1].jump)km+=hav(stops[i-1],stops[i]);CUM.push(km*1.25)}
   const states=new Set(real.map(s=>s.state).filter(Boolean));
   const yrs=real.length?[pd(real[0].from).getFullYear(),pd(real.at(-1).from).getFullYear()]:[];
@@ -836,8 +855,8 @@ function drawRec(c){const x=REC.ctx,W=REC.W,H=REC.H,TOP=Math.min(380,H*.2),BOT=M
   const wh=$('when');x.fillStyle='#ffc53d';x.font='800 44px Inter,sans-serif';x.fillText(wh.firstChild.textContent,64,H-74);x.fillStyle='#b8d0cf';x.font='600 34px Inter,sans-serif';x.textAlign='right';x.fillText(wh.lastChild.textContent,W-64,H-74);x.textAlign='left';
   {const pr=gw/sw,sc2=W/cw,ox=(gw-cw)/2,oy=(gh-chh)/2,mp=(px,py)=>[(px*pr-ox)*sc2,(py*pr-oy)*sc2];
    x.textBaseline='middle';$('labels').querySelectorAll('.lbl').forEach(e=>{if(e.style.visibility==='hidden'||!(e.classList.contains('t1')||e.classList.contains('t2')||e.classList.contains('t3')))return;const m=/translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(e.style.transform);if(!m)return;const [X,Y]=mp(+m[1],+m[2]+8);if(X<0||X>W||Y<TOP||Y>H-BOT)return;const big=e.classList.contains('t1');x.font=(big?'700 38px':'600 30px')+' Inter,sans-serif';x.lineWidth=8;x.strokeStyle='rgba(251,243,221,.9)';x.fillStyle='#1d2624';x.beginPath();x.arc(X+6,Y,big?8:6,0,7);x.fill();x.strokeText(e.textContent,X+22,Y);x.fillText(e.textContent,X+22,Y)});
-   pins.forEach(pn=>{if(pn.style.visibility==='hidden'||pn.style.display==='none')return;const m=/translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(pn.style.transform);if(!m)return;const [X,Y]=mp(+m[1]+13,+m[2]+30);if(X<-40||X>W+40||Y<TOP*.8||Y>H-BOT*.9)return;const on=pn.classList.contains('on'),hm=pn.classList.contains('home');x.fillStyle=hm?'#ffc53d':on?'#ff5b1f':'#fbf6ea';x.strokeStyle='#15211f';x.lineWidth=5;x.beginPath();x.arc(X,Y-44,22,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(X-14,Y-30);x.lineTo(X,Y);x.lineTo(X+14,Y-30);x.fill();
-     const nm=pn.querySelector('i').textContent;if(pn.classList.contains('lab')||on||hm){x.font='700 32px Inter,sans-serif';const tw=x.measureText(nm).width;x.fillStyle='rgba(21,33,31,.92)';x.fillRect(X-tw/2-14,Y+10,tw+28,48);x.fillStyle='#fbf6ea';x.textAlign='center';x.fillText(nm,X,Y+35);x.textAlign='left'}});x.textBaseline='alphabetic'}
+   pins.forEach(pn=>{if(pn.style.visibility==='hidden'||pn.style.display==='none')return;const m=/translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(pn.style.transform);if(!m)return;const [X,Y]=mp(+m[1]+13,+m[2]+30);if(X<-40||X>W+40||Y<TOP*.8||Y>H-BOT*.9)return;const on=pn.classList.contains('on'),hm=pn.classList.contains('home');const pc=pn.style.getPropertyValue('--pc')||'#ff5b1f';const gr=x.createRadialGradient(X,Y,0,X,Y,48);gr.addColorStop(0,pc+'aa');gr.addColorStop(1,pc+'00');x.fillStyle=gr;x.beginPath();x.arc(X,Y,48,0,7);x.fill();x.fillStyle=pc;x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.arc(X,Y,on||hm?17:13,0,7);x.fill();x.stroke();
+     const nm=pn.querySelector('i').textContent;if(pn.classList.contains('lab')||on||hm){x.font='700 32px Inter,sans-serif';const tw=x.measureText(nm).width;x.fillStyle='rgba(21,33,31,.92)';x.fillRect(X-tw/2-14,Y+26,tw+28,48);x.fillStyle='#fbf6ea';x.textAlign='center';x.fillText(nm,X,Y+51);x.textAlign='left'}});x.textBaseline='alphabetic'}
   if(REC.endT){const a=Math.min(1,(performance.now()-REC.endT)/700);x.globalAlpha=a;x.fillStyle='rgba(8,39,48,.93)';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2,sc=Math.min(W,H)/1080;x.textAlign='center';x.fillStyle='#ffc53d';x.font='800 '+Math.round(52*sc)+'px Inter,sans-serif';x.fillText('@'+(T.handle||''),cx,cy-300*sc);x.fillStyle='#fbf6ea';x.font='900 '+Math.round(92*sc)+'px Anybody,Inter,sans-serif';x.fillText(YEAR==='all'?(T.title||'Every road so far'):YEAR+' on the road',cx,cy-180*sc);
     const nh=stops.filter(q=>!q.home),its=[[new Set(nh.map(q=>q.place)).size,'places'],[new Set(nh.map(q=>q.state)).size,'states'],[Math.round(CUM[CUM.length-1]||0).toLocaleString('en-IN'),'km']];its.forEach((q,k)=>{const xx=cx+(k-1)*300*sc;x.fillStyle='#ffc53d';x.font='900 '+Math.round(104*sc)+'px Anybody,Inter,sans-serif';x.fillText(String(q[0]),xx,cy+20*sc);x.fillStyle='#b8d0cf';x.font='600 '+Math.round(36*sc)+'px Inter,sans-serif';x.fillText(q[1],xx,cy+75*sc)});
     x.fillStyle='#fbf6ea';x.font='600 '+Math.round(34*sc)+'px Inter,sans-serif';x.fillText('Every road, from Hyderabad',cx,cy+220*sc);x.textAlign='left';x.globalAlpha=1}
@@ -897,7 +916,7 @@ function expZoom(f,x,y){const q=EXP.goal?Object.assign({},EXP.goal):Object.assig
 function expRotate(da,dp){[EXP.cur].concat(EXP.goal?[EXP.goal]:[]).forEach(o=>{o.az+=da;o.pitch-=dp;clampQ(o)})}
 const stg=$('stage');
 stg.addEventListener('wheel',e=>{if(!EXP.on){if(!e.ctrlKey)return;enterExplore()}e.preventDefault();expZoom(Math.exp((e.deltaMode===1?e.deltaY*16:e.deltaY)*.0016),e.clientX,e.clientY)},{passive:false});
-stg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!EXP.on||picking)return;try{stg.setPointerCapture(e.pointerId)}catch(_){}EXP.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey||e.ctrlKey});EXP.goal=null});
+stg.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&!EXP.on&&!picking&&!PLAY.on&&!REC.on&&e.target===$('gl'))enterExplore();if(e.pointerType==='touch'||!EXP.on||picking)return;try{stg.setPointerCapture(e.pointerId)}catch(_){}EXP.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey||e.ctrlKey});EXP.goal=null});
 const PIN={on:false};
 const tDist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),tAng=t=>Math.atan2(t[1].clientY-t[0].clientY,t[1].clientX-t[0].clientX),tMid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
 stg.addEventListener('touchstart',e=>{if(picking)return;if(e.touches.length===1){if(EXP.on&&!e.target.closest('#zoomui,#card')){EXP.goal=null;PIN.one=[e.touches[0].clientX,e.touches[0].clientY]}return}PIN.one=null;if(e.touches.length!==2)return;e.preventDefault();if(!EXP.on)enterExplore();EXP.ptrs.clear();EXP.goal=null;PIN.on=true;PIN.d=tDist(e.touches);PIN.a=tAng(e.touches);PIN.m=tMid(e.touches)},{passive:false});
@@ -914,6 +933,25 @@ stg.addEventListener('pointermove',e=>{if(PIN.on||!EXP.on||!EXP.ptrs.has(e.point
 const ptrEnd=e=>{EXP.ptrs.delete(e.pointerId)};stg.addEventListener('pointerup',ptrEnd);stg.addEventListener('pointercancel',ptrEnd);
 stg.addEventListener('contextmenu',e=>{if(EXP.on)e.preventDefault()});
 stg.addEventListener('dblclick',e=>{if(EXP.on&&!e.target.closest('.pin'))expZoom(.45,e.clientX,e.clientY)});
+/* Maps-style touch extras: double-tap zoom in, double-tap-and-drag zoom, two-finger tap zoom out, fling after pan; keyboard pan/zoom/rotate/tilt */
+const GX={lt:0,lx:0,ly:0,dz:null,t2:0,m2:null,mv2:0,vx:0,vy:0,lm:0,fl:0};
+stg.addEventListener('touchstart',e=>{if(picking||e.target.closest('#zoomui,#card,.pin'))return;GX.fl=0;const n=e.touches.length;
+  if(n===1&&EXP.on){const t=e.touches[0],now=performance.now();if(now-GX.lt<300&&Math.hypot(t.clientX-GX.lx,t.clientY-GX.ly)<40){GX.dz={y:t.clientY,x:t.clientX,y0:t.clientY,moved:0};PIN.one=null;e.preventDefault()}GX.lt=now;GX.lx=t.clientX;GX.ly=t.clientY;GX.vx=GX.vy=0;GX.lm=now}
+  if(n===2){GX.t2=performance.now();GX.m2=tMid(e.touches);GX.mv2=0}},{passive:false,capture:true});
+stg.addEventListener('touchmove',e=>{const n=e.touches.length;
+  if(GX.dz&&n===1){e.preventDefault();e.stopImmediatePropagation();const y=e.touches[0].clientY,dy=y-GX.dz.y;GX.dz.moved+=Math.abs(dy);GX.dz.y=y;if(dy)expZoom(Math.exp(-dy*.012),GX.dz.x,GX.dz.y0);return}
+  if(n===2&&GX.m2){const m=tMid(e.touches);GX.mv2+=Math.hypot(m[0]-GX.m2[0],m[1]-GX.m2[1]);GX.m2=m}
+  if(n===1&&EXP.on&&PIN.one&&!PIN.on){const t=e.touches[0],now=performance.now(),dt=Math.max(8,now-GX.lm);GX.vx=GX.vx*.6+.4*(t.clientX-PIN.one[0])/dt*16;GX.vy=GX.vy*.6+.4*(t.clientY-PIN.one[1])/dt*16;GX.lm=now}},{passive:false,capture:true});
+stg.addEventListener('touchend',e=>{
+  if(GX.dz){if(GX.dz.moved<8)expZoom(.5,GX.dz.x,GX.dz.y0);GX.dz=null;GX.lt=0;return}
+  if(GX.m2&&e.touches.length<2){if(performance.now()-GX.t2<260&&GX.mv2<14&&e.changedTouches.length>=1){const m=GX.m2;GX.m2=null;if(EXP.on)expZoom(1.9,m[0],m[1]);return}GX.m2=null}
+  if(e.touches.length===0&&EXP.on&&performance.now()-GX.lm<110&&Math.hypot(GX.vx,GX.vy)>1.2){GX.fl=1;let vx=GX.vx,vy=GX.vy;const step=()=>{if(!GX.fl||!EXP.on)return;vx*=.92;vy*=.92;if(Math.hypot(vx,vy)<.3){GX.fl=0;return}expPan(vx,vy);render(false,0);requestAnimationFrame(step)};requestAnimationFrame(step)}},{capture:true});
+addEventListener('keydown',e=>{if(!EXP.on||e.target.closest&&e.target.closest('input,textarea,select'))return;const k=e.key,st=e.shiftKey,P_=60;let done=1;
+  if(k==='ArrowLeft')st?expRotate(-.12,0):expPan(P_,0);else if(k==='ArrowRight')st?expRotate(.12,0):expPan(-P_,0);
+  else if(k==='ArrowUp')st?expRotate(0,-6):expPan(0,P_);else if(k==='ArrowDown')st?expRotate(0,6):expPan(0,-P_);
+  else if(k==='+'||k==='=')expZoom(.7,sw/2,sh/2);else if(k==='-'||k==='_')expZoom(1/.7,sw/2,sh/2);else done=0;
+  if(done){e.preventDefault();e.stopImmediatePropagation();render(false,0)}},true);
+
 $('expBtn').onclick=()=>EXP.on?exitExplore():enterExplore();
 $('zIn').onclick=()=>expZoom(.6,sw/2,sh/2);$('zOut').onclick=()=>expZoom(1/.6,sw/2,sh/2);
 $('zNorth').onclick=()=>{const g=Object.assign({},EXP.goal||EXP.cur);g.az=0;g.pitch=89;EXP.goal=clampQ(g);kick()};
@@ -933,14 +971,14 @@ function listRender(){
 }
 function changed(msg){dirty=true;setup();listRender();status(msg+' Not published yet.')}
 function loadForm(s){editing=s;$('fLegend').textContent=s?'Edit '+s.place:'Add a stop';$('fSave').textContent=s?'Save stop':'Add stop';$('fPlace').value=s?s.place:'';$('fTrip').value=s?s.trip||'':($('fTrip').value||'');$('tripList').textContent='';[...new Set(T.stops.map(x=>x.trip).filter(Boolean))].forEach(t=>{const o=document.createElement('option');o.value=t;$('tripList').appendChild(o)});$('fState').value=s?s.state||'':'';$('fKind').value=s?s.kind||'hills':'hills';$('fFrom').value=s?s.from:'';$('fTo').value=s?s.to||'':'';$('fLat').value=s?s.lat:'';$('fLng').value=s?s.lng:'';$('fNote').value=s?s.note||'':'';formPhotos=s?(s.photos||[]).slice():[];thumbs();if(s)$('form').scrollIntoView({behavior:'smooth'})}
-function thumbs(){const t=$('thumbs');t.textContent='';formPhotos.forEach((id,k)=>{const d=document.createElement('div');d.innerHTML='<img alt=""><button type="button" aria-label="Remove photo">×</button>';d.firstChild.src='/_blob/'+encodeURIComponent(id);d.lastChild.onclick=()=>{formPhotos.splice(k,1);thumbs()};t.appendChild(d)})}
+function thumbs(){const t=$('thumbs');t.textContent='';formPhotos.forEach((id,k)=>{const d=document.createElement('div');d.innerHTML='<img alt=""><button type="button" aria-label="Remove photo">×</button>';d.firstChild.src=GHP[id]?GHP[id].u:/[\/.]/.test(id)?id:'/_blob/'+encodeURIComponent(id);d.lastChild.onclick=()=>{formPhotos.splice(k,1);thumbs()};t.appendChild(d)})}
 $('fPlace').addEventListener('input',()=>{const p=PLACES.find(p=>p[0].toLowerCase()===$('fPlace').value.trim().toLowerCase());if(p){$('fState').value=p[1];$('fLat').value=p[2];$('fLng').value=p[3];$('fKind').value=p[4]}});
 $('fClear').onclick=()=>loadForm(null);
 $('form').addEventListener('submit',e=>{e.preventDefault();const lat=parseFloat($('fLat').value),lng=parseFloat($('fLng').value);if(!(lat>5&&lat<38&&lng>66&&lng<99)){status('Latitude and longitude should be inside India. Pick the place on the map if unsure.');return}
   const s={id:editing?editing.id:'s'+Date.now().toString(36),trip:$('fTrip').value.trim(),place:$('fPlace').value.trim(),state:$('fState').value.trim(),kind:$('fKind').value,from:$('fFrom').value,to:$('fTo').value||$('fFrom').value,lat:+lat.toFixed(4),lng:+lng.toFixed(4),note:$('fNote').value.trim(),photos:formPhotos.slice()};
   if(editing)T.stops[T.stops.indexOf(editing)]=s;else T.stops.push(s);const was=!!editing;loadForm(null);changed((was?'Saved ':'Added ')+s.place+'.')});
 $('clearSample').onclick=()=>{T.stops=T.stops.filter(s=>(s.photos||[]).length||!/^s\d+$/.test(s.id));T.sample=false;changed('Sample trips removed.')};
-$('fPhotos').addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';if(!assets){$('photoMsg').textContent='Photo uploads are not available in this view.';return}
+$('fPhotos').addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';if(GH.on){for(const [n,f] of files.entries()){$('photoMsg').textContent='Preparing photo '+(n+1)+' of '+files.length+'…';try{const blob=await shrink(f);const path='pics/'+(tslug($('fPlace').value||'stop')||'stop')+'-'+Date.now().toString(36)+n+'.jpg';GHP[path]={b:blob,u:URL.createObjectURL(blob)};formPhotos.push(path);thumbs()}catch(err){$('photoMsg').textContent='Could not read '+f.name+'.';return}}$('photoMsg').textContent=files.length+' photo'+(files.length>1?'s':'')+' added. Save the stop, then press Publish changes.';return}if(!assets){$('photoMsg').textContent='Photo uploads are not available in this view.';return}
   for(const [n,f] of files.entries()){$('photoMsg').textContent='Uploading photo '+(n+1)+' of '+files.length+'…';try{const blob=await shrink(f);const r=await assets.upload(blob);formPhotos.push(r.id);thumbs()}catch(err){$('photoMsg').textContent='Could not upload '+f.name+'.';return}}
   $('photoMsg').textContent=files.length+' photo'+(files.length>1?'s':'')+' added. Save the stop to keep them.'});
 async function shrink(f){try{const bm=await createImageBitmap(f);const k=Math.min(1,1800/Math.max(bm.width,bm.height));if(k===1&&f.size<1.5e6)return f;const cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(b=>r(b||f),'image/jpeg',.85))}catch(e){return f}}
@@ -962,6 +1000,25 @@ $('plBtn').onclick=()=>{$('plist').hidden=false;$('plSearch').value='';renderPla
 $('plClose').onclick=()=>{$('plist').hidden=true};
 $('plSearch').addEventListener('input',renderPlaces);
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('plist').hidden=true}});
+
+/* GitHub publishing: the owner's site on github.io saves photos and trips straight to the repo */
+const GH={on:/github\.io$/.test(location.hostname),repo:'nagacharankumarreddy/every-road-so-far',br:'main'},GHP={};
+const ghTok=()=>{try{return localStorage.getItem('ghtok')||''}catch(e){return ''}};
+async function ghApi(path,opt){const r=await fetch('https://api.github.com/repos/'+GH.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{...opt,headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json'}});if(!r.ok&&!(opt&&opt.ok404&&r.status===404)){const e=new Error('gh');e.status=r.status;throw e}return r.status===404?null:r.json()}
+const b64blob=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
+const b64txt=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+async function ghPut(path,content,msg){const old=await ghApi(path+'?ref='+GH.br,{ok404:true}).catch(e=>{if(e.status===404)return null;throw e});const body={message:msg,content,branch:GH.br};if(old&&old.sha)body.sha=old.sha;return ghApi(path,{method:'PUT',body:JSON.stringify(body)})}
+async function ghPublish(){if(!ghTok()){status('Add your GitHub key at the top first.');$('ghTok').focus();return}if(!dirty){status('Nothing new to publish.');return}
+  $('publish').disabled=true;try{
+    const used=new Set(T.stops.flatMap(x=>x.photos||[]));const todo=Object.keys(GHP).filter(k=>used.has(k));
+    for(const [n,k] of todo.entries()){status('Uploading photo '+(n+1)+' of '+todo.length+'…');await ghPut(k,await b64blob(GHP[k].b),'Add photo '+k.slice(5));delete GHP[k]}
+    status('Saving trips…');const txt=JSON.stringify(T,null,2)+'\n';
+    await ghPut('trips.json',b64txt(txt),'Update trips from the site');await ghPut('src/data.json',b64txt(txt),'Update trips from the site');
+    dirty=false;status('Published to GitHub. Your site shows it in about a minute.')}
+  catch(e){status(e.status===401?'GitHub did not accept the key. Check it and save it again.':e.status===403||e.status===404?'The key cannot write to every-road-so-far. Give it Contents: Read and write on that repo.':e.status===409||e.status===422?'GitHub was busy with another change. Press Publish again.':'Could not reach GitHub. Check your connection and try again.')}
+  $('publish').disabled=false}
+if(GH.on){if(/(^|[#&])edit\b/.test(location.hash)||ghTok()){$('editBtn').hidden=false}$('ghBox').hidden=false;$('ghTok').value=ghTok()?'••••••••':'';
+  $('ghSave').onclick=()=>{const v=$('ghTok').value.trim();if(!v||v.startsWith('••')){$('ghMsg').textContent='Paste a key first.';return}try{localStorage.setItem('ghtok',v)}catch(e){}$('ghTok').value='••••••••';$('ghMsg').textContent='Key saved in this browser.'}}
 $('editBtn').onclick=()=>{$('drawer').hidden=false;listRender();loadForm(null)};
 $('dClose').onclick=()=>{$('drawer').hidden=true;if(dirty)status('')};
 const R='<'+'/script';
@@ -974,7 +1031,7 @@ function docHTML(){
   const main=raw.replace('%%'+'DATA%%',()=>data).replace('%%'+'GEO%%',()=>$('geo').textContent).replace('%%'+'TOWNS%%',()=>$('towns').textContent).replace('%%'+'BGM%%',()=>$('bgm').textContent).replace('%%'+'HUNTER%%',()=>$('hunter').textContent).replace('%%'+'ENGINE%%',()=>$('engsnd').textContent).replace('%%'+'TRAIN%%',()=>$('trainsnd').textContent).replace('%%'+'SRC%%',()=>'<script type="text/plain" id="src">'+raw.split(R).join('<\\/script')+R+'>');
   return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'+main+'</body></html>';
 }
-$('publish').onclick=async()=>{if(!art){status('Publishing is not available in this view.');return}if(!dirty){status('Nothing new to publish.');return}status('Publishing…');$('publish').disabled=true;
+$('publish').onclick=async()=>{if(GH.on){ghPublish();return}if(!art){status('Publishing is not available in this view.');return}if(!dirty){status('Nothing new to publish.');return}status('Publishing…');$('publish').disabled=true;
   try{await art.publish(docHTML());status('Published. Reloading…')}catch(e){const c=e&&e.code;status(c==='conflict'?'A newer version was saved elsewhere. Reloading to it.':c==='not_writer'||c==='not_granted'?'This view is read-only.':c==='too_large'?'Too much data to save in one page. Remove a few stops.':'Could not publish. Try again in a moment.');$('publish').disabled=false}};
 (async()=>{try{const cl=window.claude;if(!cl||!cl.use)return;const [u,a,as]=await Promise.all([cl.use('user').catch(()=>null),cl.use('artifact').catch(()=>null),cl.use('assets').catch(()=>null)]);art=a;assets=as;const can=u?await u.canEdit():false;if(can&&art)$('editBtn').hidden=false}catch(e){}})();
 layout();setup();if(PEND){const g=tripsOf().find(x=>tslug(x.name)===PEND);if(g)setTimeout(()=>goStop(g.start),400)}{const ph=$('ph');if(ph&&renderer){requestAnimationFrame(()=>{ph.classList.add('gone');setTimeout(()=>ph.remove(),700)})}}if($('trips').dataset.src){fetch($('trips').dataset.src,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.stops)){T=j;setup()}}).catch(()=>{})}let m0=null;try{m0=localStorage.getItem('rmode')}catch(e){}setMode(m0||T.rider||'side');target=cur=scrollY/(VH*SPAN);render(true);

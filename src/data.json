@@ -1002,6 +1002,527 @@
      "auto": 1
     }
    ]
+  },
+  {
+   "id": "g1",
+   "trip": "Goa · Oct 2023",
+   "place": "Calangute",
+   "state": "Goa",
+   "lat": 15.5391,
+   "lng": 73.7638,
+   "from": "2023-10-04",
+   "to": "2023-10-07",
+   "kind": "beach",
+   "note": "Train down the Western Ghats past Dudhsagar falls, then the hotel pool and Baga beach at night.",
+   "photos": [],
+   "arrive": "train",
+   "time": "21:45"
+  },
+  {
+   "id": "g2",
+   "trip": "Goa · Oct 2023",
+   "place": "Nerul & Fort Aguada",
+   "state": "Goa",
+   "lat": 15.5174,
+   "lng": 73.7652,
+   "from": "2023-10-05",
+   "to": "2023-10-05",
+   "kind": "beach",
+   "note": "Coco beach at Nerul and the boat ride at Sinquerim below Fort Aguada.",
+   "photos": [],
+   "time": "11:59"
+  },
+  {
+   "id": "g3",
+   "trip": "Goa · Oct 2023",
+   "place": "Colva & Majorda",
+   "state": "Goa",
+   "lat": 15.2822,
+   "lng": 73.9125,
+   "from": "2023-10-06",
+   "to": "2023-10-06",
+   "kind": "beach",
+   "note": "Down to South Goa: Colva beach, then Majorda and Utorda.",
+   "photos": [],
+   "time": "12:11"
+  },
+  {
+   "id": "g4",
+   "trip": "Goa · Oct 2023",
+   "place": "Agonda beach",
+   "state": "Goa",
+   "lat": 15.0466,
+   "lng": 73.9865,
+   "from": "2023-10-06",
+   "to": "2023-10-08",
+   "kind": "beach",
+   "note": "Sunset at Agonda and Canacona, parasailing before the train home.",
+   "photos": [],
+   "time": "18:39"
+  },
+  {
+   "id": "dd1",
+   "trip": "Dandeli · Dec 2023",
+   "place": "Dandeli",
+   "state": "Karnataka",
+   "lat": 15.25,
+   "lng": 74.62,
+   "from": "2023-12-21",
+   "to": "2023-12-22",
+   "kind": "falls",
+   "note": "Train to Dandeli, a jungle resort pool at night, a midnight birthday cake, archery and rafting on the Kali river.",
+   "photos": [],
+   "arrive": "train"
+  },
+  {
+   "id": "kd1",
+   "trip": "Kodaikanal · Mar 2024",
+   "place": "Mahanandi",
+   "state": "Andhra Pradesh",
+   "lat": 15.4706,
+   "lng": 78.6255,
+   "from": "2024-03-25",
+   "to": "2024-03-25",
+   "kind": "temple",
+   "note": "By car from Hyderabad through Kurnool to the Mahanandi temple.",
+   "photos": [],
+   "time": "15:40",
+   "via": [
+    {
+     "place": "Kurnool",
+     "lat": 15.8769,
+     "lng": 78.1353
+    }
+   ]
+  },
+  {
+   "id": "kd2",
+   "trip": "Kodaikanal · Mar 2024",
+   "place": "Ahobilam",
+   "state": "Andhra Pradesh",
+   "lat": 15.1246,
+   "lng": 78.7363,
+   "from": "2024-03-25",
+   "to": "2024-03-26",
+   "kind": "temple",
+   "note": "The Ahobilam temple festival at night.",
+   "photos": [],
+   "time": "19:54"
+  },
+  {
+   "id": "kd3",
+   "trip": "Kodaikanal · Mar 2024",
+   "place": "Kodaikanal",
+   "state": "Tamil Nadu",
+   "lat": 10.2337,
+   "lng": 77.4998,
+   "from": "2024-03-27",
+   "to": "2024-03-29",
+   "kind": "hills",
+   "note": "The ghat road up at night, the lake, Guna caves at Pillar Rocks, forest trails and pedal boating, then down the Palani ghat.",
+   "photos": [],
+   "time": "21:06",
+   "weather": "mist",
+   "via": [
+    {
+     "place": "Rayachoti",
+     "lat": 14.087,
+     "lng": 78.7569
+    },
+    {
+     "place": "Yercaud",
+     "lat": 11.7947,
+     "lng": 78.2011
+    }
+   ],
+   "viaOut": [
+    {
+     "place": "Kurnool district",
+     "lat": 15.1856,
+     "lng": 78.2613
+    }
+   ]
+  },
+  {
+   "id": "ke1",
+   "trip": "Kerala · May 2024",
+   "place": "Munnar",
+   "state": "Kerala",
+   "lat": 10.0018,
+   "lng": 76.9568,
+   "from": "2024-05-30",
+   "to": "2024-06-01",
+   "kind": "hills",
+   "note": "Train from Hyderabad past Palakkad in the monsoon, then a tempo traveller up past Cheeyappara falls to a resort near Munnar.",
+   "photos": [],
+   "arrive": "train",
+   "time": "21:57",
+   "weather": "mist"
+  },
+  {
+   "id": "ke2",
+   "trip": "Kerala · May 2024",
+   "place": "Munnar tea gardens",
+   "state": "Kerala",
+   "lat": 10.1059,
+   "lng": 77.1243,
+   "from": "2024-05-31",
+   "to": "2024-05-31",
+   "kind": "hills",
+   "note": "Pallivasal tea estates, Echo Point on the Kundala road and Mattupetty dam.",
+   "photos": [],
+   "time": "09:19",
+   "weather": "mist"
+  },
+  {
+   "id": "ke3",
+   "trip": "Kerala · May 2024",
+   "place": "Alappuzha backwaters",
+   "state": "Kerala",
+   "lat": 9.46,
+   "lng": 76.3631,
+   "from": "2024-06-01",
+   "to": "2024-06-02",
+   "kind": "backwater",
+   "note": "Down the Adimali road to the old pier at Alappuzha beach, then a night on a houseboat through Punnamada and Kuttanad.",
+   "photos": [],
+   "time": "13:55",
+   "via": [
+    {
+     "place": "Neriamangalam",
+     "lat": 10.0592,
+     "lng": 76.7759
+    }
+   ]
+  },
+  {
+   "id": "cd0",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Delhi",
+   "state": "Delhi",
+   "lat": 28.61,
+   "lng": 77.21,
+   "from": "2026-05-07",
+   "to": "2026-05-07",
+   "kind": "city",
+   "note": "Flew into Delhi and headed north for Haridwar.",
+   "photos": [],
+   "arrive": "flight"
+  },
+  {
+   "id": "cd1",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Haridwar",
+   "state": "Uttarakhand",
+   "lat": 29.958,
+   "lng": 78.1754,
+   "from": "2026-05-07",
+   "to": "2026-05-07",
+   "kind": "temple",
+   "note": "The Shiva statue and the Ganga aarti at Har Ki Pauri.",
+   "photos": [],
+   "time": "16:46",
+   "via": [
+    {
+     "place": "",
+     "lat": 29.1525,
+     "lng": 77.7145
+    }
+   ]
+  },
+  {
+   "id": "cd2",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Yamunotri",
+   "state": "Uttarakhand",
+   "lat": 30.9998,
+   "lng": 78.463,
+   "from": "2026-05-08",
+   "to": "2026-05-09",
+   "kind": "temple",
+   "note": "Over the Mussoorie hills into the Yamuna valley, then the trek from Janki Chatti to the temple and the Tapt Kund hot spring.",
+   "photos": [],
+   "time": "09:36",
+   "weather": "mist",
+   "via": [
+    {
+     "place": "Mussoorie",
+     "lat": 30.4212,
+     "lng": 78.0745
+    },
+    {
+     "place": "Yamuna valley",
+     "lat": 30.6777,
+     "lng": 78.0684
+    },
+    {
+     "place": "Janki Chatti",
+     "lat": 30.9787,
+     "lng": 78.4401
+    }
+   ]
+  },
+  {
+   "id": "cd3",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Uttarkashi",
+   "state": "Uttarakhand",
+   "lat": 30.7341,
+   "lng": 78.402,
+   "from": "2026-05-10",
+   "to": "2026-05-10",
+   "kind": "temple",
+   "note": "Barkot valley, hill temples and the Silkyara tunnel, then Kashi Vishwanath temple and the Bhagirathi at night.",
+   "photos": [],
+   "time": "18:06",
+   "via": [
+    {
+     "place": "Barkot",
+     "lat": 30.7679,
+     "lng": 78.2728
+    },
+    {
+     "place": "Silkyara tunnel",
+     "lat": 30.7366,
+     "lng": 78.4099
+    }
+   ]
+  },
+  {
+   "id": "cd4",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Gangotri",
+   "state": "Uttarakhand",
+   "lat": 30.9961,
+   "lng": 78.9353,
+   "from": "2026-05-11",
+   "to": "2026-05-11",
+   "kind": "temple",
+   "note": "Clouds over Harsil at dawn, Gangotri temple and ghat, the deodar forest at Bhairon Ghati and Lanka bridge.",
+   "photos": [],
+   "time": "08:11",
+   "weather": "mist",
+   "via": [
+    {
+     "place": "Harsil",
+     "lat": 30.9748,
+     "lng": 78.6958
+    }
+   ],
+   "viaOut": [
+    {
+     "place": "Gangnani",
+     "lat": 30.9026,
+     "lng": 78.6798
+    },
+    {
+     "place": "Bhatwari",
+     "lat": 30.7404,
+     "lng": 78.5254
+    }
+   ]
+  },
+  {
+   "id": "cd5",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Tehri lake",
+   "state": "Uttarakhand",
+   "lat": 30.3787,
+   "lng": 78.4924,
+   "from": "2026-05-12",
+   "to": "2026-05-12",
+   "kind": "backwater",
+   "note": "Sunrise on the Bhagirathi at Uttarkashi, then the road down to Tehri lake and dam.",
+   "photos": [],
+   "time": "12:58",
+   "via": [
+    {
+     "place": "Uttarkashi",
+     "lat": 30.739,
+     "lng": 78.368
+    },
+    {
+     "place": "New Tehri",
+     "lat": 30.3642,
+     "lng": 78.4037
+    }
+   ]
+  },
+  {
+   "id": "cd6",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Rudraprayag",
+   "state": "Uttarakhand",
+   "lat": 30.2886,
+   "lng": 78.9768,
+   "from": "2026-05-12",
+   "to": "2026-05-12",
+   "kind": "temple",
+   "note": "Dhari Devi temple, then the Alaknanda and Mandakini sangam.",
+   "photos": [],
+   "time": "17:47",
+   "via": [
+    {
+     "place": "Dhari Devi",
+     "lat": 30.2552,
+     "lng": 78.8787
+    }
+   ]
+  },
+  {
+   "id": "cd7",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Kedarnath",
+   "state": "Uttarakhand",
+   "lat": 30.735,
+   "lng": 79.067,
+   "from": "2026-05-13",
+   "to": "2026-05-14",
+   "kind": "temple",
+   "note": "Up the Mandakini valley to Gaurikund, the trek past Bhimbali and Lincholi in fog, and the temple at evening, night and morning.",
+   "photos": [],
+   "time": "14:29",
+   "weather": "mist",
+   "via": [
+    {
+     "place": "Agastyamuni",
+     "lat": 30.3937,
+     "lng": 79.0301
+    },
+    {
+     "place": "Gaurikund",
+     "lat": 30.6568,
+     "lng": 79.0303
+    }
+   ],
+   "viaOut": [
+    {
+     "place": "Gaurikund",
+     "lat": 30.6414,
+     "lng": 78.977
+    },
+    {
+     "place": "Rudraprayag",
+     "lat": 30.2882,
+     "lng": 78.9765
+    }
+   ]
+  },
+  {
+   "id": "cd8",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Badrinath",
+   "state": "Uttarakhand",
+   "lat": 30.7448,
+   "lng": 79.4924,
+   "from": "2026-05-15",
+   "to": "2026-05-16",
+   "kind": "temple",
+   "note": "Karnaprayag, Nandprayag and Chamoli to Joshimath, then Badrinath before dawn.",
+   "photos": [],
+   "time": "04:52",
+   "via": [
+    {
+     "place": "Karnaprayag",
+     "lat": 30.2647,
+     "lng": 79.2122
+    },
+    {
+     "place": "Chamoli",
+     "lat": 30.4525,
+     "lng": 79.4287
+    },
+    {
+     "place": "Joshimath",
+     "lat": 30.5483,
+     "lng": 79.4507
+    }
+   ]
+  },
+  {
+   "id": "cd9",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Mana village",
+   "state": "Uttarakhand",
+   "lat": 30.7732,
+   "lng": 79.4951,
+   "from": "2026-05-16",
+   "to": "2026-05-16",
+   "kind": "hills",
+   "note": "Bhim Pul over the Saraswati, the Pandava statues and Vyas Gufa.",
+   "photos": [],
+   "time": "11:42"
+  },
+  {
+   "id": "cd10",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Devprayag",
+   "state": "Uttarakhand",
+   "lat": 30.1451,
+   "lng": 78.5962,
+   "from": "2026-05-17",
+   "to": "2026-05-17",
+   "kind": "temple",
+   "note": "Jacaranda trees on the Pipalkoti road and the Bhagirathi and Alaknanda sangam.",
+   "photos": [],
+   "time": "15:21",
+   "via": [
+    {
+     "place": "Vishnuprayag",
+     "lat": 30.5853,
+     "lng": 79.5699
+    },
+    {
+     "place": "Joshimath",
+     "lat": 30.5261,
+     "lng": 79.507
+    },
+    {
+     "place": "Pipalkoti",
+     "lat": 30.4646,
+     "lng": 79.4493
+    },
+    {
+     "place": "Karnaprayag",
+     "lat": 30.2625,
+     "lng": 79.2166
+    }
+   ]
+  },
+  {
+   "id": "cd11",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Shivpuri, Rishikesh",
+   "state": "Uttarakhand",
+   "lat": 30.1325,
+   "lng": 78.3229,
+   "from": "2026-05-17",
+   "to": "2026-05-18",
+   "kind": "backwater",
+   "note": "The Ganga rafting stretch, Rishikesh at night and a riverside camp.",
+   "photos": [],
+   "time": "17:07"
+  },
+  {
+   "id": "cd12",
+   "trip": "Char Dham Yatra · May 2026",
+   "place": "Delhi",
+   "state": "Delhi",
+   "lat": 28.5632,
+   "lng": 77.12,
+   "from": "2026-05-18",
+   "to": "2026-05-18",
+   "kind": "city",
+   "note": "Across the Ganga bridge at Haridwar and on to Delhi airport for the flight home.",
+   "photos": [],
+   "time": "17:24",
+   "via": [
+    {
+     "place": "Haridwar",
+     "lat": 29.9578,
+     "lng": 78.1755
+    }
+   ]
   }
  ]
 }
