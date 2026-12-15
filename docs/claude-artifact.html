@@ -1427,10 +1427,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('plist').hidden=true}});
 /* GitHub publishing: the owner's site on github.io saves photos and trips straight to the repo */
 const GHDEL=new Set();const GH={on:/github\.io$/.test(location.hostname),repo:'nagacharankumarreddy/every-road-so-far',br:'main'},GHP={};
 const ghTok=()=>{try{return localStorage.getItem('ghtok')||''}catch(e){return ''}};
-async function ghApi(path,opt){const r=await fetch('https://api.github.com/repos/'+GH.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{...opt,headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json'}});if(!r.ok&&!(opt&&opt.ok404&&r.status===404)){const e=new Error('gh');e.status=r.status;throw e}return r.status===404?null:r.json()}
+async function ghApi(path,opt){const [pp,qq]=path.split('?');const r=await fetch('https://api.github.com/repos/'+GH.repo+'/contents/'+pp.split('/').map(encodeURIComponent).join('/')+(qq?'?'+qq:''),{cache:'no-store',...opt,headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json'}});if(!r.ok&&!(opt&&opt.ok404&&r.status===404)){const e=new Error('gh');e.status=r.status;throw e}return r.status===404?null:r.json()}
 const b64blob=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
 const b64txt=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
-async function ghPut(path,content,msg){const old=await ghApi(path+'?ref='+GH.br,{ok404:true}).catch(e=>{if(e.status===404)return null;throw e});const body={message:msg,content,branch:GH.br};if(old&&old.sha)body.sha=old.sha;return ghApi(path,{method:'PUT',body:JSON.stringify(body)})}
+async function ghPut(path,content,msg){for(let t=0;;t++){const old=await ghApi(path+'?ref='+GH.br,{ok404:true}).catch(e=>{if(e.status===404)return null;throw e});const body={message:msg,content,branch:GH.br};if(old&&old.sha)body.sha=old.sha;try{return await ghApi(path,{method:'PUT',body:JSON.stringify(body)})}catch(e){if(t<2&&(e.status===409||e.status===422)){await new Promise(r=>setTimeout(r,800));continue}throw e}}}
 async function ghPublish(){if(!ghTok()){status('Add your GitHub key at the top first.');$('ghTok').focus();return}if(!dirty){status('Nothing new to publish.');return}
   $('publish').disabled=true;try{
     const used=new Set(T.stops.flatMap(x=>(x.photos||[]).map(pBase)));const todo=Object.keys(GHP).filter(k=>used.has(k));
@@ -2168,10 +2168,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('plist').hidden=true}});
 /* GitHub publishing: the owner's site on github.io saves photos and trips straight to the repo */
 const GHDEL=new Set();const GH={on:/github\.io$/.test(location.hostname),repo:'nagacharankumarreddy/every-road-so-far',br:'main'},GHP={};
 const ghTok=()=>{try{return localStorage.getItem('ghtok')||''}catch(e){return ''}};
-async function ghApi(path,opt){const r=await fetch('https://api.github.com/repos/'+GH.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{...opt,headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json'}});if(!r.ok&&!(opt&&opt.ok404&&r.status===404)){const e=new Error('gh');e.status=r.status;throw e}return r.status===404?null:r.json()}
+async function ghApi(path,opt){const [pp,qq]=path.split('?');const r=await fetch('https://api.github.com/repos/'+GH.repo+'/contents/'+pp.split('/').map(encodeURIComponent).join('/')+(qq?'?'+qq:''),{cache:'no-store',...opt,headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json'}});if(!r.ok&&!(opt&&opt.ok404&&r.status===404)){const e=new Error('gh');e.status=r.status;throw e}return r.status===404?null:r.json()}
 const b64blob=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
 const b64txt=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
-async function ghPut(path,content,msg){const old=await ghApi(path+'?ref='+GH.br,{ok404:true}).catch(e=>{if(e.status===404)return null;throw e});const body={message:msg,content,branch:GH.br};if(old&&old.sha)body.sha=old.sha;return ghApi(path,{method:'PUT',body:JSON.stringify(body)})}
+async function ghPut(path,content,msg){for(let t=0;;t++){const old=await ghApi(path+'?ref='+GH.br,{ok404:true}).catch(e=>{if(e.status===404)return null;throw e});const body={message:msg,content,branch:GH.br};if(old&&old.sha)body.sha=old.sha;try{return await ghApi(path,{method:'PUT',body:JSON.stringify(body)})}catch(e){if(t<2&&(e.status===409||e.status===422)){await new Promise(r=>setTimeout(r,800));continue}throw e}}}
 async function ghPublish(){if(!ghTok()){status('Add your GitHub key at the top first.');$('ghTok').focus();return}if(!dirty){status('Nothing new to publish.');return}
   $('publish').disabled=true;try{
     const used=new Set(T.stops.flatMap(x=>(x.photos||[]).map(pBase)));const todo=Object.keys(GHP).filter(k=>used.has(k));
