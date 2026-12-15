@@ -335,6 +335,10 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 #phGrid .t .cv{position:absolute;left:6px;bottom:6px;font:600 11px Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;padding:2px 6px;border-radius:5px}
 #phGrid .add{aspect-ratio:1;border-radius:10px;border:2px dashed var(--line);background:none;color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer}
 .pha{display:flex;gap:8px}.pha #phPub{flex:1}#phMsg{text-align:center;margin-top:8px;font-size:12px}
+#keySheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}#keySheet[hidden]{display:none}
+.ks{width:min(360px,100%);background:var(--paper);color:var(--ink);border-radius:16px;padding:18px}.ks b{font:700 18px Inter,sans-serif}.ks p{margin:6px 0 12px;font-size:13px}
+.ks input{width:100%;box-sizing:border-box;height:42px;border-radius:10px;border:1.5px solid var(--line);padding:0 12px;font:14px Inter,sans-serif;background:#fff;color:var(--ink)}
+.ksa{display:flex;gap:8px;margin-top:12px}.ksa #ksOk{flex:1}#ksLock{margin-top:10px;border:0;background:none;color:var(--route);font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 0}
 </style>
 
 <div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · pinch or double-tap to zoom · two-finger tap to zoom out · twist to rotate · two fingers up/down to tilt · Shift+arrows or right-drag on a computer</div>
@@ -346,6 +350,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <article id="card" class="off" aria-live="polite"><button type="button" id="cPhotos" hidden>📷 Photos</button><button type="button" id="cClose" aria-label="Close card">×</button><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div><div id="shotdots"></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><button type="button" id="shareBtn" class="btn ghost" aria-label="Copy link to this trip">Share</button></div></div></article>
 <div id="lbox" hidden><img alt=""><button id="lbClose" aria-label="Close">×</button><button id="lbPrev" aria-label="Previous photo">‹</button><button id="lbNext" aria-label="Next photo">›</button><span id="lbN"></span></div>
 <div id="phSheet" hidden><div class="phs" role="dialog" aria-label="Manage photos"><div class="phh"><div><b id="phT"></b><small id="phN"></small></div><button type="button" id="phX" aria-label="Close">×</button></div><div id="phGrid"></div><div class="pha"><button type="button" class="btn hot" id="phPub">Publish to site</button><button type="button" class="btn ghost" id="phCan">Cancel</button></div><div class="muted" id="phMsg">Live on your site in about a minute</div></div></div>
+<div id="keySheet" hidden><div class="ks" role="dialog" aria-label="Owner key"><b id="ksT">Owner access</b><p class="muted" id="ksP">Paste your GitHub key to manage photos on this device.</p><input id="ksIn" type="password" autocomplete="off" placeholder="GitHub key"><div class="ksa"><button type="button" class="btn hot" id="ksOk">Unlock</button><button type="button" class="btn ghost" id="ksNo">Cancel</button></div><button type="button" id="ksLock" hidden>Lock this device</button></div></div>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
 <div id="track"></div>
 <div id="pickbar" hidden>Tap the map where you were <button id="pickCancel">Cancel</button></div>
@@ -1073,6 +1078,15 @@ $('phPub').onclick=async()=>{const st=PH.st;if(!st)return;const keep=PH.items.fi
   try{await ghPublish()}finally{status=old;$('phPub').disabled=false}
   if(!dirty){PH.items.forEach(x=>delete x.nw);setTimeout(()=>{$('phSheet').hidden=true;const ci=CARDI;setup();showCard(ci)},900)}};
 $('cPhotos').onclick=e=>{e.stopPropagation();phOpen()};
+
+/* secret owner unlock: tap the handle at the top-left 5 times quickly */
+(function(){const br=$('brand');if(!br)return;let n=0,t=0;
+  const open=()=>{const has=!!ghTok();$('ksT').textContent=has?'Owner access is on':'Owner access';$('ksP').textContent=has?'This device can manage photos. Paste a new key to replace it, or lock the device.':'Paste your GitHub key to manage photos on this device.';$('ksIn').value='';$('ksLock').hidden=!has;$('keySheet').hidden=false;setTimeout(()=>$('ksIn').focus(),50)};
+  br.addEventListener('click',e=>{const now=Date.now();n=now-t<600?n+1:1;t=now;if(n>=5&&GH.on){n=0;e.preventDefault();e.stopPropagation();open()}},true);
+  $('ksNo').onclick=()=>{$('keySheet').hidden=true};$('keySheet').onclick=e=>{if(e.target===$('keySheet'))$('keySheet').hidden=true};
+  $('ksOk').onclick=()=>{const v=$('ksIn').value.trim();if(v.length<20){$('ksP').textContent='That does not look like a GitHub key. Paste the full key.';return}try{localStorage.setItem('ghtok',v)}catch(_){}$('keySheet').hidden=true;$('editBtn').hidden=false;if(CARDI>=0)showCard(CARDI);status('Owner access on.')};
+  $('ksLock').onclick=()=>{try{localStorage.removeItem('ghtok')}catch(_){}$('keySheet').hidden=true;$('editBtn').hidden=true;if(CARDI>=0)showCard(CARDI)};
+})();
 $('editBtn').onclick=()=>{$('drawer').hidden=false;listRender();loadForm(null)};
 $('dClose').onclick=()=>{$('drawer').hidden=true;if(dirty)status('')};
 const R='<'+'/script';
