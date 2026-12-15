@@ -337,6 +337,11 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 .ks{width:min(360px,100%);background:var(--paper);color:var(--ink);border-radius:16px;padding:18px}.ks b{font:700 18px Inter,sans-serif}.ks p{margin:6px 0 12px;font-size:13px}
 .ks input{width:100%;box-sizing:border-box;height:42px;border-radius:10px;border:1.5px solid var(--line);padding:0 12px;font:14px Inter,sans-serif;background:#fff;color:var(--ink)}
 .ksa{display:flex;gap:8px;margin-top:12px}.ksa #ksOk{flex:1}#ksLock{margin-top:10px;border:0;background:none;color:var(--route);font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 0}
+.phs{position:relative}.phs.dropping::after{content:'Drop photos to add';position:absolute;inset:8px;border:3px dashed var(--route);border-radius:14px;background:rgba(255,91,31,.1);display:grid;place-items:center;font:700 18px Inter,sans-serif;color:var(--route);pointer-events:none}#phGrid .add small{font-weight:400;font-size:11px}
+#phGrid .t{background:#15211f;border-radius:10px;cursor:crosshair}#phGrid .t img{object-fit:contain!important}
+#phGrid .fr{position:absolute;pointer-events:none;border-radius:4px;box-sizing:border-box}#phGrid .fr.w{border:2px solid var(--route);box-shadow:0 0 0 999px rgba(0,0,0,.35)}#phGrid .fr.p{border:1.5px dashed #fff}
+#phGrid .t{overflow:hidden}#phGrid .t .x{top:5px;right:5px}#phGrid .hd{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:6px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:24px;padding:0;cursor:grab;touch-action:none;z-index:3}
+#phGrid .t .cv{z-index:3}.phleg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:-4px}.phleg i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 </style>
 
 <div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · pinch or double-tap to zoom · two-finger tap to zoom out · twist to rotate · two fingers up/down to tilt · Shift+arrows or right-drag on a computer</div>
@@ -347,7 +352,7 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="wrapStats" hidden></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><button class="btn" id="recBtn" type="button"><i></i> Record video</button><div id="years" role="group" aria-label="Show trips by year"></div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
 <article id="card" class="off" aria-live="polite"><button type="button" id="cPhotos" hidden>📷 Photos</button><button type="button" id="cClose" aria-label="Close card">×</button><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div><div id="shotdots"></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><button type="button" id="shareBtn" class="btn ghost" aria-label="Copy link to this trip">Share</button></div></div></article>
 <div id="lbox" hidden><img alt=""><button id="lbClose" aria-label="Close">×</button><button id="lbPrev" aria-label="Previous photo">‹</button><button id="lbNext" aria-label="Next photo">›</button><span id="lbN"></span></div>
-<div id="phSheet" hidden><div class="phs" role="dialog" aria-label="Manage photos"><div class="phh"><div><b id="phT"></b><small id="phN"></small></div><button type="button" id="phX" aria-label="Close">×</button></div><div id="phGrid"></div><div class="pha"><button type="button" class="btn hot" id="phPub">Publish to site</button><button type="button" class="btn ghost" id="phCan">Cancel</button></div><div class="muted" id="phMsg">Live on your site in about a minute</div></div></div>
+<div id="phSheet" hidden><div class="phs" role="dialog" aria-label="Manage photos"><div class="phh"><div><b id="phT"></b><small id="phN"></small></div><button type="button" id="phX" aria-label="Close">×</button></div><div id="phGrid"></div><div class="phleg"><span><i style="border:2px solid var(--route)"></i>Computer card</span><span><i style="border:1.5px dashed var(--muted)"></i>Phone card</span></div><div class="pha"><button type="button" class="btn hot" id="phPub">Publish to site</button><button type="button" class="btn ghost" id="phCan">Cancel</button></div><div class="muted" id="phMsg">Live on your site in about a minute</div></div></div>
 <div id="keySheet" hidden><div class="ks" role="dialog" aria-label="Owner key"><b id="ksT">Owner access</b><p class="muted" id="ksP">Paste your GitHub key to manage photos on this device.</p><input id="ksIn" type="password" autocomplete="off" placeholder="GitHub key"><div class="ksa"><button type="button" class="btn hot" id="ksOk">Unlock</button><button type="button" class="btn ghost" id="ksNo">Cancel</button></div><button type="button" id="ksLock" hidden>Lock this device</button></div></div>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
 <div id="track"></div>
@@ -820,7 +825,7 @@ let CARDI=-1;function showCard(i){CARDX=-9;CARDI=i;{const b=$('cPhotos');if(b)b.
   const s=stops[i];card.classList.remove('off');
   $('cnum').textContent=(s.trip||'').replace(/\s*·\s*[A-Za-z]{3,9}\.? \d{4}$/,'');$('cdate').textContent=range(s);$('cplace').textContent=s.place;$('cstate').textContent=s.home?'Home base · '+(s.state||''):(s.state||'');$('cnote').textContent=s.note||'';
   const sh_=$('shots');sh_.textContent='';
-  if(s.photos&&s.photos.length){s.photos.forEach(id=>{const im=new Image();im.alt=s.place;im.loading='lazy';im.src=/[\/.]/.test(id)?(/^https:\/\//.test(id)||!/^[a-z]+:/i.test(id)?id:''):'/_blob/'+encodeURIComponent(id);sh_.appendChild(im)})}
+  if(s.photos&&s.photos.length){s.photos.forEach(id0=>{const id=pBase(id0),fo=pFoc(id0);const im=new Image();im.alt=s.place;im.loading='lazy';if(fo)im.style.objectPosition=fo[0]+'% '+fo[1]+'%';im.src=/[\/.]/.test(id)?(/^https:\/\//.test(id)||!/^[a-z]+:/i.test(id)?id:''):'/_blob/'+encodeURIComponent(id);sh_.appendChild(im)})}
   else{const d=document.createElement('div');d.innerHTML=postcard(s.kind,i+3);sh_.appendChild(d.firstChild)}
   sh_.scrollLeft=0;$('shotnav').style.visibility=(s.photos||[]).length>1?'':'hidden';
   $('nextBtn').textContent=i<stops.length-1?'Next →':'Map ↑';$('prevBtn').disabled=i<=0;$('prevBtn').style.opacity=i<=0?.35:1;$('cdate').textContent=range(s);
@@ -1038,7 +1043,7 @@ const b64txt=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.le
 async function ghPut(path,content,msg){const old=await ghApi(path+'?ref='+GH.br,{ok404:true}).catch(e=>{if(e.status===404)return null;throw e});const body={message:msg,content,branch:GH.br};if(old&&old.sha)body.sha=old.sha;return ghApi(path,{method:'PUT',body:JSON.stringify(body)})}
 async function ghPublish(){if(!ghTok()){status('Add your GitHub key at the top first.');$('ghTok').focus();return}if(!dirty){status('Nothing new to publish.');return}
   $('publish').disabled=true;try{
-    const used=new Set(T.stops.flatMap(x=>x.photos||[]));const todo=Object.keys(GHP).filter(k=>used.has(k));
+    const used=new Set(T.stops.flatMap(x=>(x.photos||[]).map(pBase)));const todo=Object.keys(GHP).filter(k=>used.has(k));
     for(const [n,k] of todo.entries()){status('Uploading photo '+(n+1)+' of '+todo.length+'…');await ghPut(k,await b64blob(GHP[k].b),'Add photo '+k.slice(5));delete GHP[k]}
     const dels=[...GHDEL].filter(k=>!used.has(k));for(const [n,k] of dels.entries()){status('Removing photo '+(n+1)+' of '+dels.length+'…');try{const o=await ghApi(k+'?ref='+GH.br,{ok404:true});if(o&&o.sha)await ghApi(k,{method:'DELETE',body:JSON.stringify({message:'Remove photo '+k.slice(5),sha:o.sha,branch:GH.br})})}catch(e){if(e.status!==404)throw e}GHDEL.delete(k)}status('Saving trips…');const txt=JSON.stringify(T,null,2)+'\n';
     await ghPut('trips.json',b64txt(txt),'Update trips from the site');await ghPut('src/data.json',b64txt(txt),'Update trips from the site');
@@ -1055,26 +1060,47 @@ function addPhotosTo(st,btn){const inp=document.createElement('input');inp.type=
   btn.disabled=false;changed('Added '+files.length+' photo'+(files.length>1?'s':'')+' to '+st.place+'. Press Publish changes to save.')};inp.click()}
 
 /* photo manager opened from the stop card (owner only) */
-const PH={st:null,items:[]};
-const phSrc=id=>GHP[id]?GHP[id].u:/[\/.]/.test(id)?id:'/_blob/'+encodeURIComponent(id);
+const PH={st:null,items:[]};const pBase=id=>String(id).split('#')[0],pFoc=id=>{const m=/#f=(\d+),(\d+)/.exec(id);return m?[+m[1],+m[2]]:null};
+const phSrc=id=>(id=pBase(id),GHP[id]?GHP[id].u:/[\/.]/.test(id)?id:'/_blob/'+encodeURIComponent(id));
 function phCanEdit(){return GH.on&&!!ghTok()}
-function phRender(){const g=$('phGrid');g.textContent='';const live=PH.items.filter(x=>!x.rm);$('phN').textContent=live.length+' photo'+(live.length===1?'':'s')+(PH.items.length>1?' · drag to reorder':'');
-  PH.items.forEach((it,k)=>{const d=document.createElement('div');d.className='t'+(it.rm?' rm':'');const im=new Image();im.src=phSrc(it.id);d.appendChild(im);const x=document.createElement('button');x.className='x';x.type='button';x.textContent=it.rm?'↺':'×';x.setAttribute('aria-label',it.rm?'Keep photo':'Remove photo');x.onclick=e=>{e.stopPropagation();it.rm=!it.rm;phRender()};d.appendChild(x);if(!it.rm&&it===live[0]){const c=document.createElement('span');c.className='cv';c.textContent='Cover';d.appendChild(c)}
+function phRender(){const g=$('phGrid');g.textContent='';const live=PH.items.filter(x=>!x.rm);$('phN').textContent=live.length+' photo'+(live.length===1?'':'s')+(live.length?' · drag a photo to choose what shows':'');
+  PH.items.forEach((it,k)=>{const d=document.createElement('div');d.className='t'+(it.rm?' rm':'');const im=new Image();im.src=phSrc(it.id);d.appendChild(im);
+    const fw=document.createElement('i');fw.className='fr w';const fp=document.createElement('i');fp.className='fr p';d.appendChild(fw);d.appendChild(fp);
+    const place=()=>{const W=d.clientWidth,H=d.clientHeight,iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!W)return;const A=iw/ih,dw=A>=1?W:H*A,dh=A>=1?W/A:H,ox=(W-dw)/2,oy=(H-dh)/2,f=it.f||[50,50];
+      [[fw,16/9],[fp,.62]].forEach(([el,B])=>{let w=dw,h=dh;if(A>B)w=dh*B;else h=dw/B;const x=ox+(dw-w)*f[0]/100,y=oy+(dh-h)*f[1]/100;el.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px'});d._g=[ox,oy,dw,dh]};
+    im.onload=place;if(im.complete)setTimeout(place,0);
+    const x=document.createElement('button');x.className='x';x.type='button';x.textContent=it.rm?'↺':'×';x.setAttribute('aria-label',it.rm?'Keep photo':'Remove photo');x.onclick=e=>{e.stopPropagation();it.rm=!it.rm;phRender()};d.appendChild(x);
+    const hd=document.createElement('button');hd.className='hd';hd.type='button';hd.textContent='⠿';hd.setAttribute('aria-label','Drag to reorder');d.appendChild(hd);
+    if(!it.rm&&it===live[0]){const c=document.createElement('span');c.className='cv';c.textContent='Cover';d.appendChild(c)}
     d.onclick=()=>{if(it.rm){it.rm=false;phRender()}};
-    d.addEventListener('pointerdown',e=>{if(e.target.closest('.x'))return;const from=k;let moved=false;d.setPointerCapture(e.pointerId);d.classList.add('drag');
-      const mv=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);const t=el&&el.closest('#phGrid .t');if(!t)return;const to=[...g.children].indexOf(t);if(to>=0&&to!==PH.items.indexOf(it)&&to<PH.items.length){moved=true;const cur=PH.items.indexOf(it);PH.items.splice(cur,1);PH.items.splice(to,0,it);phRender();const nd=g.children[PH.items.indexOf(it)];if(nd)nd.classList.add('drag')}};
-      const up=()=>{d.removeEventListener('pointermove',mv);[...g.children].forEach(c=>c.classList.remove('drag'));if(moved)phRender()};d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up,{once:true});d.addEventListener('pointercancel',up,{once:true})});
+    d.addEventListener('pointerdown',e=>{if(it.rm||e.target.closest('.x,.hd'))return;e.preventDefault();d.setPointerCapture(e.pointerId);const r=d.getBoundingClientRect();
+      const mv=ev=>{const gg=d._g;if(!gg)return;const px=(ev.clientX-r.left-gg[0])/gg[2],py=(ev.clientY-r.top-gg[1])/gg[3];it.f=[Math.round(Math.max(0,Math.min(1,px))*100),Math.round(Math.max(0,Math.min(1,py))*100)];place()};
+      mv(e);d.addEventListener('pointermove',mv);const up=()=>d.removeEventListener('pointermove',mv);d.addEventListener('pointerup',up,{once:true});d.addEventListener('pointercancel',up,{once:true})});
+    hd.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();hd.setPointerCapture(e.pointerId);d.classList.add('drag');let moved=false;
+      const mv=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);const t=el&&el.closest('#phGrid .t');if(!t||t===d)return;const to=[...g.children].indexOf(t),cur=PH.items.indexOf(it);if(to>=0&&to<PH.items.length&&to!==cur){moved=true;PH.items.splice(cur,1);PH.items.splice(to,0,it);g.insertBefore(d,to>cur?t.nextSibling:t)}};
+      const up=()=>{hd.removeEventListener('pointermove',mv);d.classList.remove('drag');if(moved)phRender()};hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up,{once:true});hd.addEventListener('pointercancel',up,{once:true})});
     g.appendChild(d)});
-  const a=document.createElement('button');a.type='button';a.className='add';a.innerHTML='+<br>Add photos';a.onclick=phAdd;g.appendChild(a)}
-function phOpen(){const st=stops[CARDI];if(!st||st.home)return;const real=T.stops.find(x=>x.id===st.id);if(!real)return;if(PLAY.on)stopPlay();PH.st=real;PH.items=(real.photos||[]).map(id=>({id}));$('phT').textContent='Photos · '+real.place;$('phMsg').textContent='Live on your site in about a minute';phRender();$('phSheet').hidden=false}
-function phAdd(){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.onchange=async()=>{const files=[...inp.files];for(const [n,f] of files.entries()){$('phMsg').textContent='Preparing photo '+(n+1)+' of '+files.length+'…';try{const blob=await shrink(f);const path='pics/'+(tslug(PH.st.place)||'stop')+'-'+Date.now().toString(36)+n+'.jpg';GHP[path]={b:blob,u:URL.createObjectURL(blob)};PH.items.push({id:path,nw:1})}catch(e){$('phMsg').textContent='Could not read '+f.name+'.'}}$('phMsg').textContent='Press Publish to site to save.';phRender()};inp.click()}
+  const a=document.createElement('button');a.type='button';a.className='add';a.innerHTML=phone()?'+<br>Add photos':'+<br>Add photos<br><small>or drop files here</small>';a.onclick=phAdd;g.appendChild(a)}
+function phOpen(){const st=stops[CARDI];if(!st||st.home)return;const real=T.stops.find(x=>x.id===st.id);if(!real)return;if(PLAY.on)stopPlay();PH.st=real;PH.items=(real.photos||[]).map(id=>({id:pBase(id),f:pFoc(id)}));$('phT').textContent='Photos · '+real.place;$('phMsg').textContent='Live on your site in about a minute';phRender();$('phSheet').hidden=false}
+function phAdd(){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.onchange=()=>phAddFiles([...inp.files]);inp.click()}
+async function phAddFiles(files){files=files.filter(f=>/^image\//.test(f.type));if(!files.length){$('phMsg').textContent='Drop photo files (JPG, PNG, HEIC…).';return}{for(const [n,f] of files.entries()){$('phMsg').textContent='Preparing photo '+(n+1)+' of '+files.length+'…';try{const blob=await shrink(f);const path='pics/'+(tslug(PH.st.place)||'stop')+'-'+Date.now().toString(36)+n+'.jpg';GHP[path]={b:blob,u:URL.createObjectURL(blob)};PH.items.push({id:path,nw:1})}catch(e){$('phMsg').textContent='Could not read '+f.name+'.'}}$('phMsg').textContent='Press Publish to site to save.';phRender()}}
 function phClose(){PH.items.filter(x=>x.nw).forEach(x=>{if(GHP[x.id]){URL.revokeObjectURL(GHP[x.id].u);delete GHP[x.id]}});$('phSheet').hidden=true}
 $('phX').onclick=$('phCan').onclick=phClose;$('phSheet').onclick=e=>{if(e.target===$('phSheet'))phClose()};
-$('phPub').onclick=async()=>{const st=PH.st;if(!st)return;const keep=PH.items.filter(x=>!x.rm).map(x=>x.id);PH.items.filter(x=>x.rm).forEach(x=>{if(GHP[x.id]){URL.revokeObjectURL(GHP[x.id].u);delete GHP[x.id]}else if(/^pics\//.test(x.id))GHDEL.add(x.id)});
+$('phPub').onclick=async()=>{const st=PH.st;if(!st)return;const keep=PH.items.filter(x=>!x.rm).map(x=>x.id+(x.f?'#f='+x.f.join(','):''));PH.items.filter(x=>x.rm).forEach(x=>{if(GHP[x.id]){URL.revokeObjectURL(GHP[x.id].u);delete GHP[x.id]}else if(/^pics\//.test(x.id))GHDEL.add(x.id)});
   const same=keep.join('|')===(st.photos||[]).join('|');if(same&&!GHDEL.size){$('phMsg').textContent='Nothing changed.';return}
   st.photos=keep;dirty=true;$('phPub').disabled=true;const old=status;status=m=>{$('phMsg').textContent=m;old(m)};
   try{await ghPublish()}finally{status=old;$('phPub').disabled=false}
   if(!dirty){PH.items.forEach(x=>delete x.nw);setTimeout(()=>{$('phSheet').hidden=true;const ci=CARDI;setup();showCard(ci)},900)}};
+
+/* drag photo files from the computer onto the manager */
+(function(){const box=document.querySelector('#phSheet .phs');let dc=0;
+  const on=e=>{if(!e.dataTransfer||![...e.dataTransfer.types].includes('Files'))return false;e.preventDefault();return true};
+  box.addEventListener('dragenter',e=>{if(on(e)){dc++;box.classList.add('dropping')}});
+  box.addEventListener('dragover',e=>{if(on(e))e.dataTransfer.dropEffect='copy'});
+  box.addEventListener('dragleave',()=>{if(--dc<=0){dc=0;box.classList.remove('dropping')}});
+  box.addEventListener('drop',e=>{if(!on(e))return;dc=0;box.classList.remove('dropping');phAddFiles([...e.dataTransfer.files])});
+  addEventListener('dragover',e=>{if(!$('phSheet').hidden)e.preventDefault()});addEventListener('drop',e=>{if(!$('phSheet').hidden)e.preventDefault()});
+})();
 $('cPhotos').onclick=e=>{e.stopPropagation();phOpen()};
 
 /* secret owner unlock: tap the handle at the top-left 5 times quickly */
