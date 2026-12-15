@@ -311,6 +311,28 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 .pin.done b::before{animation:none;opacity:.25}
 .pin i{top:40px!important}
 @media(prefers-reduced-motion:reduce){.pin b::before{animation:none}}
+#list .acts button.addph{color:var(--ink);background:rgba(255,91,31,.1);border-radius:999px;padding:6px 10px}
+#list li{grid-template-columns:96px minmax(0,1fr) auto}
+#drawer .acts2:has(#publish){position:sticky;bottom:-32px;background:var(--paper);padding:12px 0 14px;margin-bottom:-14px;border-top:1px solid var(--line);z-index:5}
+@media(max-width:420px){#list .acts button{padding:6px 5px;font-size:13px}}
+#list .lth{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#list .lth span{position:relative;width:54px;height:54px}#list .lth img{width:54px;height:54px;object-fit:cover;border-radius:8px;display:block}#list .lth button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:0;background:#15211f;color:#fff;font-size:14px;line-height:22px;cursor:pointer}
+
+#cPhotos{position:absolute;top:6px;right:40px;z-index:3;height:28px;padding:0 10px;border-radius:14px;border:0;background:var(--route);color:#fff;font:600 12px Inter,sans-serif;cursor:pointer}
+#phSheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#phSheet[hidden]{display:none}
+.phs{width:min(520px,100%);max-height:86svh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media(min-width:761px){#phSheet{align-items:center}.phs{border-radius:18px}}
+.phh{display:flex;justify-content:space-between;align-items:center;gap:10px}.phh b{display:block;font:700 18px Inter,sans-serif}.phh small{color:var(--muted);font-size:13px}
+.phh button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:#15211f;font-size:20px;line-height:1;cursor:pointer}
+#phGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+#phGrid .t{position:relative;aspect-ratio:1;border-radius:10px;overflow:visible;touch-action:none;cursor:grab}
+#phGrid .t img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;pointer-events:none}
+#phGrid .t.rm img{opacity:.35}#phGrid .t.rm::after{content:'Removed · tap ↺';position:absolute;inset:0;display:grid;place-items:center;font:600 12px Inter,sans-serif;color:var(--ink)}
+#phGrid .t.drag{outline:3px solid var(--route);z-index:2}
+#phGrid .t .x{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#15211f;color:#fff;font-size:14px;line-height:24px;padding:0;cursor:pointer;z-index:3}
+#phGrid .t .cv{position:absolute;left:6px;bottom:6px;font:600 11px Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;padding:2px 6px;border-radius:5px}
+#phGrid .add{aspect-ratio:1;border-radius:10px;border:2px dashed var(--line);background:none;color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer}
+.pha{display:flex;gap:8px}.pha #phPub{flex:1}#phMsg{text-align:center;margin-top:8px;font-size:12px}
 </style>
 
 <div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · pinch or double-tap to zoom · two-finger tap to zoom out · twist to rotate · two fingers up/down to tilt · Shift+arrows or right-drag on a computer</div>
@@ -319,8 +341,9 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 <button class="btn" id="angBtn" type="button" aria-label="Change bike camera angle"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10a7 7 0 0 1 12-5M17 10a7 7 0 0 1-12 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M15 1.5V5h-3.5M5 18.5V15h3.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span id="angLbl">Behind</span></button><button class="btn" id="spdBtn" type="button" aria-label="Ride speed">1×</button><div id="recPick" hidden><span>Video size</span><button type="button" class="btn" data-f="reel">Reel 9:16</button><button type="button" class="btn" data-f="post">Post 4:5</button><button type="button" class="btn" data-f="yt">YouTube 16:9</button></div><div id="bikeLoad" hidden>Loading the bike…</div><div id="speed" aria-hidden="true"></div><div id="wx" aria-hidden="true"></div><div id="chapter" aria-live="polite"></div><div id="tsum" aria-live="polite"><small></small><b></b><div class="tsr"></div></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
 <header id="top"><button type="button" id="homeBtn" aria-label="Back to the start"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5.5 8v8.5h3.5v-5h2v5h3.5V8" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div id="brand"></div></button><div id="tright"><button class="btn" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="currentColor"/><path id="sndWave" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".35"/><path id="sndX" d="M13.5 7.5l4 5M17.5 7.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="btn" id="musBtn" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3.5 12V10a6.5 6.5 0 0 1 13 0v2" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><rect x="2.5" y="11" width="4" height="6" rx="1.6" fill="currentColor"/><rect x="13.5" y="11" width="4" height="6" rx="1.6" fill="currentColor"/><path id="musX" d="M4 4l12 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="btn" id="expBtn" type="button" aria-label="Explore the map"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12.8 7.2 11 11l-3.8 1.8L9 9z" fill="currentColor"/></svg><span id="expTx">Explore</span></button><button class="btn" id="plBtn" type="button" aria-label="All places"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.3" fill="currentColor"/><circle cx="3.5" cy="10" r="1.3" fill="currentColor"/><circle cx="3.5" cy="15" r="1.3" fill="currentColor"/></svg><span class="pltx">All places</span></button><div id="mode" role="group" aria-label="Rider style"><button type="button" data-m="side">Ride</button><button type="button" data-m="top">Drone</button><button type="button" data-m="night">Night</button></div><button class="btn" id="editBtn" hidden>Edit</button></div></header>
 <section id="hero"><h1 id="htitle"></h1><div id="stats"></div><div id="wrapStats" hidden></div><button class="btn hot" id="heroPlay" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Start the ride</button><div id="hint"><span>↓</span> Scroll to ride along, or jump to a trip</div><button class="btn" id="recBtn" type="button"><i></i> Record video</button><div id="years" role="group" aria-label="Show trips by year"></div><div id="tchips"></div><div class="note" id="samplenote" hidden>These are sample trips for the demo. Add your own places, dates and photos with Edit trips.</div></section>
-<article id="card" class="off" aria-live="polite"><button type="button" id="cClose" aria-label="Close card">×</button><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div><div id="shotdots"></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><button type="button" id="shareBtn" class="btn ghost" aria-label="Copy link to this trip">Share</button></div></div></article>
+<article id="card" class="off" aria-live="polite"><button type="button" id="cPhotos" hidden>📷 Photos</button><button type="button" id="cClose" aria-label="Close card">×</button><div id="cwrap"><div id="shots"></div><div id="shotnav"><button id="shPrev" aria-label="Previous photo">‹</button><button id="shNext" aria-label="Next photo">›</button></div><div id="shotdots"></div></div><div id="cbody"><div id="cmeta"><span id="cnum"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" aria-label="Previous stop">←</button><button class="btn" id="nextBtn">Next stop →</button><span class="sp"></span><button type="button" id="shareBtn" class="btn ghost" aria-label="Copy link to this trip">Share</button></div></div></article>
 <div id="lbox" hidden><img alt=""><button id="lbClose" aria-label="Close">×</button><button id="lbPrev" aria-label="Previous photo">‹</button><button id="lbNext" aria-label="Next photo">›</button><span id="lbN"></span></div>
+<div id="phSheet" hidden><div class="phs" role="dialog" aria-label="Manage photos"><div class="phh"><div><b id="phT"></b><small id="phN"></small></div><button type="button" id="phX" aria-label="Close">×</button></div><div id="phGrid"></div><div class="pha"><button type="button" class="btn hot" id="phPub">Publish to site</button><button type="button" class="btn ghost" id="phCan">Cancel</button></div><div class="muted" id="phMsg">Live on your site in about a minute</div></div></div>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div><div class="fill"></div></div></footer>
 <div id="track"></div>
 <div id="pickbar" hidden>Tap the map where you were <button id="pickCancel">Cancel</button></div>
@@ -787,7 +810,7 @@ function render(force,dt){
   return Math.abs(angD(CAM.az,c.az))>.002||(!!bk&&Math.abs(CAM.lean-(CAM.leanT||0))>.002);
 }
 let CARDX=-9;
-function showCard(i){CARDX=-9;
+let CARDI=-1;function showCard(i){CARDX=-9;CARDI=i;{const b=$('cPhotos');if(b)b.hidden=!(typeof phCanEdit==='function'&&phCanEdit()&&stops[i]&&!stops[i].home)}
   const card=$('card');if(i<0||!stops[i]){card.classList.add('off');return}
   const s=stops[i];card.classList.remove('off');
   $('cnum').textContent=(s.trip||'').replace(/\s*·\s*[A-Za-z]{3,9}\.? \d{4}$/,'');$('cdate').textContent=range(s);$('cplace').textContent=s.place;$('cstate').textContent=s.home?'Home base · '+(s.state||''):(s.state||'');$('cnote').textContent=s.note||'';
@@ -894,7 +917,7 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden
 
 /* card: close button, and any touch on the card pauses the ride */
 $('cClose').onclick=e=>{e.stopPropagation();CARDX=lastIdx;$('card').classList.add('off');kick()};
-$('card').addEventListener('pointerdown',e=>{if(e.target.closest('#cClose,#nextBtn,#prevBtn,#shareBtn'))return;if(PLAY.on)stopPlay()});
+$('card').addEventListener('pointerdown',e=>{if(e.target.closest('#cClose,#cPhotos,#nextBtn,#prevBtn,#shareBtn'))return;if(PLAY.on)stopPlay()});
 $('shots').addEventListener('touchstart',()=>{if(PLAY.on)stopPlay()},{passive:true});
 $('playBtn').onclick=()=>PLAY.on?stopPlay():startPlay();$('spdBtn').onclick=()=>{PLAY.spd=(PLAY.spd||1)===1?2:1;$('spdBtn').textContent=PLAY.spd+'×'};$('heroPlay').onclick=startPlay;
 /* the ride only pauses from the Pause button (or when it ends) */
@@ -962,7 +985,7 @@ const ro=new ResizeObserver(()=>layout());ro.observe(document.documentElement);
 
 /* ---------- editor ---------- */
 let art=null,assets=null,dirty=false,editing=null,formPhotos=[];
-const status=m=>{$('status').textContent=m};
+let status=m=>{$('status').textContent=m};
 function listRender(){
   const ul=$('list');ul.textContent='';
   T.stops.slice().sort((a,b)=>pd(a.from)-pd(b.from)).forEach(s=>{const li=document.createElement('li');li.innerHTML='<span class="dt"></span><span class="nm"><span></span><small></small></span><span class="acts"><button type="button">Edit</button><button type="button">Delete</button></span>';li.querySelector('.dt').textContent=range(s).replace(/ \d{4}$/,'')+' '+pd(s.from).getFullYear();li.querySelector('.nm span').textContent=s.place;li.querySelector('.nm small').textContent=(s.state||'')+((s.photos||[]).length?' · '+s.photos.length+' photo'+(s.photos.length>1?'s':''):'');const [eb,db]=li.querySelectorAll('.acts button');eb.onclick=()=>loadForm(s);db.onclick=()=>{T.stops=T.stops.filter(x=>x!==s);changed('Deleted '+s.place+'.')};ul.appendChild(li)});
@@ -1002,7 +1025,7 @@ $('plSearch').addEventListener('input',renderPlaces);
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('plist').hidden=true}});
 
 /* GitHub publishing: the owner's site on github.io saves photos and trips straight to the repo */
-const GH={on:/github\.io$/.test(location.hostname),repo:'nagacharankumarreddy/every-road-so-far',br:'main'},GHP={};
+const GHDEL=new Set();const GH={on:/github\.io$/.test(location.hostname),repo:'nagacharankumarreddy/every-road-so-far',br:'main'},GHP={};
 const ghTok=()=>{try{return localStorage.getItem('ghtok')||''}catch(e){return ''}};
 async function ghApi(path,opt){const r=await fetch('https://api.github.com/repos/'+GH.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{...opt,headers:{Authorization:'Bearer '+ghTok(),Accept:'application/vnd.github+json'}});if(!r.ok&&!(opt&&opt.ok404&&r.status===404)){const e=new Error('gh');e.status=r.status;throw e}return r.status===404?null:r.json()}
 const b64blob=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
@@ -1012,13 +1035,42 @@ async function ghPublish(){if(!ghTok()){status('Add your GitHub key at the top f
   $('publish').disabled=true;try{
     const used=new Set(T.stops.flatMap(x=>x.photos||[]));const todo=Object.keys(GHP).filter(k=>used.has(k));
     for(const [n,k] of todo.entries()){status('Uploading photo '+(n+1)+' of '+todo.length+'…');await ghPut(k,await b64blob(GHP[k].b),'Add photo '+k.slice(5));delete GHP[k]}
-    status('Saving trips…');const txt=JSON.stringify(T,null,2)+'\n';
+    const dels=[...GHDEL].filter(k=>!used.has(k));for(const [n,k] of dels.entries()){status('Removing photo '+(n+1)+' of '+dels.length+'…');try{const o=await ghApi(k+'?ref='+GH.br,{ok404:true});if(o&&o.sha)await ghApi(k,{method:'DELETE',body:JSON.stringify({message:'Remove photo '+k.slice(5),sha:o.sha,branch:GH.br})})}catch(e){if(e.status!==404)throw e}GHDEL.delete(k)}status('Saving trips…');const txt=JSON.stringify(T,null,2)+'\n';
     await ghPut('trips.json',b64txt(txt),'Update trips from the site');await ghPut('src/data.json',b64txt(txt),'Update trips from the site');
     dirty=false;status('Published to GitHub. Your site shows it in about a minute.')}
   catch(e){status(e.status===401?'GitHub did not accept the key. Check it and save it again.':e.status===403||e.status===404?'The key cannot write to every-road-so-far. Give it Contents: Read and write on that repo.':e.status===409||e.status===422?'GitHub was busy with another change. Press Publish again.':'Could not reach GitHub. Check your connection and try again.')}
   $('publish').disabled=false}
 if(GH.on){if(/(^|[#&])edit\b/.test(location.hash)||ghTok()){$('editBtn').hidden=false}$('ghBox').hidden=false;$('ghTok').value=ghTok()?'••••••••':'';
   $('ghSave').onclick=()=>{const v=$('ghTok').value.trim();if(!v||v.startsWith('••')){$('ghMsg').textContent='Paste a key first.';return}try{localStorage.setItem('ghtok',v)}catch(e){}$('ghTok').value='••••••••';$('ghMsg').textContent='Key saved in this browser.'}}
+
+/* add photos straight from the trip list */
+function addPhotosTo(st,btn){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.onchange=async()=>{const files=[...inp.files];if(!files.length)return;if(!GH.on&&!assets){status('Photo uploads are not available in this view.');return}
+  st.photos=st.photos||[];btn.disabled=true;
+  for(const [n,f] of files.entries()){btn.textContent=(n+1)+'/'+files.length+'…';try{const blob=await shrink(f);if(GH.on){const path='pics/'+(tslug(st.place)||'stop')+'-'+Date.now().toString(36)+n+'.jpg';GHP[path]={b:blob,u:URL.createObjectURL(blob)};st.photos.push(path)}else{const r=await assets.upload(blob);st.photos.push(r.id)}}catch(e){status('Could not add '+f.name+'.')}}
+  btn.disabled=false;changed('Added '+files.length+' photo'+(files.length>1?'s':'')+' to '+st.place+'. Press Publish changes to save.')};inp.click()}
+
+/* photo manager opened from the stop card (owner only) */
+const PH={st:null,items:[]};
+const phSrc=id=>GHP[id]?GHP[id].u:/[\/.]/.test(id)?id:'/_blob/'+encodeURIComponent(id);
+function phCanEdit(){return GH.on&&!!ghTok()}
+function phRender(){const g=$('phGrid');g.textContent='';const live=PH.items.filter(x=>!x.rm);$('phN').textContent=live.length+' photo'+(live.length===1?'':'s')+(PH.items.length>1?' · drag to reorder':'');
+  PH.items.forEach((it,k)=>{const d=document.createElement('div');d.className='t'+(it.rm?' rm':'');const im=new Image();im.src=phSrc(it.id);d.appendChild(im);const x=document.createElement('button');x.className='x';x.type='button';x.textContent=it.rm?'↺':'×';x.setAttribute('aria-label',it.rm?'Keep photo':'Remove photo');x.onclick=e=>{e.stopPropagation();it.rm=!it.rm;phRender()};d.appendChild(x);if(!it.rm&&it===live[0]){const c=document.createElement('span');c.className='cv';c.textContent='Cover';d.appendChild(c)}
+    d.onclick=()=>{if(it.rm){it.rm=false;phRender()}};
+    d.addEventListener('pointerdown',e=>{if(e.target.closest('.x'))return;const from=k;let moved=false;d.setPointerCapture(e.pointerId);d.classList.add('drag');
+      const mv=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);const t=el&&el.closest('#phGrid .t');if(!t)return;const to=[...g.children].indexOf(t);if(to>=0&&to!==PH.items.indexOf(it)&&to<PH.items.length){moved=true;const cur=PH.items.indexOf(it);PH.items.splice(cur,1);PH.items.splice(to,0,it);phRender();const nd=g.children[PH.items.indexOf(it)];if(nd)nd.classList.add('drag')}};
+      const up=()=>{d.removeEventListener('pointermove',mv);[...g.children].forEach(c=>c.classList.remove('drag'));if(moved)phRender()};d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up,{once:true});d.addEventListener('pointercancel',up,{once:true})});
+    g.appendChild(d)});
+  const a=document.createElement('button');a.type='button';a.className='add';a.innerHTML='+<br>Add photos';a.onclick=phAdd;g.appendChild(a)}
+function phOpen(){const st=stops[CARDI];if(!st||st.home)return;const real=T.stops.find(x=>x.id===st.id);if(!real)return;if(PLAY.on)stopPlay();PH.st=real;PH.items=(real.photos||[]).map(id=>({id}));$('phT').textContent='Photos · '+real.place;$('phMsg').textContent='Live on your site in about a minute';phRender();$('phSheet').hidden=false}
+function phAdd(){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.onchange=async()=>{const files=[...inp.files];for(const [n,f] of files.entries()){$('phMsg').textContent='Preparing photo '+(n+1)+' of '+files.length+'…';try{const blob=await shrink(f);const path='pics/'+(tslug(PH.st.place)||'stop')+'-'+Date.now().toString(36)+n+'.jpg';GHP[path]={b:blob,u:URL.createObjectURL(blob)};PH.items.push({id:path,nw:1})}catch(e){$('phMsg').textContent='Could not read '+f.name+'.'}}$('phMsg').textContent='Press Publish to site to save.';phRender()};inp.click()}
+function phClose(){PH.items.filter(x=>x.nw).forEach(x=>{if(GHP[x.id]){URL.revokeObjectURL(GHP[x.id].u);delete GHP[x.id]}});$('phSheet').hidden=true}
+$('phX').onclick=$('phCan').onclick=phClose;$('phSheet').onclick=e=>{if(e.target===$('phSheet'))phClose()};
+$('phPub').onclick=async()=>{const st=PH.st;if(!st)return;const keep=PH.items.filter(x=>!x.rm).map(x=>x.id);PH.items.filter(x=>x.rm).forEach(x=>{if(GHP[x.id]){URL.revokeObjectURL(GHP[x.id].u);delete GHP[x.id]}else if(/^pics\//.test(x.id))GHDEL.add(x.id)});
+  const same=keep.join('|')===(st.photos||[]).join('|');if(same&&!GHDEL.size){$('phMsg').textContent='Nothing changed.';return}
+  st.photos=keep;dirty=true;$('phPub').disabled=true;const old=status;status=m=>{$('phMsg').textContent=m;old(m)};
+  try{await ghPublish()}finally{status=old;$('phPub').disabled=false}
+  if(!dirty){PH.items.forEach(x=>delete x.nw);setTimeout(()=>{$('phSheet').hidden=true;const ci=CARDI;setup();showCard(ci)},900)}};
+$('cPhotos').onclick=e=>{e.stopPropagation();phOpen()};
 $('editBtn').onclick=()=>{$('drawer').hidden=false;listRender();loadForm(null)};
 $('dClose').onclick=()=>{$('drawer').hidden=true;if(dirty)status('')};
 const R='<'+'/script';
