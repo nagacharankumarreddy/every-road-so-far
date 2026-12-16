@@ -52,6 +52,12 @@ html,body{margin:0;height:100%;background:var(--bar);font-family:Inter,system-ui
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <script>
+/* load the live trip list (with photos uploaded from the main site), then start the map */
+(function(){const go=()=>{const sc=document.createElement('script');sc.textContent=document.getElementById('main').textContent;document.body.appendChild(sc)};
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),3500);
+  fetch('https://nagacharankumarreddy.github.io/every-road-so-far/trips.json?v='+Date.now(),{cache:'no-store',signal:ctl.signal}).then(r=>r.ok?r.json():null).then(j=>{clearTimeout(to);if(j&&j.stops&&j.stops.length)document.getElementById('trips').textContent=JSON.stringify(j)}).catch(()=>{}).finally(go)})();
+</script>
+<script type="text/plain" id="main">
 const SITE='https://nagacharankumarreddy.github.io/every-road-so-far/';
 const $=id=>document.getElementById(id);
 const T=JSON.parse($('trips').textContent),H=T.home,LAND=JSON.parse($('land').textContent);
@@ -128,8 +134,8 @@ function addBike(){if(map.getLayer('bike'))return;
       const L=new THREE.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);
       L.load(SITE+'hunter.glb',g=>{const o=g.scene;o.traverse(n=>{if(n.isMesh&&n.geometry&&!n.geometry.attributes.normal)n.geometry.computeVertexNormals()});const bb=new THREE.Box3().setFromObject(o),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());o.position.set(-c.x,-bb.min.y,-c.z);const w=new THREE.Group();w.add(o);w.scale.setScalar(2/Math.max(sz.x,sz.z));this.wrap=new THREE.Group();this.wrap.add(w);this.scene.add(this.wrap);BIKE.obj=this.wrap;m.triggerRepaint()},undefined,()=>{const g=new THREE.Mesh(new THREE.ConeGeometry(.5,2,12),new THREE.MeshStandardMaterial({color:0xff5b1f}));g.rotation.x=Math.PI/2;this.wrap=new THREE.Group();this.wrap.add(g);this.scene.add(this.wrap);BIKE.obj=this.wrap});
       this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});this.renderer.autoClear=false},
-    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const el=TERR&&map.queryTerrainElevation?(map.queryTerrainElevation(BIKE.pos)||0):0,mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,el),s=mc.meterInMercatorCoordinateUnits()*Math.max(25,Math.pow(2,22-map.getZoom())*.38);
-      const M=new THREE.Matrix4().makeTranslation(mc.x,mc.y,mc.z).scale(new THREE.Vector3(s,-s,s)).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)).multiply(new THREE.Matrix4().makeRotationY(-BIKE.head+Math.PI/2));
+    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const el=TERR&&map.queryTerrainElevation?(map.queryTerrainElevation(BIKE.pos)||0):0,mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,el),s=mc.meterInMercatorCoordinateUnits()*(156543.03*Math.cos(BIKE.pos[1]*toR)/Math.pow(2,map.getZoom()))*34;
+      const M=new THREE.Matrix4().makeTranslation(mc.x,mc.y,mc.z).scale(new THREE.Vector3(s,-s,s)).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)).multiply(new THREE.Matrix4().makeRotationY(-BIKE.head));
       this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(M);this.renderer.resetState();this.renderer.render(this.scene,this.camera);map.triggerRepaint()}};
   map.addLayer(layer)}
 
@@ -176,5 +182,12 @@ function tick(now){if(!PLAY.on)return;const dt=Math.min(.1,(now-PLAY.last)/1000)
   map.jumpTo({center:p,bearing:PLAY.bear/toR,pitch:air?35:62,zoom:map.getZoom()+(z-map.getZoom())*Math.min(1,dt*2)});
   setTL(PLAY.ti);$('when').firstChild.textContent=MON[t.start.getMonth()]+' '+t.start.getFullYear();$('when').lastChild.textContent=l.to>=0?'to '+t.stops[l.to].place:'heading home';
   if((now|0)%3===0)doneTrail();map.triggerRepaint();requestAnimationFrame(tick)}
-map.on('dragstart',()=>{if(PLAY.on)stopPlay()});
+/* Google-Maps-style gestures: all MapLibre handlers on, plus two-finger tap to zoom out; any touch on the map pauses the ride */
+['dragPan','scrollZoom','boxZoom','dragRotate','keyboard','doubleClickZoom','touchZoomRotate','touchPitch'].forEach(h=>{try{map[h].enable()}catch(e){}});
+try{map.touchZoomRotate.enableRotation()}catch(e){}
+['dragstart','rotatestart','pitchstart','wheel','touchstart','boxzoomstart'].forEach(ev=>map.on(ev,e=>{if(PLAY.on&&e&&e.originalEvent)stopPlay()}));
+(function(){const c=map.getCanvasContainer();let t0=0,n=0,mv=0,mid=null;
+  c.addEventListener('touchstart',e=>{if(e.touches.length===2){t0=performance.now();mv=0;const [a,b]=e.touches;mid=[(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]}},{passive:true});
+  c.addEventListener('touchmove',e=>{if(e.touches.length===2&&mid){const [a,b]=e.touches;mv+=Math.hypot((a.clientX+b.clientX)/2-mid[0],(a.clientY+b.clientY)/2-mid[1]);mid=[(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]}},{passive:true});
+  c.addEventListener('touchend',e=>{if(mid&&e.touches.length<2){if(performance.now()-t0<250&&mv<12){const r=c.getBoundingClientRect();map.easeTo({zoom:map.getZoom()-1,around:map.unproject([mid[0]-r.left,mid[1]-r.top]),duration:300})}mid=null}},{passive:true});})();
 </script>
