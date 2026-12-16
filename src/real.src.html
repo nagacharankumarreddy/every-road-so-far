@@ -18,7 +18,7 @@ html,body{margin:0;height:100%;background:var(--bar);font-family:Inter,system-ui
 #tl .d.on{background:var(--route);border-color:#fff}
 #tl .tn{position:absolute;top:30px;font:600 11px Inter,sans-serif;color:#cfe3e0;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
 #tl .yr{position:absolute;top:-12px;font:700 10px Inter,sans-serif;color:var(--gold);transform:translateX(-50%)}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 0 10px var(--pc);position:relative;cursor:pointer}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 0 10px var(--pc);cursor:pointer}.maplibregl-marker.dot{position:absolute}
 .dot::before{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0%,transparent 68%);opacity:.5;animation:pz 2.6s ease-out infinite;pointer-events:none}
 .dot.home{--pc:#ffc53d;border-color:var(--ink);width:14px;height:14px}
 @keyframes pz{0%{transform:scale(.35);opacity:.75}100%{transform:scale(1.5);opacity:0}}
@@ -32,14 +32,20 @@ html,body{margin:0;height:100%;background:var(--bar);font-family:Inter,system-ui
 #cnav{display:flex;gap:8px}#cnav .btn{padding:7px 12px;font-size:13px}
 #cClose{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:17px;cursor:pointer;z-index:2}
 @media(max-width:760px){#card{left:10px;right:10px;width:auto;top:auto;bottom:74px}#shots{aspect-ratio:21/9}#tools .lbl{display:none}}
-#note{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:6;background:rgba(0,0,0,.7);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;display:none}
+#note{position:fixed;left:50%;transform:translateX(-50%);bottom:122px;z-index:6;background:rgba(0,0,0,.7);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;display:none}
 .maplibregl-ctrl-attrib{font-size:10px}
+#themes{position:fixed;left:12px;bottom:76px;z-index:6;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 80px)}
+#themes button{border:0;border-radius:999px;padding:7px 12px;font:700 12px Inter,system-ui,sans-serif;background:rgba(11,37,48,.85);color:#e6f0ee;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#themes button.on{background:var(--route);color:#fff}
+@media(max-width:760px){#themes{bottom:auto;top:62px;left:10px;flex-wrap:nowrap;overflow-x:auto;max-width:calc(100vw - 20px);scrollbar-width:none}#themes button{flex:none}}
+
 </style>
 <div id="map"></div>
 <header id="top"><div id="brand">charan_chapters<small>Real map preview</small></div><div id="tools"><button class="btn ghost" id="allBtn" type="button">All trips</button><button class="btn hot" id="playBtn" type="button">▶ <span class="lbl">Ride</span></button></div></header>
 <article id="card" class="off" aria-live="polite"><button id="cClose" type="button" aria-label="Close card">×</button><div id="shots"></div><div id="cbody"><div id="cmeta"><span id="ctrip"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" type="button">←</button><button class="btn hot" id="nextBtn" type="button">Next →</button></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div></div></footer>
 <div id="note"></div>
+<div id="themes" role="group" aria-label="Map style"><button data-s="liberty" class="on">Streets</button><button data-s="bright">Bright</button><button data-s="positron">Light</button><button data-s="dark">Dark</button><button data-s="fiord">Blue</button><button data-s="sat">Satellite</button><button id="terrBtn" type="button">⛰ 3D terrain</button></div>
 <script type="application/json" id="trips">%%DATA%%</script><script type="application/json" id="land">%%LAND%%</script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -79,10 +85,10 @@ const TRIPS=tripNames.map(tr=>{const st=order.filter(s=>s.trip===tr);const mode=
 const STYLE='https://tiles.openfreemap.org/styles/liberty';
 const map=new maplibregl.Map({container:'map',style:STYLE,center:[79,21.5],zoom:4,pitch:0,attributionControl:{compact:true},maxPitch:75});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
-let styleOk=false;setTimeout(()=>{if(!styleOk){styleOk=true;note('Map tiles could not load here. The routes still work.',6000);map.setStyle({version:8,sources:{land:{type:'geojson',data:LAND}},layers:[{id:'bg',type:'background',paint:{'background-color':'#123f4a'}},{id:'land',type:'fill',source:'land',paint:{'fill-color':['case',['==',['get','in'],1],'#f6e3b4','#c9bb97']}},{id:'landline',type:'line',source:'land',paint:{'line-color':'#8a7a55','line-width':1}}]})}},8000);
+let styleOk=false;setTimeout(()=>{if(!styleOk&&THEME==='liberty'){styleOk=true;note('Map tiles could not load here. The routes still work.',6000);map.setStyle({version:8,sources:{land:{type:'geojson',data:LAND}},layers:[{id:'bg',type:'background',paint:{'background-color':'#123f4a'}},{id:'land',type:'fill',source:'land',paint:{'fill-color':['case',['==',['get','in'],1],'#f6e3b4','#c9bb97']}},{id:'landline',type:'line',source:'land',paint:{'line-color':'#8a7a55','line-width':1}}]})}},8000);
 function note(t,ms){const n=$('note');n.textContent=t;n.style.display='block';clearTimeout(note.t);note.t=setTimeout(()=>n.style.display='none',ms||3000)}
 function warm(){try{const L=map.getStyle().layers;L.forEach(l=>{try{if(l.type==='background')map.setPaintProperty(l.id,'background-color','#f6ead0');if(/^water$|water$/.test(l.id)&&l.type==='fill')map.setPaintProperty(l.id,'fill-color','#123f4a')}catch(e){}})}catch(e){}}
-map.on('style.load',()=>{styleOk=true;warm();addRoutes();addBike()});
+map.on('style.load',()=>{styleOk=true;if(THEME==='liberty')warm();addRoutes();addBike()});
 
 function addRoutes(){if(map.getSource('routes'))return;
   const road=[],jump=[];TRIPS.forEach(t=>t.legs.forEach(l=>(l.mode==='road'?road:jump).push({type:'Feature',properties:{c:t.col,t:t.name},geometry:{type:'LineString',coordinates:l.pts}})));
@@ -101,6 +107,18 @@ function addDots(){const hm=document.createElement('div');hm.className='dot home
     MK.push(new maplibregl.Marker({element:e}).setLngLat([+s.lng,+s.lat]).addTo(map))}))}
 addDots();
 
+
+/* ---------- map styles and 3D terrain ---------- */
+const OFM=n=>'https://tiles.openfreemap.org/styles/'+n;
+const SAT={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},lbl:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19}},layers:[{id:'sat',type:'raster',source:'sat'},{id:'lbl',type:'raster',source:'lbl'}]};
+let THEME='liberty',TERR=false;
+function setTheme(n){THEME=n;styleOk=false;document.querySelectorAll('#themes [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===n));map.setStyle(n==='sat'?SAT:OFM(n),{diff:false})}
+document.querySelectorAll('#themes [data-s]').forEach(b=>b.onclick=()=>setTheme(b.dataset.s));
+function applyTerrain(){try{if(!map.getSource('dem'))map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'Terrain: Mapzen, AWS'});
+  if(TERR){if(!map.getLayer('hills'))map.addLayer({id:'hills',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.45,'hillshade-shadow-color':'#3b3527'}},map.getLayer('route-glow')?'route-glow':undefined);map.setTerrain({source:'dem',exaggeration:1.4})}
+  else{map.setTerrain(null);if(map.getLayer('hills'))map.removeLayer('hills')}}catch(e){}}
+$('terrBtn').onclick=()=>{TERR=!TERR;$('terrBtn').classList.toggle('on',TERR);applyTerrain();if(TERR&&map.getPitch()<40)map.easeTo({pitch:60,duration:900})};
+map.on('style.load',()=>{if(THEME!=='liberty'&&THEME!=='sat'){}applyTerrain()});
 /* ---------- 3D bike (three.js custom layer) ---------- */
 const BIKE={pos:HP,head:0,vis:false,obj:null};
 function addBike(){if(map.getLayer('bike'))return;
@@ -110,7 +128,7 @@ function addBike(){if(map.getLayer('bike'))return;
       const L=new THREE.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);
       L.load(SITE+'hunter.glb',g=>{const o=g.scene;o.traverse(n=>{if(n.isMesh&&n.geometry&&!n.geometry.attributes.normal)n.geometry.computeVertexNormals()});const bb=new THREE.Box3().setFromObject(o),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());o.position.set(-c.x,-bb.min.y,-c.z);const w=new THREE.Group();w.add(o);w.scale.setScalar(2/Math.max(sz.x,sz.z));this.wrap=new THREE.Group();this.wrap.add(w);this.scene.add(this.wrap);BIKE.obj=this.wrap;m.triggerRepaint()},undefined,()=>{const g=new THREE.Mesh(new THREE.ConeGeometry(.5,2,12),new THREE.MeshStandardMaterial({color:0xff5b1f}));g.rotation.x=Math.PI/2;this.wrap=new THREE.Group();this.wrap.add(g);this.scene.add(this.wrap);BIKE.obj=this.wrap});
       this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});this.renderer.autoClear=false},
-    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,0),s=mc.meterInMercatorCoordinateUnits()*Math.max(25,Math.pow(2,22-map.getZoom())*.38);
+    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const el=TERR&&map.queryTerrainElevation?(map.queryTerrainElevation(BIKE.pos)||0):0,mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,el),s=mc.meterInMercatorCoordinateUnits()*Math.max(25,Math.pow(2,22-map.getZoom())*.38);
       const M=new THREE.Matrix4().makeTranslation(mc.x,mc.y,mc.z).scale(new THREE.Vector3(s,-s,s)).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)).multiply(new THREE.Matrix4().makeRotationY(-BIKE.head+Math.PI/2));
       this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(M);this.renderer.resetState();this.renderer.render(this.scene,this.camera);map.triggerRepaint()}};
   map.addLayer(layer)}
