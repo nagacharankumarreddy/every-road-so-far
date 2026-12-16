@@ -1,0 +1,162 @@
+<title>Charan's Ride Map · real map</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{--ink:#15211f;--paper:#fbf6ea;--route:#ff5b1f;--gold:#ffc53d;--bar:#0b2530}
+html,body{margin:0;height:100%;background:var(--bar);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#map{position:fixed;inset:0 0 64px 0}
+#top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;z-index:5;pointer-events:none;background:linear-gradient(rgba(5,20,26,.75),transparent)}
+#top>*{pointer-events:auto}
+#brand{color:var(--gold);font-weight:800;font-size:17px}#brand small{display:block;color:#cfe3e0;font-weight:500;font-size:12px}
+.btn{border:0;border-radius:999px;padding:9px 16px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;background:var(--ink);color:var(--paper);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.btn.hot{background:var(--route);color:#fff}.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+#tools{display:flex;gap:8px}
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--bar);display:flex;align-items:center;gap:16px;padding:0 16px;z-index:5;color:#fff}
+#when{min-width:120px;font-weight:800;color:var(--gold)}#when small{display:block;color:#9fb9b6;font-weight:500;font-size:12px}
+#tl{position:relative;flex:1;height:50px}
+#tl .rail{position:absolute;left:0;right:0;top:15px;height:3px;background:#1f5260;border-radius:2px}
+#tl .d{position:absolute;top:9px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#0b2530;border:2px solid #5f8f96;padding:0;cursor:pointer}
+#tl .d.on{background:var(--route);border-color:#fff}
+#tl .tn{position:absolute;top:30px;font:600 11px Inter,sans-serif;color:#cfe3e0;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+#tl .yr{position:absolute;top:-12px;font:700 10px Inter,sans-serif;color:var(--gold);transform:translateX(-50%)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 0 10px var(--pc);position:relative;cursor:pointer}
+.dot::before{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0%,transparent 68%);opacity:.5;animation:pz 2.6s ease-out infinite;pointer-events:none}
+.dot.home{--pc:#ffc53d;border-color:var(--ink);width:14px;height:14px}
+@keyframes pz{0%{transform:scale(.35);opacity:.75}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dot::before{animation:none}}
+#card{position:fixed;right:16px;top:76px;width:min(360px,calc(100vw - 32px));z-index:6;border-radius:16px;overflow:hidden;background:rgba(20,30,32,.55);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.22);color:#fbf6ea;box-shadow:0 14px 36px rgba(0,0,0,.3);transition:opacity .3s,transform .3s}
+#card.off{opacity:0;transform:translateY(10px);pointer-events:none}
+#shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:16/9;background:#2b4a4a;scrollbar-width:none}
+#shots img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+#cbody{padding:12px 14px}#cmeta{font-size:12px;opacity:.75;display:flex;justify-content:space-between}
+#cplace{font-size:22px;font-weight:800;margin:4px 0 2px}#cstate{font-size:13px;opacity:.75}#cnote{font-size:14px;line-height:1.45;margin:8px 0}
+#cnav{display:flex;gap:8px}#cnav .btn{padding:7px 12px;font-size:13px}
+#cClose{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:17px;cursor:pointer;z-index:2}
+@media(max-width:760px){#card{left:10px;right:10px;width:auto;top:auto;bottom:74px}#shots{aspect-ratio:21/9}#tools .lbl{display:none}}
+#note{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:6;background:rgba(0,0,0,.7);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;display:none}
+.maplibregl-ctrl-attrib{font-size:10px}
+</style>
+<div id="map"></div>
+<header id="top"><div id="brand">charan_chapters<small>Real map preview</small></div><div id="tools"><button class="btn ghost" id="allBtn" type="button">All trips</button><button class="btn hot" id="playBtn" type="button">▶ <span class="lbl">Ride</span></button></div></header>
+<article id="card" class="off" aria-live="polite"><button id="cClose" type="button" aria-label="Close card">×</button><div id="shots"></div><div id="cbody"><div id="cmeta"><span id="ctrip"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" type="button">←</button><button class="btn hot" id="nextBtn" type="button">Next →</button></div></div></article>
+<footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div></div></footer>
+<div id="note"></div>
+<script type="application/json" id="trips">%%DATA%%</script><script type="application/json" id="land">%%LAND%%</script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
+<script>
+const SITE='https://nagacharankumarreddy.github.io/every-road-so-far/';
+const $=id=>document.getElementById(id);
+const T=JSON.parse($('trips').textContent),H=T.home,LAND=JSON.parse($('land').textContent);
+const TRIPC=['#ff5b1f','#1fb8ff','#9b5cff','#2fd47a','#ffc53d','#ff4fa3','#00d1c1'];
+const pd=s=>new Date(s+'T12:00:00');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=s=>{const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()};
+const range=s=>s.to&&s.to!==s.from?fmt(s.from).replace(/ \d{4}$/,'')+' – '+fmt(s.to):fmt(s.from);
+const tShort=t=>{let n=String(t||'').split(' · ')[0].replace(/\s+(ride|trip|treks?|yatra)$/i,'');n=n.split(/ & | - |, /)[0];return n.length>16?n.slice(0,15)+'…':n};
+const imgUrl=id=>{id=String(id).split('#')[0];return /^https?:/.test(id)?id:SITE+id};
+
+/* ---------- trips and paths ---------- */
+const order=T.stops.slice().sort((a,b)=>pd(a.from)-pd(b.from));
+const tripNames=[...new Set(order.map(s=>s.trip))];
+const color=tr=>{const own=T.stops.find(x=>x.trip===tr&&x.color);if(own)return '#'+own.color;const fixed=new Set(T.stops.filter(x=>x.color).map(x=>x.trip));const ks=tripNames.filter(t=>!fixed.has(t));return TRIPC[Math.max(0,ks.indexOf(tr))%TRIPC.length]};
+const R=6371,toR=Math.PI/180;
+const hav=(a,b)=>{const dl=(b[1]-a[1])*toR,dn=(b[0]-a[0])*toR,x=Math.sin(dl/2)**2+Math.cos(a[1]*toR)*Math.cos(b[1]*toR)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+function smooth(pts,n){if(pts.length<3)return dens(pts,n);const o=[];for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}o.push(pts.at(-1));return o}
+function dens(pts,n){const o=[];for(let i=0;i<pts.length-1;i++)for(let k=0;k<n;k++){const t=k/n;o.push([pts[i][0]+(pts[i+1][0]-pts[i][0])*t,pts[i][1]+(pts[i+1][1]-pts[i][1])*t])}o.push(pts.at(-1));return o}
+function arc(a,b){const n=48,o=[],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);for(let k=0;k<=n;k++){const t=k/n,h=Math.sin(Math.PI*t)*L*.18;o.push([a[0]+dx*t-dy/L*h,a[1]+dy*t+dx/L*h])}return o}
+const HP=[+H.lng,+H.lat];
+const TRIPS=tripNames.map(tr=>{const st=order.filter(s=>s.trip===tr);const mode=st[0].arrive==='flight'?'flight':st[0].arrive==='train'?'train':'road';
+  const legs=[];let prev=HP;
+  st.forEach((s,i)=>{const P=[+s.lng,+s.lat];const via=(s.via||[]).map(v=>[+v.lng,+v.lat]);const jump=i===0&&mode!=='road';
+    legs.push({to:i,mode:jump?mode:'road',pts:jump?arc(prev,P):smooth([prev,...via,P],10)});prev=P});
+  const last=st.at(-1),vo=(last.viaOut||[]).map(v=>[+v.lng,+v.lat]);legs.push({to:-1,mode:mode==='road'?'road':mode,pts:mode==='road'?smooth([prev,...vo,HP],10):arc(prev,HP)});
+  legs.forEach(l=>{l.cum=[0];for(let k=1;k<l.pts.length;k++)l.cum.push(l.cum[k-1]+hav(l.pts[k-1],l.pts[k]));l.km=l.cum.at(-1)});
+  return {name:tr,col:color(tr),stops:st,legs,start:pd(st[0].from)}});
+
+/* ---------- map ---------- */
+const STYLE='https://tiles.openfreemap.org/styles/liberty';
+const map=new maplibregl.Map({container:'map',style:STYLE,center:[79,21.5],zoom:4,pitch:0,attributionControl:{compact:true},maxPitch:75});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+let styleOk=false;setTimeout(()=>{if(!styleOk){styleOk=true;note('Map tiles could not load here. The routes still work.',6000);map.setStyle({version:8,sources:{land:{type:'geojson',data:LAND}},layers:[{id:'bg',type:'background',paint:{'background-color':'#123f4a'}},{id:'land',type:'fill',source:'land',paint:{'fill-color':['case',['==',['get','in'],1],'#f6e3b4','#c9bb97']}},{id:'landline',type:'line',source:'land',paint:{'line-color':'#8a7a55','line-width':1}}]})}},8000);
+function note(t,ms){const n=$('note');n.textContent=t;n.style.display='block';clearTimeout(note.t);note.t=setTimeout(()=>n.style.display='none',ms||3000)}
+function warm(){try{const L=map.getStyle().layers;L.forEach(l=>{try{if(l.type==='background')map.setPaintProperty(l.id,'background-color','#f6ead0');if(/^water$|water$/.test(l.id)&&l.type==='fill')map.setPaintProperty(l.id,'fill-color','#123f4a')}catch(e){}})}catch(e){}}
+map.on('style.load',()=>{styleOk=true;warm();addRoutes();addBike()});
+
+function addRoutes(){if(map.getSource('routes'))return;
+  const road=[],jump=[];TRIPS.forEach(t=>t.legs.forEach(l=>(l.mode==='road'?road:jump).push({type:'Feature',properties:{c:t.col,t:t.name},geometry:{type:'LineString',coordinates:l.pts}})));
+  map.addSource('routes',{type:'geojson',data:{type:'FeatureCollection',features:road}});
+  map.addSource('jumps',{type:'geojson',data:{type:'FeatureCollection',features:jump}});
+  map.addSource('done',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addLayer({id:'route-glow',type:'line',source:'routes',paint:{'line-color':['get','c'],'line-width':10,'line-opacity':.25,'line-blur':6},layout:{'line-cap':'round','line-join':'round'}});
+  map.addLayer({id:'route',type:'line',source:'routes',paint:{'line-color':['get','c'],'line-width':3.5,'line-opacity':.9},layout:{'line-cap':'round','line-join':'round'}});
+  map.addLayer({id:'jump',type:'line',source:'jumps',paint:{'line-color':['get','c'],'line-width':2,'line-dasharray':[2,2],'line-opacity':.8}});
+  map.addLayer({id:'done',type:'line',source:'done',paint:{'line-color':'#fff','line-width':6,'line-opacity':.9},layout:{'line-cap':'round','line-join':'round'}});
+}
+/* stop dots + names (HTML markers keep the glowing pulse) */
+const MK=[];
+function addDots(){const hm=document.createElement('div');hm.className='dot home';hm.title='Hyderabad';new maplibregl.Marker({element:hm}).setLngLat(HP).addTo(map);
+  TRIPS.forEach((t,ti)=>t.stops.forEach((s,si)=>{const e=document.createElement('div');e.className='dot';e.style.setProperty('--pc',t.col);e.title=s.place;e.onclick=ev=>{ev.stopPropagation();stopPlay();showCard(ti,si);map.flyTo({center:[+s.lng,+s.lat],zoom:Math.max(map.getZoom(),9),speed:1.2})};
+    MK.push(new maplibregl.Marker({element:e}).setLngLat([+s.lng,+s.lat]).addTo(map))}))}
+addDots();
+
+/* ---------- 3D bike (three.js custom layer) ---------- */
+const BIKE={pos:HP,head:0,vis:false,obj:null};
+function addBike(){if(map.getLayer('bike'))return;
+  const layer={id:'bike',type:'custom',renderingMode:'3d',
+    onAdd(m,gl){this.camera=new THREE.Camera();this.scene=new THREE.Scene();
+      this.scene.add(new THREE.HemisphereLight(0xffffff,0x887755,1.1));const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(30,80,50);this.scene.add(d);
+      const L=new THREE.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);
+      L.load(SITE+'hunter.glb',g=>{const o=g.scene;o.traverse(n=>{if(n.isMesh&&n.geometry&&!n.geometry.attributes.normal)n.geometry.computeVertexNormals()});const bb=new THREE.Box3().setFromObject(o),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());o.position.set(-c.x,-bb.min.y,-c.z);const w=new THREE.Group();w.add(o);w.scale.setScalar(2/Math.max(sz.x,sz.z));this.wrap=new THREE.Group();this.wrap.add(w);this.scene.add(this.wrap);BIKE.obj=this.wrap;m.triggerRepaint()},undefined,()=>{const g=new THREE.Mesh(new THREE.ConeGeometry(.5,2,12),new THREE.MeshStandardMaterial({color:0xff5b1f}));g.rotation.x=Math.PI/2;this.wrap=new THREE.Group();this.wrap.add(g);this.scene.add(this.wrap);BIKE.obj=this.wrap});
+      this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});this.renderer.autoClear=false},
+    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,0),s=mc.meterInMercatorCoordinateUnits()*Math.max(25,Math.pow(2,22-map.getZoom())*.38);
+      const M=new THREE.Matrix4().makeTranslation(mc.x,mc.y,mc.z).scale(new THREE.Vector3(s,-s,s)).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)).multiply(new THREE.Matrix4().makeRotationY(-BIKE.head+Math.PI/2));
+      this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(M);this.renderer.resetState();this.renderer.render(this.scene,this.camera);map.triggerRepaint()}};
+  map.addLayer(layer)}
+
+/* ---------- card ---------- */
+let CUR={ti:-1,si:-1};
+function showCard(ti,si){const t=TRIPS[ti],s=t&&t.stops[si];if(!s)return;CUR={ti,si};
+  $('ctrip').textContent=tShort(t.name);$('cdate').textContent=range(s);$('cplace').textContent=s.place;$('cstate').textContent=s.state||'';$('cnote').textContent=s.note||'';
+  const sh=$('shots');sh.textContent='';(s.photos||[]).forEach(id=>{const im=new Image();im.alt=s.place;im.loading='lazy';im.src=imgUrl(id);const m=/#f=(\d+),(\d+)/.exec(id);if(m)im.style.objectPosition=m[1]+'% '+m[2]+'%';sh.appendChild(im)});sh.style.display=(s.photos||[]).length?'':'none';
+  $('card').classList.remove('off');setTL(ti);$('when').firstChild.textContent=MON[pd(s.from).getMonth()]+' '+pd(s.from).getFullYear();$('when').lastChild.textContent=s.place}
+$('cClose').onclick=()=>$('card').classList.add('off');
+function step(d){let {ti,si}=CUR;if(ti<0){ti=0;si=-1}si+=d;if(si>=TRIPS[ti].stops.length){ti++;si=0}if(si<0){ti--;if(ti<0)return;si=TRIPS[ti].stops.length-1}if(ti>=TRIPS.length)return;stopPlay();const s=TRIPS[ti].stops[si];showCard(ti,si);map.flyTo({center:[+s.lng,+s.lat],zoom:10,pitch:55,speed:1.2})}
+$('nextBtn').onclick=()=>step(1);$('prevBtn').onclick=()=>step(-1);
+
+/* ---------- timeline: one dot per trip ---------- */
+function buildTL(){const tl=$('tl'),t0=+TRIPS[0].start,t1=Math.max(+TRIPS.at(-1).start,t0+1);const pos=d=>4+(+d-t0)/(t1-t0)*92;let lastN=-99,lastY=null;
+  TRIPS.forEach((t,ti)=>{const L=pos(t.start);const b=document.createElement('button');b.className='d';b.style.left=L+'%';b.title=t.name;b.setAttribute('aria-label',t.name);b.onclick=()=>{stopPlay();fitTrip(ti);showCard(ti,0)};tl.appendChild(b);
+    if(L-lastN>=(innerWidth<760?14:7)){lastN=L;const e=document.createElement('span');e.className='tn';e.style.left=L+'%';e.textContent=tShort(t.name);tl.appendChild(e)}
+    const y=t.start.getFullYear();if(y!==lastY){lastY=y;const e=document.createElement('span');e.className='yr';e.style.left=L+'%';e.textContent=y;tl.appendChild(e)}})}
+function setTL(ti){[...$('tl').querySelectorAll('.d')].forEach((b,i)=>b.classList.toggle('on',i===ti))}
+function fitTrip(ti){const b=new maplibregl.LngLatBounds();TRIPS[ti].legs.forEach(l=>l.pts.forEach(p=>b.extend(p)));map.fitBounds(b,{padding:{top:90,bottom:90,left:40,right:innerWidth>760?420:40},pitch:30,duration:1400})}
+buildTL();
+$('allBtn').onclick=()=>{stopPlay();$('card').classList.add('off');setTL(-1);map.flyTo({center:[79,21.5],zoom:4,pitch:0,bearing:0})};
+
+/* ---------- ride ---------- */
+const PLAY={on:false,ti:0,li:0,km:0,hold:0,last:0,bear:0};
+const at=(l,km)=>{const c=l.cum;let i=1;while(i<c.length-1&&c[i]<km)i++;const f=(km-c[i-1])/Math.max(1e-6,c[i]-c[i-1]),a=l.pts[i-1],b=l.pts[i];return [[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],Math.atan2((b[0]-a[0])*Math.cos(a[1]*toR),b[1]-a[1])]};
+function startPlay(){if(PLAY.on)return;if(CUR.ti>=0&&PLAY.ti!==CUR.ti){PLAY.ti=CUR.ti;PLAY.li=Math.max(0,CUR.si+1);PLAY.km=0}PLAY.on=true;PLAY.last=performance.now();BIKE.vis=true;$('playBtn').innerHTML='❚❚ <span class="lbl">Pause</span>';$('card').classList.add('off');requestAnimationFrame(tick)}
+function stopPlay(){PLAY.on=false;$('playBtn').innerHTML='▶ <span class="lbl">Resume</span>'}
+$('playBtn').onclick=()=>PLAY.on?stopPlay():startPlay();
+function doneTrail(){const t=TRIPS[PLAY.ti],f=[];for(let i=0;i<PLAY.li;i++)if(t.legs[i].mode==='road')f.push(t.legs[i].pts);const l=t.legs[PLAY.li];if(l&&l.mode==='road'){const pts=l.pts.filter((p,k)=>l.cum[k]<=PLAY.km);pts.push(BIKE.pos);if(pts.length>1)f.push(pts)}
+  const s=map.getSource('done');if(s)s.setData({type:'FeatureCollection',features:f.map(c=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}))})}
+function tick(now){if(!PLAY.on)return;const dt=Math.min(.1,(now-PLAY.last)/1000);PLAY.last=now;const t=TRIPS[PLAY.ti];
+  if(PLAY.hold>0){PLAY.hold-=dt;if(PLAY.hold<=0)$('card').classList.add('off');requestAnimationFrame(tick);return}
+  const l=t.legs[PLAY.li];const air=l.mode!=='road';const total=l.km,x=PLAY.km/Math.max(1,total);
+  const base=air?total/4:60,boost=air?1:1+Math.min(2.5,total/150)*Math.sin(Math.PI*Math.min(1,Math.max(0,x)));const v=base*boost*(x<.04||x>.96?.6:1);
+  PLAY.km+=v*dt;
+  if(PLAY.km>=total){PLAY.km=0;const s=t.stops[l.to];BIKE.pos=l.pts.at(-1);PLAY.li++;
+    if(l.to>=0){showCard(PLAY.ti,l.to);PLAY.hold=(s.photos||[]).length?4:2.2}
+    if(PLAY.li>=t.legs.length){PLAY.li=0;PLAY.ti++;if(PLAY.ti>=TRIPS.length){PLAY.ti=0;stopPlay();$('playBtn').innerHTML='▶ <span class="lbl">Ride</span>';note('All trips ridden. Ride again from the start.');return}const nt=TRIPS[PLAY.ti];note('Next trip · '+nt.name,2500);setTL(PLAY.ti);PLAY.hold=1.2}
+    doneTrail();requestAnimationFrame(tick);return}
+  const [p,h]=at(l,PLAY.km);BIKE.pos=p;
+  let dh=h-PLAY.bear;while(dh>Math.PI)dh-=2*Math.PI;while(dh<-Math.PI)dh+=2*Math.PI;PLAY.bear+=dh*Math.min(1,dt*1.6);BIKE.head=PLAY.bear;
+  const z=air?Math.max(5.2,8.6-Math.log2(1+total/200)):10.6;
+  map.jumpTo({center:p,bearing:PLAY.bear/toR,pitch:air?35:62,zoom:map.getZoom()+(z-map.getZoom())*Math.min(1,dt*2)});
+  setTL(PLAY.ti);$('when').firstChild.textContent=MON[t.start.getMonth()]+' '+t.start.getFullYear();$('when').lastChild.textContent=l.to>=0?'to '+t.stops[l.to].place:'heading home';
+  if((now|0)%3===0)doneTrail();map.triggerRepaint();requestAnimationFrame(tick)}
+map.on('dragstart',()=>{if(PLAY.on)stopPlay()});
+</script>

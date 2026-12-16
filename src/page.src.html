@@ -342,9 +342,15 @@ body.exploring #card{right:calc(var(--sider) + 56px);bottom:84px}
 #phGrid .fr{position:absolute;pointer-events:none;border-radius:4px;box-sizing:border-box}#phGrid .fr.w{border:2px solid var(--route);box-shadow:0 0 0 999px rgba(0,0,0,.35)}#phGrid .fr.p{border:1.5px dashed #fff}
 #phGrid .t{overflow:hidden}#phGrid .t .x{top:5px;right:5px}#phGrid .hd{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:6px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:24px;padding:0;cursor:grab;touch-action:none;z-index:3}
 #phGrid .t .cv{z-index:3}.phleg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:-4px}.phleg i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#expDone{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:7;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+body.exploring #expDone{display:inline-flex}body.recording #expDone{display:none!important}
+#tl{height:50px}#tl .tn{position:absolute;top:30px;font:600 11px Inter,sans-serif;color:#cfe3e0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;max-width:22%;overflow:hidden;text-overflow:ellipsis}
+#tl .yr{top:-14px!important;font-size:10px!important}#tl .yr:not(.y){display:none}
+#tl .d{width:15px!important;height:15px!important;margin-left:-7.5px!important;top:9px!important}
+.pin.lhide i{opacity:0!important}
 </style>
 
-<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><div id="expHelp" hidden>Drag to move · pinch or double-tap to zoom · two-finger tap to zoom out · twist to rotate · two fingers up/down to tilt · Shift+arrows or right-drag on a computer</div>
+<div id="stage"><canvas id="gl" aria-label="3D map of India with travel route"></canvas><div id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="labels" aria-hidden="true"></div><div id="pins"></div></div><div id="zoomui" aria-label="Map controls"><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zNorth" type="button" aria-label="North up, top view"><svg id="compass" viewBox="0 0 20 20" width="20" height="20"><path d="M10 2 14 10H6z" fill="#ff5b1f"/><path d="M10 18 6 10h8z" fill="currentColor"/></svg></button><button id="zTilt" type="button" aria-label="Tilt the map">3D</button><button id="zAll" type="button" aria-label="Show all of India">All</button></div><button type="button" id="expDone" class="btn hot">← Back to the ride</button><div id="expHelp" hidden>Drag to move · pinch or double-tap to zoom · two-finger tap to zoom out · twist to rotate · two fingers up/down to tilt · Shift+arrows or right-drag on a computer</div>
 <div id="recBar" hidden><i></i><span id="recTime">Recording 0:00</span><button type="button" id="recStop">Stop</button></div>
 <button class="btn" id="playBtn" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg> Ride</button>
 <button class="btn" id="angBtn" type="button" aria-label="Change bike camera angle"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10a7 7 0 0 1 12-5M17 10a7 7 0 0 1-12 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M15 1.5V5h-3.5M5 18.5V15h3.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span id="angLbl">Behind</span></button><button class="btn" id="spdBtn" type="button" aria-label="Ride speed">1×</button><div id="recPick" hidden><span>Video size</span><button type="button" class="btn" data-f="reel">Reel 9:16</button><button type="button" class="btn" data-f="post">Post 4:5</button><button type="button" class="btn" data-f="yt">YouTube 16:9</button></div><div id="bikeLoad" hidden>Loading the bike…</div><div id="speed" aria-hidden="true"></div><div id="wx" aria-hidden="true"></div><div id="chapter" aria-live="polite"></div><div id="tsum" aria-live="polite"><small></small><b></b><div class="tsr"></div></div><div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
@@ -432,7 +438,7 @@ try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'hig
 const scene=new THREE.Scene();
 const FOV=38,TF=Math.tan(FOV*Math.PI/360);
 const camera=new THREE.PerspectiveCamera(FOV,1,.5,12000);
-const W2=G.W/2,H2=G.H/2,LAND_H=3,RY=LAND_H+.35;
+const W2=G.W/2,H2=G.H/2,LAND_H=1.2,RY=LAND_H+.35;
 const wp=(mx,my,y)=>new THREE.Vector3(mx-W2,y===undefined?LAND_H:y,my-H2);
 const rings=d=>d.split('M').slice(1).map(sp=>sp.replace(/Z/g,'').split('L').map(p=>p.split(',').map(Number)).filter(p=>p.length===2&&isFinite(p[0])&&isFinite(p[1])));
 function shapesFrom(d){const sp=new THREE.ShapePath();rings(d).forEach(r=>{if(r.length<4)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;r.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});if(y1-y0<14&&x1-x0>60)return;sp.moveTo(r[0][0]-W2,-(r[0][1]-H2));for(let k=1;k<r.length;k++)sp.lineTo(r[k][0]-W2,-(r[k][1]-H2))});return sp.toShapes(false,true)}
@@ -641,7 +647,7 @@ function buildLabels(){const box=$('labels');box.textContent='';LBL=[];const see
   TOWNS.filter(c=>c[3]===3).forEach(c=>add(c[0],c[1],c[2],'t3'));TOWNS.filter(c=>c[3]===4).forEach(c=>add(c[0],c[1],c[2],'t4'))}
 function lblEl(L){if(L.e)return L.e;const e=document.createElement('div');e.className='lbl '+L.t;if(L.t!=='st')e.appendChild(document.createElement('i'));e.appendChild(document.createTextNode(L.n));$('labels').appendChild(e);L.e=e;return e}
 function placeLabels(c){const occ=[];const hit=(a)=>occ.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
-  pins.forEach(p=>{if(!p._v||p.style.display==='none')return;const x=p._x-13,y=p._y-30,lb=p.classList.contains('lab');occ.push([x-8,y-6,x+34+(lb?p.querySelector('i').textContent.length*7.5:0),y+(lb?54:32)])});
+  const lr=[];pins.forEach(p=>{if(p._v&&p.classList.contains('on')&&p.classList.contains('lab')){const w=p.querySelector('i').textContent.length*7.5+20;lr.push([p._x-w/2,p._y+8,p._x+w/2,p._y+34])}});pins.forEach(p=>{if(!p._v||p.style.display==='none')return;const x=p._x-13,y=p._y-30;let lb=p.classList.contains('lab');if(lb){const w=p.querySelector('i').textContent.length*7.5+20,r=[p._x-w/2,p._y+8,p._x+w/2,p._y+34];const isOn=p.classList.contains('on'),clash=!isOn&&lr.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]);setC(p,'lhide',clash);if(!clash&&!isOn)lr.push(r);if(clash)lb=false}occ.push([x-8,y-6,x+34+(lb?p.querySelector('i').textContent.length*7.5:0),y+(lb?54:32)])});
   const D=c.D,d0=DSTOP(),ovD=overview().D,far=c.gta?D*9:scene.fog.far*.75,cx=camera.position.x,cz=camera.position.z,rad=Math.min(far,D*4.5+40);let shown=0;
   const ord=LBL.filter(L=>L.vis).concat(LBL.filter(L=>!L.vis));ord.forEach(L=>{let ok=shown<(phone()?70:140)&&!(phone()&&D>ovD*.8)&&(L.t==='t1'?D<ovD*1.5:L.t==='st'?D>d0*1.4&&D<ovD*1.3:L.t==='t2'?D<d0*5.5:L.t==='t3'?D<d0*2.3:D<d0*1.1);
     if(ok&&(Math.abs(L.x-TGT.x)>rad*1.6||Math.abs(L.z-TGT.z)>rad*1.6))ok=false;
@@ -695,13 +701,15 @@ const bezD=(s,t)=>s.poly?(()=>{const e=.004,p0=polyAt(s.poly,t-e),p1=polyAt(s.po
 
 /* ---------- timeline ---------- */
 let t0=0,t1=1;
+const tShort=t=>{let n=String(t||'').split(' · ')[0].replace(/\s+(ride|trip|treks?|yatra)$/i,'');n=n.split(/ & | - |, /)[0];return n.length>16?n.slice(0,15)+'…':n};
 function buildTimeline(){
-  const tl=$('tl');tl.querySelectorAll('.d,.yr').forEach(n=>n.remove());
+  const tl=$('tl');tl.querySelectorAll('.d,.yr,.tn').forEach(n=>n.remove());
   if(!stops.length)return;
   t0=+pd(stops[0].from);t1=Math.max(+pd(stops.at(-1).from),t0+864e5);
   const pos=d=>((+d-t0)/(t1-t0)*100);
   let lastL=-99;for(let y=new Date(t0).getFullYear();y<=new Date(t1).getFullYear();y++){let had=false;[0,6].forEach(m=>{const d=new Date(y,m,1);if(+d<t0||+d>t1)return;const e=document.createElement('span');e.className='yr'+(m?'':' y');const L=pos(d);if(L-lastL<9){if(!m)had=true;return}lastL=L;e.style.left=L+'%';e.textContent=m?'Jul':String(y);if(!m)had=true;tl.appendChild(e)});if(!had){const d=new Date(Math.max(t0,+new Date(y,0,1)));const L=Math.min(96,Math.max(2,pos(d)));if(L-lastL>=9){lastL=L;const e=document.createElement('span');e.className='yr y';e.style.left=L+'%';e.textContent=String(y);tl.appendChild(e)}}}
-  stops.forEach((s,i)=>{if(s.home)return;const b=document.createElement('button');b.className='d';b.dataset.i=i;b.style.left=pos(pd(s.from))+'%';b.title=s.place;b.setAttribute('aria-label',s.place+', '+range(s));b.onclick=()=>goStop(i);tl.appendChild(b)});
+  const seen={};let lastN=-99;stops.forEach((s,i)=>{if(s.home||seen[s.trip])return;seen[s.trip]=1;const nm=tShort(s.trip);const L=pos(pd(s.from));const b=document.createElement('button');b.className='d';b.dataset.i=i;b.dataset.t=s.trip;b.style.left=L+'%';b.title=nm;b.setAttribute('aria-label',nm+' trip, '+range(s));b.onclick=()=>goStop(i);tl.appendChild(b);
+    if(L-lastN>=(phone()?14:8)){lastN=L;const e=document.createElement('span');e.className='tn';e.style.left=Math.min(97,Math.max(3,L))+'%';e.textContent=nm;tl.appendChild(e)}});
 }
 
 /* ---------- camera ---------- */
@@ -815,7 +823,7 @@ function render(force,dt){
   let now=null;
   if(c.explore){if(c.idx>=0)now=+pd(stops[c.idx].from)}else if(c.idx>=0&&stops.length){const i=c.travel?c.seg:Math.min(Math.floor(cur-1),stops.length-1);now=c.travel?lerp(+pd(stops[i].from),+pd(stops[i+1].from),c.f):+pd(stops[Math.max(0,i)].from)}
   const fillPct=now===null?0:((now-t0)/(t1-t0)*100);setS($('tl').querySelector('.fill'),'width',Math.max(0,fillPct).toFixed(1)+'%');
-  if(CAM.tlIdx!==c.idx){CAM.tlIdx=c.idx;$('tl').querySelectorAll('.d').forEach(b=>{const i=+b.dataset.i;setC(b,'on',i===c.idx);setC(b,'done',c.idx>=0&&i<c.idx)})}
+  if(CAM.tlIdx!==c.idx){CAM.tlIdx=c.idx;{const ct=c.idx>=0&&stops[c.idx]?stops[c.idx].trip:null;$('tl').querySelectorAll('.d').forEach(b=>{const i=+b.dataset.i;const on=ct&&b.dataset.t===ct;setC(b,'on',!!on);setC(b,'done',c.idx>=0&&!on&&i<c.idx)})}}
   const wh=$('when');if(now===null){setT(wh.firstChild,'India');setT(wh.lastChild,RC?'All '+RC+' stops':'No trips yet')}else{const d=new Date(now);setT(wh.firstChild,MON[d.getMonth()]+' '+d.getFullYear());const kmNow=c.explore?(CUM[c.idx]||0):c.travel?lerp(CUM[c.seg],CUM[c.seg+1],c.f):CUM[Math.max(0,c.idx)]||0;setT(wh.lastChild,(c.explore?(stops[c.idx].home?'Home':stops[c.idx].place):c.jump?'Next trip':c.travel?'On the road':stops[c.idx].home?'Home':stops[c.idx].place)+' · '+(Math.round(kmNow/5)*5).toLocaleString('en-IN')+' km')}
   return Math.abs(angD(CAM.az,c.az))>.002||(!!bk&&Math.abs(CAM.lean-(CAM.leanT||0))>.002);
 }
@@ -929,6 +937,8 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden
 $('cClose').onclick=e=>{e.stopPropagation();CARDX=lastIdx;$('card').classList.add('off');kick()};
 $('card').addEventListener('pointerdown',e=>{if(e.target.closest('#cClose,#cPhotos,#nextBtn,#prevBtn,#shareBtn'))return;if(PLAY.on)stopPlay()});
 $('shots').addEventListener('touchstart',()=>{if(PLAY.on)stopPlay()},{passive:true});
+
+$('expDone').onclick=()=>{if(EXP.on)exitExplore()};
 $('playBtn').onclick=()=>PLAY.on?stopPlay():startPlay();$('spdBtn').onclick=()=>{PLAY.spd=(PLAY.spd||1)===1?2:1;$('spdBtn').textContent=PLAY.spd+'×'};$('heroPlay').onclick=startPlay;
 /* the ride only pauses from the Pause button (or when it ends) */
 /* ---------- explore: free pan / zoom / rotate like a map app ---------- */
