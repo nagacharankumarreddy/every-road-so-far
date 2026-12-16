@@ -134,7 +134,7 @@ function addBike(){if(map.getLayer('bike'))return;
       const L=new THREE.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);
       L.load(SITE+'hunter.glb',g=>{const o=g.scene;o.traverse(n=>{if(n.isMesh&&n.geometry&&!n.geometry.attributes.normal)n.geometry.computeVertexNormals()});const bb=new THREE.Box3().setFromObject(o),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());o.position.set(-c.x,-bb.min.y,-c.z);const w=new THREE.Group();w.add(o);w.scale.setScalar(2/Math.max(sz.x,sz.z));this.wrap=new THREE.Group();this.wrap.add(w);this.scene.add(this.wrap);BIKE.obj=this.wrap;m.triggerRepaint()},undefined,()=>{const g=new THREE.Mesh(new THREE.ConeGeometry(.5,2,12),new THREE.MeshStandardMaterial({color:0xff5b1f}));g.rotation.x=Math.PI/2;this.wrap=new THREE.Group();this.wrap.add(g);this.scene.add(this.wrap);BIKE.obj=this.wrap});
       this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});this.renderer.autoClear=false},
-    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const el=TERR&&map.queryTerrainElevation?(map.queryTerrainElevation(BIKE.pos)||0):0,mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,el),s=mc.meterInMercatorCoordinateUnits()*(156543.03*Math.cos(BIKE.pos[1]*toR)/Math.pow(2,map.getZoom()))*34;
+    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const el=TERR&&map.queryTerrainElevation?(map.queryTerrainElevation(BIKE.pos)||0):0,mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,el),s=mc.meterInMercatorCoordinateUnits()*(156543.03*Math.cos(BIKE.pos[1]*toR)/Math.pow(2,map.getZoom()))*18;
       const M=new THREE.Matrix4().makeTranslation(mc.x,mc.y,mc.z).scale(new THREE.Vector3(s,-s,s)).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)).multiply(new THREE.Matrix4().makeRotationY(-BIKE.head));
       this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(M);this.renderer.resetState();this.renderer.render(this.scene,this.camera);map.triggerRepaint()}};
   map.addLayer(layer)}
@@ -176,8 +176,13 @@ function tick(now){if(!PLAY.on)return;const dt=Math.min(.1,(now-PLAY.last)/1000)
     if(l.to>=0){showCard(PLAY.ti,l.to);PLAY.hold=(s.photos||[]).length?4:2.2}
     if(PLAY.li>=t.legs.length){PLAY.li=0;PLAY.ti++;if(PLAY.ti>=TRIPS.length){PLAY.ti=0;stopPlay();$('playBtn').innerHTML='▶ <span class="lbl">Ride</span>';note('All trips ridden. Ride again from the start.');return}const nt=TRIPS[PLAY.ti];note('Next trip · '+nt.name,2500);setTL(PLAY.ti);PLAY.hold=1.2}
     doneTrail();requestAnimationFrame(tick);return}
-  const [p,h]=at(l,PLAY.km);BIKE.pos=p;
-  let dh=h-PLAY.bear;while(dh>Math.PI)dh-=2*Math.PI;while(dh<-Math.PI)dh+=2*Math.PI;PLAY.bear+=dh*Math.min(1,dt*1.6);BIKE.head=PLAY.bear;
+  const [p]=at(l,PLAY.km);BIKE.pos=p;
+  /* face where the road goes a little ahead, so the bike points down the road and not along tiny wiggles */
+  const la=Math.max(.4,Math.min(6,total*.012)),[q]=at(l,Math.min(total,PLAY.km+la)),[q0]=at(l,Math.max(0,PLAY.km-la*.3));
+  const h=Math.atan2((q[0]-q0[0])*Math.cos(p[1]*toR),q[1]-q0[1]);
+  const wrap=d=>{while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+  if(BIKE.hh==null)BIKE.hh=h;BIKE.hh+=wrap(h-BIKE.hh)*Math.min(1,dt*7);BIKE.head=BIKE.hh;
+  PLAY.bear+=wrap(BIKE.hh-PLAY.bear)*Math.min(1,dt*1.8);
   const z=air?Math.max(5.2,8.6-Math.log2(1+total/200)):10.6;
   map.jumpTo({center:p,bearing:PLAY.bear/toR,pitch:air?35:62,zoom:map.getZoom()+(z-map.getZoom())*Math.min(1,dt*2)});
   setTL(PLAY.ti);$('when').firstChild.textContent=MON[t.start.getMonth()]+' '+t.start.getFullYear();$('when').lastChild.textContent=l.to>=0?'to '+t.stops[l.to].place:'heading home';
@@ -191,3 +196,4 @@ try{map.touchZoomRotate.enableRotation()}catch(e){}
   c.addEventListener('touchmove',e=>{if(e.touches.length===2&&mid){const [a,b]=e.touches;mv+=Math.hypot((a.clientX+b.clientX)/2-mid[0],(a.clientY+b.clientY)/2-mid[1]);mid=[(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]}},{passive:true});
   c.addEventListener('touchend',e=>{if(mid&&e.touches.length<2){if(performance.now()-t0<250&&mv<12){const r=c.getBoundingClientRect();map.easeTo({zoom:map.getZoom()-1,around:map.unproject([mid[0]-r.left,mid[1]-r.top]),duration:300})}mid=null}},{passive:true});})();
 </script>
+<div id="ver" style="position:fixed;right:6px;bottom:2px;z-index:99;font:600 10px system-ui,sans-serif;color:rgba(255,255,255,.55);pointer-events:none;letter-spacing:.02em">17 Dec 00:27</div>
