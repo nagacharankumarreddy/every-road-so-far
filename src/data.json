@@ -58,11 +58,7 @@
       "to": "2024-11-29",
       "kind": "hills",
       "note": "Kempty Falls, Lal Tibba in Landour, a forest trail and George Everest's peak, then Robber's Cave in Dehradun.",
-      "photos": [
-        "pics/u2-1.jpg",
-        "pics/u2-2.jpg",
-        "pics/u2-3.jpg"
-      ],
+      "photos": [],
       "time": "11:53",
       "weather": "mist",
       "via": [
@@ -92,11 +88,7 @@
       "to": "2024-11-30",
       "kind": "temple",
       "note": "Morning by the Ganga, lunch at Chotiwala.",
-      "photos": [
-        "pics/u3-1.jpg",
-        "pics/u3-2.jpg",
-        "pics/u3-3.jpg"
-      ],
+      "photos": [],
       "time": "10:54",
       "via": [
         {
@@ -142,12 +134,7 @@
       "to": "2024-12-02",
       "kind": "hills",
       "note": "Forest highway and pine woods on the way in, Naini Lake at dusk, Snow View ropeway.",
-      "photos": [
-        "pics/u5-1.jpg",
-        "pics/u5-2.jpg",
-        "pics/u5-3.jpg",
-        "pics/u5-4.jpg"
-      ],
+      "photos": [],
       "time": "16:49",
       "weather": "mist",
       "via": [
@@ -189,11 +176,7 @@
       "to": "2024-12-02",
       "kind": "hills",
       "note": "Paragliding off the hill and the lake zipline.",
-      "photos": [
-        "pics/u6-1.jpg",
-        "pics/u6-2.jpg",
-        "pics/u6-3.jpg"
-      ],
+      "photos": [],
       "time": "10:13",
       "weather": "mist",
       "vehicle": "car"
@@ -248,11 +231,7 @@
       "to": "2025-11-16",
       "kind": "beach",
       "note": "Udupi town, then out to the Malpe coast.",
-      "photos": [
-        "pics/k2-1.jpg",
-        "pics/k2-2.jpg",
-        "pics/k2-3.jpg"
-      ],
+      "photos": [],
       "via": [
         {
           "place": "Shivamogga",
@@ -341,10 +320,7 @@
       "to": "2025-11-17",
       "kind": "hills",
       "note": "Forest roads near Dandeli.",
-      "photos": [
-        "pics/k4-1.jpg",
-        "pics/k4-2.jpg"
-      ],
+      "photos": [],
       "time": "16:55"
     },
     {
@@ -358,11 +334,7 @@
       "to": "2025-11-19",
       "kind": "ruins",
       "note": "The red sandstone gorge by the caves.",
-      "photos": [
-        "pics/k5-1.jpg",
-        "pics/k5-2.jpg",
-        "pics/k5-3.jpg"
-      ],
+      "photos": [],
       "viaOut": [
         {
           "place": "Basavakalyan",
@@ -413,11 +385,7 @@
       "to": "2025-12-24",
       "kind": "backwater",
       "note": "Out of Hyderabad on NH65 past Kodad, NH16 by Eluru, through Rajahmundry to the reservoir at Rampachodavaram.",
-      "photos": [
-        "pics/a1-1.jpg",
-        "pics/a1-2.jpg",
-        "pics/a1-3.jpg"
-      ],
+      "photos": [],
       "color": "ff4fa3",
       "via": [
         {
@@ -448,11 +416,7 @@
       "to": "2025-12-24",
       "kind": "hills",
       "note": "The forest road up into Maredumilli.",
-      "photos": [
-        "pics/a2-1.jpg",
-        "pics/a2-2.jpg",
-        "pics/a2-3.jpg"
-      ],
+      "photos": [],
       "via": [
         {
           "place": "Forest road to Maredumilli",
@@ -473,11 +437,7 @@
       "to": "2025-12-25",
       "kind": "falls",
       "note": "Ghat road, the Pollur river bridge at Motugudem and the falls.",
-      "photos": [
-        "pics/a3-1.jpg",
-        "pics/a3-2.jpg",
-        "pics/a3-3.jpg"
-      ],
+      "photos": [],
       "via": [
         {
           "place": "Ghat road beyond Maredumilli",
@@ -504,10 +464,7 @@
       "to": "2025-12-25",
       "kind": "hills",
       "note": "Back to camp in the Maredumilli forest.",
-      "photos": [
-        "pics/a4-1.jpg",
-        "pics/a4-2.jpg"
-      ]
+      "photos": []
     },
     {
       "id": "a5",
@@ -520,11 +477,7 @@
       "to": "2025-12-26",
       "kind": "hills",
       "note": "Sunrise above the clouds at Gudisa.",
-      "photos": [
-        "pics/a5-1.jpg",
-        "pics/a5-2.jpg",
-        "pics/a5-3.jpg"
-      ],
+      "photos": [],
       "weather": "mist"
     },
     {
@@ -538,11 +491,7 @@
       "to": "2025-12-26",
       "kind": "hills",
       "note": "Across to Lambasingi for the night.",
-      "photos": [
-        "pics/a6-1.jpg",
-        "pics/a6-2.jpg",
-        "pics/a6-3.jpg"
-      ],
+      "photos": [],
       "weather": "mist"
     },
     {
@@ -556,10 +505,7 @@
       "to": "2025-12-27",
       "kind": "hills",
       "note": "Lambasingi sunrise viewpoint, then the ghat road down to Visakhapatnam.",
-      "photos": [
-        "pics/a7-1.jpg",
-        "pics/a7-2.jpg"
-      ],
+      "photos": [],
       "weather": "mist"
     },
     {
@@ -573,10 +519,7 @@
       "to": "2025-12-28",
       "kind": "beach",
       "note": "Morning at Rushikonda.",
-      "photos": [
-        "pics/a8-1.jpg",
-        "pics/a8-2.jpg"
-      ]
+      "photos": []
     },
     {
       "id": "a9",
@@ -589,11 +532,7 @@
       "to": "2025-12-28",
       "kind": "hills",
       "note": "The hill park above the city.",
-      "photos": [
-        "pics/a9-1.jpg",
-        "pics/a9-2.jpg",
-        "pics/a9-3.jpg"
-      ]
+      "photos": []
     },
     {
       "id": "a10",
@@ -606,9 +545,7 @@
       "to": "2025-12-28",
       "kind": "city",
       "note": "The glass skywalk.",
-      "photos": [
-        "pics/a10-1.jpg"
-      ]
+      "photos": []
     },
     {
       "id": "a11",
@@ -621,11 +558,7 @@
       "to": "2025-12-28",
       "kind": "beach",
       "note": "Tenneti Park and the beach below it.",
-      "photos": [
-        "pics/a11-1.jpg",
-        "pics/a11-2.jpg",
-        "pics/a11-3.jpg"
-      ]
+      "photos": []
     },
     {
       "id": "a12",
@@ -638,11 +571,7 @@
       "to": "2025-12-28",
       "kind": "beach",
       "note": "Last evening on Rushikonda beach, then home on the 29th via a Rajahmundry breakfast and NH65 past Jaggayyapeta.",
-      "photos": [
-        "pics/a12-1.jpg",
-        "pics/a12-2.jpg",
-        "pics/a12-3.jpg"
-      ],
+      "photos": [],
       "viaOut": [
         {
           "place": "Rajahmundry",
@@ -777,9 +706,7 @@
       "to": "2026-09-10",
       "kind": "falls",
       "note": "Devkund waterfall, Bhira dam backwater and a secret rock-arch pool.",
-      "photos": [
-        "pics/devkund-and-bhira-mxp3zgti0.jpg"
-      ],
+      "photos": [],
       "time": "15:18"
     },
     {
@@ -807,11 +734,7 @@
       "to": "2026-10-19",
       "kind": "temple",
       "note": "Chennakeshava at Belur in the morning, Hoysaleswara and Kedareshwara at Halebidu.",
-      "photos": [
-        "pics/o3-1.jpg",
-        "pics/o3-2.jpg",
-        "pics/o3-3.jpg"
-      ],
+      "photos": [],
       "time": "06:38"
     },
     {
@@ -825,10 +748,7 @@
       "to": "2026-10-20",
       "kind": "falls",
       "note": "Baba Budangiri viewpoints, the ghat road up and the Hebbe Falls trail.",
-      "photos": [
-        "pics/o4-2.jpg",
-        "pics/o4-3.jpg"
-      ],
+      "photos": [],
       "time": "15:34",
       "weather": "mist",
       "via": [
@@ -863,11 +783,7 @@
       "to": "2026-10-21",
       "kind": "hills",
       "note": "The summit and its temple, then Manikyadhara and Jhari falls and the jeep track to Attigundi.",
-      "photos": [
-        "pics/o5-1.jpg",
-        "pics/o5-2.jpg",
-        "pics/o5-3.jpg"
-      ],
+      "photos": [],
       "time": "12:34",
       "weather": "mist",
       "via": [
@@ -890,11 +806,7 @@
       "to": "2026-10-22",
       "kind": "backwater",
       "note": "Boat safari on the reservoir and paddy fields from the drone.",
-      "photos": [
-        "pics/o6-1.jpg",
-        "pics/o6-2.jpg",
-        "pics/o6-3.jpg"
-      ],
+      "photos": [],
       "time": "14:37",
       "via": [
         {
@@ -927,11 +839,7 @@
       "to": "2026-10-23",
       "kind": "temple",
       "note": "Chennakeshava temple, then a night ride into Bengaluru.",
-      "photos": [
-        "pics/o7-1.jpg",
-        "pics/o7-2.jpg",
-        "pics/o7-3.jpg"
-      ],
+      "photos": [],
       "time": "15:03",
       "via": [
         {
@@ -987,11 +895,7 @@
       "to": "2026-10-24",
       "kind": "temple",
       "note": "Breakfast near Nandi Hills, the Veerabhadra temple, the giant Nandi and Jatayu Park.",
-      "photos": [
-        "pics/o8-1.jpg",
-        "pics/o8-2.jpg",
-        "pics/o8-3.jpg"
-      ],
+      "photos": [],
       "time": "12:28",
       "via": [
         {
@@ -1030,11 +934,7 @@
       "to": "2026-10-25",
       "kind": "ruins",
       "note": "The fort, Madhavaraya temple and the gorge viewpoint.",
-      "photos": [
-        "pics/o9-1.jpg",
-        "pics/o9-2.jpg",
-        "pics/o9-3.jpg"
-      ],
+      "photos": [],
       "time": "09:33",
       "via": [
         {
@@ -1684,5 +1584,6 @@
       ],
       "vehicle": "van"
     }
-  ]
+  ],
+  "rev": 1797497499187
 }
