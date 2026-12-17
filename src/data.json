@@ -213,6 +213,31 @@
       "vehicle": "car"
     },
     {
+      "id": "k1c",
+      "trip": "Coastal Karnataka & Badami · Nov 2025",
+      "place": "Chitradurga",
+      "state": "Karnataka",
+      "lat": 14.2251,
+      "lng": 76.398,
+      "from": "2025-11-16",
+      "to": "2025-11-16",
+      "kind": "fort",
+      "note": "Chitradurga fort on the way to the coast.",
+      "photos": [],
+      "via": [
+        {
+          "place": "Kurnool",
+          "lat": 15.8281,
+          "lng": 78.0373
+        },
+        {
+          "place": "Ballari",
+          "lat": 15.1394,
+          "lng": 76.9214
+        }
+      ]
+    },
+    {
       "id": "k2",
       "trip": "Coastal Karnataka & Badami · Nov 2025",
       "place": "Udupi",
@@ -229,21 +254,6 @@
         "pics/k2-3.jpg"
       ],
       "via": [
-        {
-          "place": "Kurnool",
-          "lat": 15.8281,
-          "lng": 78.0373
-        },
-        {
-          "place": "Ballari",
-          "lat": 15.1394,
-          "lng": 76.9214
-        },
-        {
-          "place": "Chitradurga",
-          "lat": 14.2251,
-          "lng": 76.398
-        },
         {
           "place": "Shivamogga",
           "lat": 13.9299,
@@ -365,6 +375,32 @@
           "lng": 77.8816
         }
       ]
+    },
+    {
+      "id": "k6p",
+      "trip": "Coastal Karnataka & Badami · Nov 2025",
+      "place": "Pattadakal",
+      "state": "Karnataka",
+      "lat": 15.9486,
+      "lng": 75.8166,
+      "from": "2025-11-19",
+      "to": "2025-11-19",
+      "kind": "temple",
+      "note": "Pattadakal temple group by the Malaprabha river.",
+      "photos": []
+    },
+    {
+      "id": "k6a",
+      "trip": "Coastal Karnataka & Badami · Nov 2025",
+      "place": "Aihole",
+      "state": "Karnataka",
+      "lat": 16.0198,
+      "lng": 75.8826,
+      "from": "2025-11-19",
+      "to": "2025-11-19",
+      "kind": "temple",
+      "note": "Aihole, the old temple town near Badami.",
+      "photos": []
     },
     {
       "id": "a1",
