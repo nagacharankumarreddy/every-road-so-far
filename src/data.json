@@ -208,14 +208,14 @@
     {
       "id": "k2",
       "trip": "Coastal Karnataka & Badami · Nov 2025",
-      "place": "Udupi & Malpe",
+      "place": "Udupi",
       "state": "Karnataka",
       "lat": 13.34,
       "lng": 74.73,
       "from": "2025-11-16",
       "to": "2025-11-16",
       "kind": "beach",
-      "note": "Udupi town and the Malpe coast.",
+      "note": "Udupi town, then out to the Malpe coast.",
       "photos": [
         "pics/k2-1.jpg",
         "pics/k2-2.jpg",
@@ -230,6 +230,34 @@
       ]
     },
     {
+      "id": "k2a",
+      "place": "Malpe Beach",
+      "lat": 13.3507,
+      "lng": 74.7005,
+      "kind": "beach",
+      "note": "Malpe Beach, where the boats leave for St. Mary's.",
+      "photos": [],
+      "trip": "Coastal Karnataka & Badami · Nov 2025",
+      "state": "Karnataka",
+      "from": "2025-11-16",
+      "to": "2025-11-16"
+    },
+    {
+      "id": "k2b",
+      "place": "St. Mary's Islands",
+      "lat": 13.3797,
+      "lng": 74.6735,
+      "kind": "beach",
+      "note": "Boat ride from Malpe to the basalt-column islands.",
+      "photos": [],
+      "arrive": "boat",
+      "back": "boat",
+      "trip": "Coastal Karnataka & Badami · Nov 2025",
+      "state": "Karnataka",
+      "from": "2025-11-16",
+      "to": "2025-11-16"
+    },
+    {
       "id": "k3",
       "trip": "Coastal Karnataka & Badami · Nov 2025",
       "place": "Karwar coast",
@@ -241,7 +269,34 @@
       "kind": "beach",
       "note": "The coastal road on the Karwar side.",
       "photos": [],
-      "time": "10:39"
+      "time": "10:39",
+      "via": [
+        {
+          "place": "Kundapura",
+          "lat": 13.6269,
+          "lng": 74.6901
+        },
+        {
+          "place": "Bhatkal",
+          "lat": 13.9857,
+          "lng": 74.5553
+        },
+        {
+          "place": "Honnavar",
+          "lat": 14.2798,
+          "lng": 74.4439
+        },
+        {
+          "place": "Kumta",
+          "lat": 14.425,
+          "lng": 74.4189
+        },
+        {
+          "place": "Ankola",
+          "lat": 14.661,
+          "lng": 74.304
+        }
+      ]
     },
     {
       "id": "k4",
