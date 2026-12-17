@@ -44,7 +44,8 @@
       "kind": "city",
       "note": "Landed in Delhi, then on the road up to Mussoorie.",
       "photos": [],
-      "arrive": "flight"
+      "arrive": "flight",
+      "vehicle": "car"
     },
     {
       "id": "u2",
@@ -77,7 +78,8 @@
           "lng": 77.9819,
           "auto": 1
         }
-      ]
+      ],
+      "vehicle": "car"
     },
     {
       "id": "u3",
@@ -103,7 +105,8 @@
           "lng": 78.0167,
           "auto": 1
         }
-      ]
+      ],
+      "vehicle": "car"
     },
     {
       "id": "u4",
@@ -125,7 +128,8 @@
           "lng": 78.3907,
           "auto": 1
         }
-      ]
+      ],
+      "vehicle": "car"
     },
     {
       "id": "u5",
@@ -171,7 +175,8 @@
           "lng": 79.3847,
           "auto": 1
         }
-      ]
+      ],
+      "vehicle": "car"
     },
     {
       "id": "u6",
@@ -190,7 +195,8 @@
         "pics/u6-3.jpg"
       ],
       "time": "10:13",
-      "weather": "mist"
+      "weather": "mist",
+      "vehicle": "car"
     },
     {
       "id": "d2",
@@ -203,7 +209,8 @@
       "to": "2024-12-02",
       "kind": "city",
       "note": "Back down to Delhi for the flight home.",
-      "photos": []
+      "photos": [],
+      "vehicle": "car"
     },
     {
       "id": "k2",
