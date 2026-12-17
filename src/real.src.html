@@ -13,11 +13,11 @@ html,body{margin:0;height:100%;background:var(--bar);font-family:Inter,system-ui
 #bar{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--bar);display:flex;align-items:center;gap:16px;padding:0 16px;z-index:5;color:#fff}
 #when{min-width:120px;font-weight:800;color:var(--gold)}#when small{display:block;color:#9fb9b6;font-weight:500;font-size:12px}
 #tl{position:relative;flex:1;height:50px}
-#tl .rail{position:absolute;left:0;right:0;top:15px;height:3px;background:#1f5260;border-radius:2px}
-#tl .d{position:absolute;top:9px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#0b2530;border:2px solid #5f8f96;padding:0;cursor:pointer}
+#tl .rail{position:absolute;left:0;right:0;top:21px;height:3px;background:#1f5260;border-radius:2px}
+#tl .d{position:absolute;top:15px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#0b2530;border:2px solid #5f8f96;padding:0;cursor:pointer}
 #tl .d.on{background:var(--route);border-color:#fff}
-#tl .tn{position:absolute;top:30px;font:600 11px Inter,sans-serif;color:#cfe3e0;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
-#tl .yr{position:absolute;top:-12px;font:700 10px Inter,sans-serif;color:var(--gold);transform:translateX(-50%)}
+#tl .tn{position:absolute;top:35px;font:600 11px Inter,sans-serif;color:#cfe3e0;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+#tl .yr{position:absolute;top:0px;font:700 10px Inter,sans-serif;color:var(--gold);transform:translateX(-50%)}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 0 10px var(--pc);cursor:pointer}.maplibregl-marker.dot{position:absolute}
 .dot::before{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0%,transparent 68%);opacity:.5;animation:pz 2.6s ease-out infinite;pointer-events:none}
 .dot.home{--pc:#ffc53d;border-color:var(--ink);width:14px;height:14px}
@@ -113,6 +113,7 @@ html,body{margin:0;height:100%;background:var(--bar);font-family:Inter,system-ui
 body.picking .maplibregl-canvas{cursor:crosshair!important}
 #galList .g{display:grid;grid-template-columns:64px 1fr 28px;gap:10px;align-items:center;margin-bottom:8px}#galList img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#234}#galList small{display:block;color:#b8d0cf;font-size:11.5px;margin-top:3px}#galList select{height:34px;margin:0}
 @media(max-width:760px){#ntSheet{top:auto;left:8px;right:8px;bottom:70px;width:auto;max-height:56svh}.ntr{grid-template-columns:1fr 1fr}#galSheet{top:60px;bottom:70px}}
+#tchips{display:none!important}
 </style>
 <div id="map"></div>
 <header id="top"><div id="brand">Charan</div><div id="tools"><button class="btn ghost" id="allBtn" type="button">All trips</button><button class="btn ghost" id="sndBtn" type="button" aria-label="Engine sound" title="Engine sound">🔊</button><button class="btn hot" id="playBtn" type="button">▶ <span class="lbl">Ride</span></button></div></header>
@@ -163,13 +164,16 @@ const HP=[+H.lng,+H.lat];
 const TRIPS=tripNames.map(tr=>{const st=order.filter(s=>s.trip===tr);const mode=st[0].arrive==='flight'?'flight':st[0].arrive==='train'?'train':'road';
   const legs=[];let prev=HP;
   st.forEach((s,i)=>{const P=[+s.lng,+s.lat];const via=(s.via||[]).map(v=>[+v.lng,+v.lat]);const jump=i===0&&mode!=='road';
+    if(s.arrive==='walk'&&s.walkFrom&&i>0){const W0=[+s.walkFrom.lng,+s.walkFrom.lat],wv=(s.walkVia||[]).map(v=>[+v.lng,+v.lat]);
+      legs.push({to:-4,mode:'road',lbl:'to '+s.walkFrom.place,wp:[prev,...via,W0],pts:smooth([prev,...via,W0],10)});legs.push({to:i,mode:'walk',pts:smooth([W0,...wv,P],10)});
+      if(s.back==='walk')legs.push({to:-2,mode:'walk',back:s.walkFrom.place,pts:smooth([P,...wv.slice().reverse(),W0],10)});prev=s.back==='walk'?W0:P;return}
     if(s.arrive==='boat'&&i>0){legs.push({to:i,mode:'boat',pts:dens([prev,P],30)});prev=P;}
     else legs.push({to:i,mode:jump?mode:'road',wp:[prev,...via,P],pts:jump?arc(prev,P):smooth([prev,...via,P],10)});
     if(s.back==='boat'&&i>0){const B=[+st[i-1].lng,+st[i-1].lat];legs.push({to:-2,mode:'boat',back:st[i-1].place,pts:dens([P,B],30)});prev=B}else prev=P});
   const last=st.at(-1),vo=(last.viaOut||[]).map(v=>[+v.lng,+v.lat]);
   if(mode==='flight'&&st.length>1&&last.place!==st[0].place&&hav(prev,[+st[0].lng,+st[0].lat])>2){const A=[+st[0].lng,+st[0].lat];legs.push({to:-3,mode:'road',back:st[0].place,wp:[prev,...vo,A],pts:smooth([prev,...vo,A],10)});prev=A}
   legs.push({to:-1,mode:mode==='road'?'road':mode,wp:[prev,...vo,HP],pts:mode==='road'?smooth([prev,...vo,HP],10):arc(prev,HP)});
-  const car=st.some(x=>x.vehicle==='car');legs.forEach(l=>{if(car&&l.mode==='road')l.veh='car'});
+  const vh=(st.find(x=>x.vehicle)||{}).vehicle;legs.forEach(l=>{if(vh&&l.mode==='road')l.veh=vh});
   legs.forEach(l=>{l.cum=[0];for(let k=1;k<l.pts.length;k++)l.cum.push(l.cum[k-1]+hav(l.pts[k-1],l.pts[k]));l.km=l.cum.at(-1)});
   return {name:tr,col:color(tr),stops:st,legs,start:pd(st[0].from)}});
 
@@ -267,6 +271,15 @@ function makeCar(){const root=new THREE.Group(),b=new THREE.Group();root.add(b);
   box(.02,.28,.7,0x223844,.38,.76,0,b);box(.02,.26,.7,0x223844,-.68,.76,0,b);box(.9,.24,.01,0x223844,-.15,.78,.4,b);box(.9,.24,.01,0x223844,-.15,.78,-.4,b);
   box(.04,.1,.2,0xfff1b0,.96,.42,.28,b);box(.04,.1,.2,0xfff1b0,.96,.42,-.28,b);box(.04,.1,.18,0xc0392b,-.96,.42,.3,b);box(.04,.1,.18,0xc0392b,-.96,.42,-.3,b);
   [[.6,.44],[.6,-.44],[-.6,.44],[-.6,-.44]].forEach(([x,z])=>{const w=mesh(new THREE.CylinderGeometry(.2,.2,.14,16),0x1b1f22,b);w.rotation.x=Math.PI/2;w.position.set(x,.2,z)});return{root,b}}
+function makeVan(){const root=new THREE.Group(),b=new THREE.Group();root.add(b);
+  box(2.3,.95,.95,0xf4f4f0,-.05,.72,0,b);box(.5,.55,.93,0xf4f4f0,1.2,.48,0,b);box(.02,.36,.8,0x223844,1.1,.95,0,b);
+  for(let k=0;k<4;k++){box(.36,.3,.01,0x223844,-.85+k*.5,.95,.48,b);box(.36,.3,.01,0x223844,-.85+k*.5,.95,-.48,b)}box(2.32,.07,.97,0x1f6fb2,-.05,.55,0,b);
+  box(.04,.1,.22,0xfff1b0,1.46,.5,.3,b);box(.04,.1,.22,0xfff1b0,1.46,.5,-.3,b);
+  [[.9,.48],[.9,-.48],[-.8,.48],[-.8,-.48]].forEach(([x,z])=>{const w=mesh(new THREE.CylinderGeometry(.21,.21,.14,16),0x1b1f22,b);w.rotation.x=Math.PI/2;w.position.set(x,.21,z)});return{root,b}}
+function makeWalker(){const root=new THREE.Group(),b=new THREE.Group();root.add(b);
+  const legL=box(.16,.75,.16,0x2c3e50,0,.38,.11,b),legR=box(.16,.75,.16,0x2c3e50,0,.38,-.11,b);box(.32,.7,.46,0xff5b1f,0,1.08,0,b);box(.26,.5,.38,0x3b5d3a,-.27,1.12,0,b);
+  const armL=box(.12,.6,.12,0xff5b1f,0,1.05,.3,b),armR=box(.12,.6,.12,0xff5b1f,0,1.05,-.3,b);const hd=mesh(new THREE.SphereGeometry(.17,14,10),0xc68a5b,b);hd.position.set(0,1.6,0);box(.36,.08,.36,0x15211f,0,1.74,0,b);
+  const stick=box(.04,1.1,.04,0x8a6a3a,.28,.62,.36,b);stick.rotation.z=-.25;return{root,b,legL,legR,armL,armR}}
 /* ---------- 3D bike (three.js custom layer) ---------- */
 const BIKE={pos:HP,head:0,vis:false,obj:null};
 function addBike(){if(map.getLayer('bike'))return;
@@ -275,10 +288,10 @@ function addBike(){if(map.getLayer('bike'))return;
       this.scene.add(new THREE.HemisphereLight(0xffffff,0x887755,1.1));const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(30,80,50);this.scene.add(d);
       const L=new THREE.GLTFLoader();if(window.MeshoptDecoder)L.setMeshoptDecoder(MeshoptDecoder);
       L.load(SITE+'hunter.glb',g=>{const o=g.scene;o.traverse(n=>{if(n.isMesh&&n.geometry&&!n.geometry.attributes.normal)n.geometry.computeVertexNormals()});const bb=new THREE.Box3().setFromObject(o),sz=bb.getSize(new THREE.Vector3()),c=bb.getCenter(new THREE.Vector3());o.position.set(-c.x,-bb.min.y,-c.z);const w=new THREE.Group();w.add(o);w.scale.setScalar(2/Math.max(sz.x,sz.z));this.wrap=new THREE.Group();this.wrap.add(w);this.scene.add(this.wrap);BIKE.obj=this.wrap;m.triggerRepaint()},undefined,()=>{const g=new THREE.Mesh(new THREE.ConeGeometry(.5,2,12),new THREE.MeshStandardMaterial({color:0xff5b1f}));g.rotation.x=Math.PI/2;this.wrap=new THREE.Group();this.wrap.add(g);this.scene.add(this.wrap);BIKE.obj=this.wrap});
-      this.train=makeTrain().root;this.plane=makePlane().root;this.boat=makeBoat().root;this.car=makeCar().root;this.train.visible=this.plane.visible=this.boat.visible=this.car.visible=false;this.scene.add(this.train,this.plane,this.boat,this.car);this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});this.renderer.autoClear=false},
-    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const md=BIKE.mode||'road',veh=md==='train'?this.train:md==='flight'?this.plane:md==='boat'?this.boat:md==='car'?this.car:this.wrap;this.boat.visible=veh===this.boat;this.car.visible=veh===this.car;this.wrap.visible=veh===this.wrap;this.train.visible=veh===this.train;this.plane.visible=veh===this.plane;
+      this.train=makeTrain().root;this.plane=makePlane().root;this.boat=makeBoat().root;this.car=makeCar().root;this.van=makeVan().root;this.walkO=makeWalker();this.walk=this.walkO.root;this.train.visible=this.plane.visible=this.boat.visible=this.car.visible=this.van.visible=this.walk.visible=false;this.scene.add(this.train,this.plane,this.boat,this.car,this.van,this.walk);this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});this.renderer.autoClear=false},
+    render(gl,matrix){if(!this.wrap||!BIKE.vis)return;const md=BIKE.mode||'road',veh=md==='train'?this.train:md==='flight'?this.plane:md==='boat'?this.boat:md==='car'?this.car:md==='van'?this.van:md==='walk'?this.walk:this.wrap;this.boat.visible=veh===this.boat;this.car.visible=veh===this.car;this.van.visible=veh===this.van;this.walk.visible=veh===this.walk;if(md==='walk'){const W=this.walkO,ph=PLAY.on?performance.now()/180:0,a=Math.sin(ph)*.5;W.legL.rotation.z=a;W.legR.rotation.z=-a;W.armL.rotation.z=-a*.8;W.armR.rotation.z=a*.8;W.b.position.y=Math.abs(Math.cos(ph))*.05}this.wrap.visible=veh===this.wrap;this.train.visible=veh===this.train;this.plane.visible=veh===this.plane;
       const alt=md==='flight'?Math.sin(Math.PI*(BIKE.f||0))*Math.min(12000,(BIKE.km||0)*12):0;
-      const el=(TERR&&map.queryTerrainElevation?(map.queryTerrainElevation(BIKE.pos)||0):0)+alt,mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,el),s=mc.meterInMercatorCoordinateUnits()*(156543.03*Math.cos(BIKE.pos[1]*toR)/Math.pow(2,map.getZoom()))*(md==='train'?11:md==='flight'?30:md==='boat'?16:md==='car'?14:18);
+      const el=(TERR&&map.queryTerrainElevation?(map.queryTerrainElevation(BIKE.pos)||0):0)+alt,mc=maplibregl.MercatorCoordinate.fromLngLat(BIKE.pos,el),s=mc.meterInMercatorCoordinateUnits()*(156543.03*Math.cos(BIKE.pos[1]*toR)/Math.pow(2,map.getZoom()))*(md==='train'?11:md==='flight'?30:md==='boat'?16:md==='car'?14:md==='van'?14:md==='walk'?13:18);
       const M=new THREE.Matrix4().makeTranslation(mc.x,mc.y,mc.z).scale(new THREE.Vector3(s,-s,s)).multiply(new THREE.Matrix4().makeRotationX(Math.PI/2)).multiply(new THREE.Matrix4().makeRotationY(md==='road'?Math.PI-BIKE.head:Math.PI/2-BIKE.head));
       this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(M);this.renderer.resetState();this.renderer.render(this.scene,this.camera);map.triggerRepaint()}};
   map.addLayer(layer)}
@@ -293,17 +306,18 @@ $('cClose').onclick=()=>$('card').classList.add('off');
 function step(d){let {ti,si}=CUR;if(ti<0){ti=0;si=-1}si+=d;if(si>=TRIPS[ti].stops.length){ti++;si=0}if(si<0){ti--;if(ti<0)return;si=TRIPS[ti].stops.length-1}if(ti>=TRIPS.length)return;stopPlay();polClear();const s=TRIPS[ti].stops[si];
   /* Next: the bike rides the road to that stop, then shows its card. Back or a jump to another trip: the bike is placed at the stop. */
   const LI=TRIPS[ti].legs.findIndex(l=>l.to===si);if(d===1&&LI>=0){$('card').classList.add('off');PLAY.ti=ti;PLAY.li=LI;PLAY.km=0;PLAY.hold=0;CUR={ti,si:si-1};BIKE.hh=null;startPlay();PLAY.hop=true;return}
-  BIKE.vis=true;BIKE.mode=s.arrive==='boat'?'boat':s.vehicle==='car'?'car':'road';BIKE.pos=[+s.lng,+s.lat];PLAY.ti=ti;PLAY.li=LI+1;PLAY.km=0;PLAY.hold=0;
+  BIKE.vis=true;BIKE.mode=s.arrive==='boat'||s.arrive==='walk'?s.arrive:s.vehicle||'road';BIKE.pos=[+s.lng,+s.lat];PLAY.ti=ti;PLAY.li=LI+1;PLAY.km=0;PLAY.hold=0;
   const lg=TRIPS[ti].legs[LI];if(lg){const a=lg.pts.at(-2)||lg.pts[0],b=lg.pts.at(-1);BIKE.hh=BIKE.head=Math.atan2((b[0]-a[0])*Math.cos(b[1]*toR),b[1]-a[1])}
   showCard(ti,si);map.flyTo({center:[+s.lng,+s.lat],zoom:10,pitch:55,speed:1.2});map.triggerRepaint()}
 $('nextBtn').onclick=()=>step(1);$('prevBtn').onclick=()=>step(-1);
 
 /* ---------- timeline: one dot per trip ---------- */
-function buildTL(){const tl=$('tl'),t0=+TRIPS[0].start,t1=Math.max(+TRIPS.at(-1).start,t0+1);const pos=d=>4+(+d-t0)/(t1-t0)*92;let lastN=-99,lastY=null;
-  TRIPS.forEach((t,ti)=>{const L=pos(t.start);const b=document.createElement('button');b.className='d';b.style.left=L+'%';b.title=t.name;b.setAttribute('aria-label',t.name);b.onclick=()=>{stopPlay();fitTrip(ti);showCard(ti,0)};tl.appendChild(b);
+function tlIn(t){try{return inYear(t)}catch(e){return true}}
+function buildTL(){const tl=$('tl');tl.querySelectorAll('.d,.tn,.yr').forEach(e=>e.remove());const LT=TRIPS.filter(tlIn);if(!LT.length)return;const t0=+LT[0].start,t1=Math.max(+LT.at(-1).start,t0+1);const one=LT.length===1;const pos=d=>one?50:5+(+d-t0)/(t1-t0)*87;let lastN=-99,lastY=null;
+  TRIPS.forEach((t,ti)=>{if(!tlIn(t))return;const L=pos(t.start);const b=document.createElement('button');b.className='d';b.dataset.ti=ti;b.style.left=L+'%';b.title=t.name;b.setAttribute('aria-label',t.name);b.onclick=()=>{stopPlay();fitTrip(ti);showCard(ti,0)};tl.appendChild(b);
     if(L-lastN>=(innerWidth<760?14:7)){lastN=L;const e=document.createElement('span');e.className='tn';e.style.left=L+'%';e.textContent=tShort(t.name);tl.appendChild(e)}
     const y=t.start.getFullYear();if(y!==lastY){lastY=y;const e=document.createElement('span');e.className='yr';e.style.left=L+'%';e.textContent=y;tl.appendChild(e)}})}
-function setTL(ti){[...$('tl').querySelectorAll('.d')].forEach((b,i)=>b.classList.toggle('on',i===ti))}
+function setTL(ti){[...$('tl').querySelectorAll('.d')].forEach(b=>b.classList.toggle('on',+b.dataset.ti===ti))}
 function fitTrip(ti){const b=new maplibregl.LngLatBounds();TRIPS[ti].legs.forEach(l=>l.pts.forEach(p=>b.extend(p)));map.fitBounds(b,{padding:{top:90,bottom:90,left:40,right:innerWidth>760?420:40},pitch:30,duration:1400})}
 buildTL();
 $('allBtn').onclick=()=>{stopPlay();$('card').classList.add('off');setTL(-1);map.flyTo({center:[79,21.5],zoom:4,pitch:0,bearing:0})};
@@ -329,8 +343,8 @@ function sndSet(v,md){if(!SND.x)return;const t=SND.x.currentTime,on=SND.want&&PL
     const lfo=x.createOscillator();lfo.type='square';lfo.frequency.value=3;const dp=x.createGain();dp.gain.value=0;lfo.connect(dp);dp.connect(am.gain);
     n.connect(f);f.connect(am);am.connect(g);g.connect(SND.m);n.start();lfo.start();Object.assign(SND,{n2:n,f2:f,g2:g,l2:lfo,d2:dp})}
   /* engine tone: bike thump, boat outboard buzz, plane hum; train and plane add a noise layer (chug, jet roar), boat adds water wash */
-  const E={car:[34+Math.min(220,v)*.18,520,.07],road:[26+Math.min(220,v)*.33,260+Math.min(220,v)*5,.16],boat:[62,900,.07],flight:[110,500,.04],train:[40,300,0]}[md]||[30,300,0];
-  const N={car:[700,0,0,.05],road:[900,0,0,Math.min(.05,v/4000)],boat:[700,.35,.6,.09],flight:[1100,0,0,.14],train:[420,.5,3.2,.16]}[md]||[600,0,0,0];
+  const E={walk:[30,200,0],van:[30+Math.min(220,v)*.16,450,.08],car:[34+Math.min(220,v)*.18,520,.07],road:[26+Math.min(220,v)*.33,260+Math.min(220,v)*5,.16],boat:[62,900,.07],flight:[110,500,.04],train:[40,300,0]}[md]||[30,300,0];
+  const N={walk:[1800,.9,2.2,.05],van:[650,0,0,.06],car:[700,0,0,.05],road:[900,0,0,Math.min(.05,v/4000)],boat:[700,.35,.6,.09],flight:[1100,0,0,.14],train:[420,.5,3.2,.16]}[md]||[600,0,0,0];
   SND.o1.frequency.setTargetAtTime(E[0],t,.25);SND.o2.frequency.setTargetAtTime(E[0]/2,t,.25);SND.lfo.frequency.setTargetAtTime(E[0]/2,t,.25);SND.lp.frequency.setTargetAtTime(E[1],t,.3);
   SND.ng.gain.setTargetAtTime(0,t,.3);
   SND.f2.frequency.setTargetAtTime(N[0],t,.3);SND.d2.gain.setTargetAtTime(N[1],t,.3);SND.l2.frequency.setTargetAtTime(N[2]||1,t,.3);SND.g2.gain.setTargetAtTime(on?N[3]:0,t,.3);
@@ -346,10 +360,10 @@ function doneTrail(){const t=TRIPS[PLAY.ti],f=[];for(let i=0;i<PLAY.li;i++)if(t.
 function tick(now){if(!PLAY.on)return;const dt=Math.min(.1,(now-PLAY.last)/1000);PLAY.last=now;const t=TRIPS[PLAY.ti];
   if(PLAY.hold>0){sndSet(0,false);PLAY.hold-=dt;if(PLAY.hold<=0){$('card').classList.add('off');polClear()}requestAnimationFrame(tick);return}
   const l=t.legs[PLAY.li];const air=l.mode!=='road';const total=l.km,x=PLAY.km/Math.max(1,total);
-  /* road: one steady speed everywhere, only a small lift in the middle of long roads */const base=l.mode==='boat'?total/3.5:air?total/4:70,boost=air?1:1+Math.min(.3,total/800)*Math.sin(Math.PI*Math.min(1,Math.max(0,x)));const v=base*boost*(x<.04||x>.96?.6:1);
-  PLAY.km+=v*dt;sndSet(v,l.veh||l.mode);
-  if(PLAY.km>=total){PLAY.km=0;const s=t.stops[l.to];BIKE.pos=l.pts.at(-1);BIKE.mode=l.mode==='boat'?'boat':(l.veh||'road');PLAY.li++;
-    if(l.back){note((l.mode==='boat'?'Back at ':'Back in ')+l.back+(l.mode==='boat'?' by boat':''),2200);PLAY.hold=1.6}
+  /* road: one steady speed everywhere, only a small lift in the middle of long roads */const base=l.mode==='walk'?total/6:l.mode==='boat'?total/3.5:air?total/4:70,boost=air?1:1+Math.min(.3,total/800)*Math.sin(Math.PI*Math.min(1,Math.max(0,x)));const v=base*boost*(x<.04||x>.96?.6:1);
+  PLAY.km+=v*.85*dt;sndSet(v,l.veh||l.mode);
+  if(PLAY.km>=total){PLAY.km=0;const s=t.stops[l.to];BIKE.pos=l.pts.at(-1);BIKE.mode=l.mode==='boat'||l.mode==='walk'?l.mode:(l.veh||'road');PLAY.li++;
+    if(l.back){note((l.mode==='boat'?'Back at ':'Back in ')+l.back+(l.mode==='boat'?' by boat':l.mode==='walk'?' on foot':''),2200);PLAY.hold=1.6}
     if(l.to>=0){showCard(PLAY.ti,l.to);polShow(PLAY.ti,l.to);PLAY.hold=(s.photos||[]).length?4:2.2;if(PLAY.hop){PLAY.hop=false;PLAY.hold=0;stopPlay();doneTrail();return}}
     if(PLAY.li>=t.legs.length&&PLAY.only!=null){PLAY.li=0;PLAY.only=null;stopPlay();$('playBtn').innerHTML='▶ <span class="lbl">Ride</span>';note(t.name+' · back home in Hyderabad',3500);if(typeof recStop==='function')setTimeout(recStop,1500);setTimeout(()=>heroShow(true),1500);doneTrail();return}
     if(PLAY.li>=t.legs.length){PLAY.li=0;PLAY.ti++;while(PLAY.ti<TRIPS.length&&typeof inYear==='function'&&!inYear(TRIPS[PLAY.ti]))PLAY.ti++;if(PLAY.ti>=TRIPS.length){if(typeof recStop==='function')setTimeout(recStop,1500);if(typeof heroShow==='function')heroShow(true);PLAY.ti=0;stopPlay();$('playBtn').innerHTML='▶ <span class="lbl">Ride</span>';note('All trips ridden. Ride again from the start.');return}const nt=TRIPS[PLAY.ti];note('Next trip · '+nt.name,2500);setTL(PLAY.ti);PLAY.hold=1.2}
@@ -365,9 +379,9 @@ function tick(now){if(!PLAY.on)return;const dt=Math.min(.1,(now-PLAY.last)/1000)
   const hc=Math.hypot(c2[0]-c0[0],c2[1]-c0[1])>1e-6?Math.atan2((c2[0]-c0[0])*Math.cos(p[1]*toR),c2[1]-c0[1]):PLAY.bear;const off=wrap(hc-PLAY.bear);
   if(Math.abs(off)>.6)PLAY.turn=true;else if(Math.abs(off)<.08)PLAY.turn=false;
   if(PLAY.turn||air)PLAY.bear+=off*Math.min(1,dt*1.1);
-  const z=l.mode==='boat'?12.6:air?Math.max(5.2,8.6-Math.log2(1+total/200)):10.6;
-  map.jumpTo({center:p,bearing:PLAY.bear/toR,pitch:air&&l.mode!=='boat'?35:62,zoom:map.getZoom()+(z-map.getZoom())*Math.min(1,dt*2)});
-  setTL(PLAY.ti);$('when').firstChild.textContent=MON[t.start.getMonth()]+' '+t.start.getFullYear();$('when').lastChild.textContent=l.to>=0?(l.mode==='boat'?'boat to ':'to ')+t.stops[l.to].place:l.back?(l.mode==='boat'?'boat back to ':'back to ')+l.back:'heading home';
+  const z=l.mode==='walk'?13.2:l.mode==='boat'?12.6:air?Math.max(5.2,8.6-Math.log2(1+total/200)):10.6;
+  map.jumpTo({center:p,bearing:PLAY.bear/toR,pitch:air&&l.mode!=='boat'&&l.mode!=='walk'?35:62,zoom:map.getZoom()+(z-map.getZoom())*Math.min(1,dt*2)});
+  setTL(PLAY.ti);$('when').firstChild.textContent=MON[t.start.getMonth()]+' '+t.start.getFullYear();$('when').lastChild.textContent=l.lbl?l.lbl:l.to>=0?(l.mode==='boat'?'boat to ':l.mode==='walk'?'walking to ':'to ')+t.stops[l.to].place:l.back?(l.mode==='boat'?'boat back to ':l.mode==='walk'?'walking back to ':'back to ')+l.back:'heading home';
   if((now|0)%3===0)doneTrail();map.triggerRepaint();requestAnimationFrame(tick)}
 /* Google-Maps-style gestures: all MapLibre handlers on, plus two-finger tap to zoom out; any touch on the map pauses the ride */
 ['dragPan','scrollZoom','boxZoom','dragRotate','keyboard','doubleClickZoom','touchZoomRotate','touchPitch'].forEach(h=>{try{map[h].enable()}catch(e){}});
@@ -464,7 +478,7 @@ function renderHero(){const ts=TRIPS.filter(inYear);$('htitle').textContent=YEAR
   applyYear()}
 function applyYear(){const names=TRIPS.filter(inYear).map(t=>t.name),f=YEAR==='all'?null:['in',['get','t'],['literal',names]];['route-glow','route','jump'].forEach(id=>{try{if(map.getLayer(id))map.setFilter(id,f)}catch(e){}});
   let k=0;TRIPS.forEach(t=>t.stops.forEach(()=>{const m=MK[k++];if(m)m.getElement().style.display=inYear(t)?'':'none'}));
-  [...$('tl').querySelectorAll('.d')].forEach((b,i)=>b.style.opacity=inYear(TRIPS[i])?1:.25)}
+  buildTL();setTL(PLAY.on?PLAY.ti:CUR.ti)}
 function setYear(v){YEAR=v;try{history.replaceState(null,'',v==='all'?location.pathname+location.search:'#'+v)}catch(e){}stopPlay();renderHero();
   homeFit(1200)}
 /* frame the trips beside the home panel (to its right on a computer, above it on a phone) */

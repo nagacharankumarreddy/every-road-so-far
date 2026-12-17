@@ -1322,7 +1322,7 @@
       "note": "Flew into Delhi and headed north for Haridwar.",
       "photos": [],
       "arrive": "flight",
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd1",
@@ -1344,15 +1344,15 @@
           "lng": 77.7145
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd2",
       "trip": "Char Dham Yatra · May 2026",
       "place": "Yamunotri",
       "state": "Uttarakhand",
-      "lat": 30.9998,
-      "lng": 78.463,
+      "lat": 31.0141,
+      "lng": 78.46,
       "from": "2026-05-08",
       "to": "2026-05-09",
       "kind": "temple",
@@ -1370,14 +1370,28 @@
           "place": "Yamuna valley",
           "lat": 30.6777,
           "lng": 78.0684
-        },
-        {
-          "place": "Janki Chatti",
-          "lat": 30.9787,
-          "lng": 78.4401
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van",
+      "arrive": "walk",
+      "back": "walk",
+      "walkFrom": {
+        "place": "Janki Chatti",
+        "lat": 30.9787,
+        "lng": 78.4401
+      },
+      "walkVia": [
+        {
+          "place": "Bhairon Ghati",
+          "lat": 30.985,
+          "lng": 78.447
+        },
+        {
+          "place": "Bhanoli",
+          "lat": 31.0,
+          "lng": 78.453
+        }
+      ]
     },
     {
       "id": "cd3",
@@ -1404,7 +1418,7 @@
           "lng": 78.4099
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd4",
@@ -1439,7 +1453,7 @@
           "lng": 78.5254
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd5",
@@ -1466,7 +1480,7 @@
           "lng": 78.4037
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd6",
@@ -1488,7 +1502,7 @@
           "lng": 78.8787
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd7",
@@ -1509,11 +1523,6 @@
           "place": "Agastyamuni",
           "lat": 30.3937,
           "lng": 79.0301
-        },
-        {
-          "place": "Gaurikund",
-          "lat": 30.6568,
-          "lng": 79.0303
         }
       ],
       "viaOut": [
@@ -1528,7 +1537,31 @@
           "lng": 78.9765
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van",
+      "arrive": "walk",
+      "back": "walk",
+      "walkFrom": {
+        "place": "Gaurikund",
+        "lat": 30.6568,
+        "lng": 79.0303
+      },
+      "walkVia": [
+        {
+          "place": "Jungle Chatti",
+          "lat": 30.68,
+          "lng": 79.043
+        },
+        {
+          "place": "Bhimbali",
+          "lat": 30.699,
+          "lng": 79.052
+        },
+        {
+          "place": "Linchauli",
+          "lat": 30.72,
+          "lng": 79.06
+        }
+      ]
     },
     {
       "id": "cd8",
@@ -1560,7 +1593,7 @@
           "lng": 79.4507
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd9",
@@ -1575,7 +1608,7 @@
       "note": "Bhim Pul over the Saraswati, the Pandava statues and Vyas Gufa.",
       "photos": [],
       "time": "11:42",
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd10",
@@ -1612,7 +1645,7 @@
           "lng": 79.2166
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd11",
@@ -1627,7 +1660,7 @@
       "note": "The Ganga rafting stretch, Rishikesh at night and a riverside camp.",
       "photos": [],
       "time": "17:07",
-      "vehicle": "car"
+      "vehicle": "van"
     },
     {
       "id": "cd12",
@@ -1649,7 +1682,7 @@
           "lng": 78.1755
         }
       ],
-      "vehicle": "car"
+      "vehicle": "van"
     }
   ]
 }
