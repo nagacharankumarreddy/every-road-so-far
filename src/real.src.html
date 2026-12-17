@@ -414,7 +414,7 @@ function tick(now){if(!PLAY.on)return;const dt=Math.min(.1,(now-PLAY.last)/1000)
   if(REC&&REC.on&&REC.mr){let ok=true;try{ok=map.areTilesLoaded()}catch(e){}if(!ok&&(REC.wait=(REC.wait||0)+dt)<(innerWidth<=760?1.2:3)){if(innerWidth>760&&REC.mr.state==='recording')try{REC.mr.pause()}catch(e){}requestAnimationFrame(tick);return}REC.wait=0;if(REC.mr.state==='paused')try{REC.mr.resume()}catch(e){}}
   const l=t.legs[PLAY.li];const air=l.mode!=='road';const total=l.km,x=PLAY.km/Math.max(1,total);
   /* road: one steady speed everywhere, only a small lift in the middle of long roads */const base=l.mode==='walk'?total/6:l.mode==='boat'?total/3.5:air?total/4:70,boost=air?1:1+Math.min(.3,total/800)*Math.sin(Math.PI*Math.min(1,Math.max(0,x)));const v=base*boost*(x<.04||x>.96?.6:1);
-  PLAY.km+=v*.85*dt*(PLAY.spd||1);sndSet(v,l.veh||l.mode);
+  PLAY.km+=v*.425*dt*(PLAY.spd||1);sndSet(v,l.veh||l.mode);
   if(PLAY.km>=total){PLAY.km=0;const s=t.stops[l.to];BIKE.pos=l.pts.at(-1);BIKE.mode=l.mode==='boat'||l.mode==='walk'?l.mode:(l.veh||'road');PLAY.li++;
     if(l.back){note((l.mode==='boat'?'Back at ':'Back in ')+l.back+(l.mode==='boat'?' by boat':l.mode==='walk'?' on foot':''),2200);PLAY.hold=1.6}
     if(l.to>=0){showCard(PLAY.ti,l.to);polShow(PLAY.ti,l.to);PLAY.hold=(s.photos||[]).length?4:2.2;if(PLAY.hop){PLAY.hop=false;PLAY.hold=0;stopPlay();doneTrail();return}}
