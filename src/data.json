@@ -670,7 +670,9 @@
       "to": "2026-09-08",
       "kind": "hills",
       "note": "Mulshi lake backwaters and the Savlya Ghat valley trek.",
-      "photos": [],
+      "photos": [
+        "pics/mulshi-and-savlya-ghat-mxrkb7dw0.jpg"
+      ],
       "time": "13:29",
       "via": [
         {
@@ -1288,7 +1290,7 @@
         },
         {
           "place": "Bhanoli",
-          "lat": 31.0,
+          "lat": 31,
           "lng": 78.453
         }
       ]
@@ -1585,5 +1587,5 @@
       "vehicle": "van"
     }
   ],
-  "rev": 1797497499187
+  "rev": 1797512129060
 }
