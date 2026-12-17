@@ -13,3 +13,6 @@ if 'maplibre' not in old:  # index.html was just rebuilt by build.py: keep the 3
 (R/'real').mkdir(exist_ok=True)
 (R/'real/index.html').write_text('<!doctype html><meta charset=utf8><meta http-equiv="refresh" content="0;url=../"><link rel="canonical" href="../"><a href="../">Moved to the main page</a>', encoding='utf-8')
 print('built index.html (real map), real/ redirect')
+
+import subprocess, sys
+subprocess.run([sys.executable, str(R/'tools/share_cards.py')], check=True)
