@@ -41,7 +41,7 @@ html,body{margin:0;height:100%;background:var(--bar);font-family:Inter,system-ui
 
 </style>
 <div id="map"></div>
-<header id="top"><div id="brand">charan_chapters<small>Real map preview</small></div><div id="tools"><button class="btn ghost" id="allBtn" type="button">All trips</button><button class="btn hot" id="playBtn" type="button">▶ <span class="lbl">Ride</span></button></div></header>
+<header id="top"><div id="brand">charan_chapters<small>Real map preview</small></div><div id="tools"><button class="btn ghost" id="allBtn" type="button">All trips</button><button class="btn ghost" id="sndBtn" type="button" aria-label="Engine sound" title="Engine sound">🔊</button><button class="btn hot" id="playBtn" type="button">▶ <span class="lbl">Ride</span></button></div></header>
 <article id="card" class="off" aria-live="polite"><button id="cClose" type="button" aria-label="Close card">×</button><div id="shots"></div><div id="cbody"><div id="cmeta"><span id="ctrip"></span><span id="cdate"></span></div><div id="cplace"></div><div id="cstate"></div><p id="cnote"></p><div id="cnav"><button class="btn ghost" id="prevBtn" type="button">←</button><button class="btn hot" id="nextBtn" type="button">Next →</button></div></div></article>
 <footer id="bar"><div id="when">India<small>All trips</small></div><div id="tl"><div class="rail"></div></div></footer>
 <div id="note"></div>
@@ -146,7 +146,12 @@ function showCard(ti,si){const t=TRIPS[ti],s=t&&t.stops[si];if(!s)return;CUR={ti
   const sh=$('shots');sh.textContent='';(s.photos||[]).forEach(id=>{const im=new Image();im.alt=s.place;im.loading='lazy';im.src=imgUrl(id);const m=/#f=(\d+),(\d+)/.exec(id);if(m)im.style.objectPosition=m[1]+'% '+m[2]+'%';sh.appendChild(im)});sh.style.display=(s.photos||[]).length?'':'none';
   $('card').classList.remove('off');setTL(ti);$('when').firstChild.textContent=MON[pd(s.from).getMonth()]+' '+pd(s.from).getFullYear();$('when').lastChild.textContent=s.place}
 $('cClose').onclick=()=>$('card').classList.add('off');
-function step(d){let {ti,si}=CUR;if(ti<0){ti=0;si=-1}si+=d;if(si>=TRIPS[ti].stops.length){ti++;si=0}if(si<0){ti--;if(ti<0)return;si=TRIPS[ti].stops.length-1}if(ti>=TRIPS.length)return;stopPlay();const s=TRIPS[ti].stops[si];showCard(ti,si);map.flyTo({center:[+s.lng,+s.lat],zoom:10,pitch:55,speed:1.2})}
+function step(d){let {ti,si}=CUR;if(ti<0){ti=0;si=-1}si+=d;if(si>=TRIPS[ti].stops.length){ti++;si=0}if(si<0){ti--;if(ti<0)return;si=TRIPS[ti].stops.length-1}if(ti>=TRIPS.length)return;stopPlay();const s=TRIPS[ti].stops[si];
+  /* Next: the bike rides the road to that stop, then shows its card. Back or a jump to another trip: the bike is placed at the stop. */
+  if(d===1&&TRIPS[ti].legs[si]){$('card').classList.add('off');PLAY.ti=ti;PLAY.li=si;PLAY.km=0;PLAY.hold=0;CUR={ti,si:si-1};BIKE.hh=null;startPlay();PLAY.hop=true;return}
+  BIKE.vis=true;BIKE.pos=[+s.lng,+s.lat];PLAY.ti=ti;PLAY.li=si+1;PLAY.km=0;PLAY.hold=0;
+  const lg=TRIPS[ti].legs[si];if(lg){const a=lg.pts.at(-2)||lg.pts[0],b=lg.pts.at(-1);BIKE.hh=BIKE.head=Math.atan2((b[0]-a[0])*Math.cos(b[1]*toR),b[1]-a[1])}
+  showCard(ti,si);map.flyTo({center:[+s.lng,+s.lat],zoom:10,pitch:55,speed:1.2});map.triggerRepaint()}
 $('nextBtn').onclick=()=>step(1);$('prevBtn').onclick=()=>step(-1);
 
 /* ---------- timeline: one dot per trip ---------- */
@@ -162,18 +167,36 @@ $('allBtn').onclick=()=>{stopPlay();$('card').classList.add('off');setTL(-1);map
 /* ---------- ride ---------- */
 const PLAY={on:false,ti:0,li:0,km:0,hold:0,last:0,bear:0};
 const at=(l,km)=>{const c=l.cum;let i=1;while(i<c.length-1&&c[i]<km)i++;const f=(km-c[i-1])/Math.max(1e-6,c[i]-c[i-1]),a=l.pts[i-1],b=l.pts[i];return [[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],Math.atan2((b[0]-a[0])*Math.cos(a[1]*toR),b[1]-a[1])]};
-function startPlay(){if(PLAY.on)return;if(CUR.ti>=0&&PLAY.ti!==CUR.ti){PLAY.ti=CUR.ti;PLAY.li=Math.max(0,CUR.si+1);PLAY.km=0}PLAY.on=true;PLAY.last=performance.now();BIKE.vis=true;$('playBtn').innerHTML='❚❚ <span class="lbl">Pause</span>';$('card').classList.add('off');requestAnimationFrame(tick)}
-function stopPlay(){PLAY.on=false;$('playBtn').innerHTML='▶ <span class="lbl">Resume</span>'}
+/* ---------- engine sound: a single-cylinder thump whose pitch follows the bike's speed ---------- */
+const SND={want:(()=>{try{return localStorage.getItem('rideSnd')!=='off'}catch(e){return true}})()};
+function sndInit(){if(SND.x||!SND.want)return;try{const x=new(window.AudioContext||window.webkitAudioContext)();
+  const m=x.createGain();m.gain.value=0;m.connect(x.destination);
+  const lp=x.createBiquadFilter();lp.type='lowpass';lp.frequency.value=400;lp.Q.value=4;
+  const am=x.createGain();am.gain.value=.6;lp.connect(am);am.connect(m);
+  const o1=x.createOscillator();o1.type='sawtooth';const o2=x.createOscillator();o2.type='square';const g2=x.createGain();g2.gain.value=.5;
+  o1.connect(lp);o2.connect(g2);g2.connect(lp);
+  const lfo=x.createOscillator();lfo.type='sine';const ld=x.createGain();ld.gain.value=.45;lfo.connect(ld);ld.connect(am.gain);
+  const n=x.createBufferSource(),nb=x.createBuffer(1,x.sampleRate,x.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;n.buffer=nb;n.loop=true;
+  const nf=x.createBiquadFilter();nf.type='bandpass';nf.frequency.value=900;const ng=x.createGain();ng.gain.value=0;n.connect(nf);nf.connect(ng);ng.connect(m);
+  [o1,o2,lfo,n].forEach(o=>o.start());Object.assign(SND,{x,m,lp,o1,o2,lfo,ng});sndSet(0,false)}catch(e){}}
+function sndSet(v,air){if(!SND.x)return;const t=SND.x.currentTime,on=SND.want&&PLAY.on;
+  const f=26+Math.min(220,v)*.33;SND.o1.frequency.setTargetAtTime(f,t,.25);SND.o2.frequency.setTargetAtTime(f/2,t,.25);SND.lfo.frequency.setTargetAtTime(f/2,t,.25);
+  SND.lp.frequency.setTargetAtTime(260+Math.min(220,v)*5,t,.3);SND.ng.gain.setTargetAtTime(on?(air?.05:Math.min(.05,v/4000)):0,t,.3);
+  SND.m.gain.setTargetAtTime(on?(air?.03:.16):0,t,on?.25:.15)}
+function sndBtn(){$('sndBtn').textContent=SND.want?'🔊':'🔇'}sndBtn();
+$('sndBtn').onclick=()=>{SND.want=!SND.want;try{localStorage.setItem('rideSnd',SND.want?'on':'off')}catch(e){}sndBtn();if(SND.want){sndInit();if(SND.x&&SND.x.state==='suspended')SND.x.resume()}sndSet(0,false)};
+function startPlay(){if(PLAY.on)return;if(CUR.ti>=0&&PLAY.ti!==CUR.ti){PLAY.ti=CUR.ti;PLAY.li=Math.max(0,CUR.si+1);PLAY.km=0}PLAY.on=true;PLAY.last=performance.now();sndInit();if(SND.x&&SND.x.state==='suspended')SND.x.resume();BIKE.vis=true;$('playBtn').innerHTML='❚❚ <span class="lbl">Pause</span>';$('card').classList.add('off');requestAnimationFrame(tick)}
+function stopPlay(){PLAY.on=false;PLAY.hop=false;sndSet(0,false);$('playBtn').innerHTML='▶ <span class="lbl">Resume</span>'}
 $('playBtn').onclick=()=>PLAY.on?stopPlay():startPlay();
 function doneTrail(){const t=TRIPS[PLAY.ti],f=[];for(let i=0;i<PLAY.li;i++)if(t.legs[i].mode==='road')f.push(t.legs[i].pts);const l=t.legs[PLAY.li];if(l&&l.mode==='road'){const pts=l.pts.filter((p,k)=>l.cum[k]<=PLAY.km);pts.push(BIKE.pos);if(pts.length>1)f.push(pts)}
   const s=map.getSource('done');if(s)s.setData({type:'FeatureCollection',features:f.map(c=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}))})}
 function tick(now){if(!PLAY.on)return;const dt=Math.min(.1,(now-PLAY.last)/1000);PLAY.last=now;const t=TRIPS[PLAY.ti];
-  if(PLAY.hold>0){PLAY.hold-=dt;if(PLAY.hold<=0)$('card').classList.add('off');requestAnimationFrame(tick);return}
+  if(PLAY.hold>0){sndSet(0,false);PLAY.hold-=dt;if(PLAY.hold<=0)$('card').classList.add('off');requestAnimationFrame(tick);return}
   const l=t.legs[PLAY.li];const air=l.mode!=='road';const total=l.km,x=PLAY.km/Math.max(1,total);
-  const base=air?total/4:60,boost=air?1:1+Math.min(2.5,total/150)*Math.sin(Math.PI*Math.min(1,Math.max(0,x)));const v=base*boost*(x<.04||x>.96?.6:1);
-  PLAY.km+=v*dt;
+  /* road: one steady speed everywhere, only a small lift in the middle of long roads */const base=air?total/4:70,boost=air?1:1+Math.min(.3,total/800)*Math.sin(Math.PI*Math.min(1,Math.max(0,x)));const v=base*boost*(x<.04||x>.96?.6:1);
+  PLAY.km+=v*dt;sndSet(air?0:v,air);
   if(PLAY.km>=total){PLAY.km=0;const s=t.stops[l.to];BIKE.pos=l.pts.at(-1);PLAY.li++;
-    if(l.to>=0){showCard(PLAY.ti,l.to);PLAY.hold=(s.photos||[]).length?4:2.2}
+    if(l.to>=0){showCard(PLAY.ti,l.to);PLAY.hold=(s.photos||[]).length?4:2.2;if(PLAY.hop){PLAY.hop=false;PLAY.hold=0;stopPlay();doneTrail();return}}
     if(PLAY.li>=t.legs.length){PLAY.li=0;PLAY.ti++;if(PLAY.ti>=TRIPS.length){PLAY.ti=0;stopPlay();$('playBtn').innerHTML='▶ <span class="lbl">Ride</span>';note('All trips ridden. Ride again from the start.');return}const nt=TRIPS[PLAY.ti];note('Next trip · '+nt.name,2500);setTL(PLAY.ti);PLAY.hold=1.2}
     doneTrail();requestAnimationFrame(tick);return}
   const [p]=at(l,PLAY.km);BIKE.pos=p;
@@ -196,4 +219,4 @@ try{map.touchZoomRotate.enableRotation()}catch(e){}
   c.addEventListener('touchmove',e=>{if(e.touches.length===2&&mid){const [a,b]=e.touches;mv+=Math.hypot((a.clientX+b.clientX)/2-mid[0],(a.clientY+b.clientY)/2-mid[1]);mid=[(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]}},{passive:true});
   c.addEventListener('touchend',e=>{if(mid&&e.touches.length<2){if(performance.now()-t0<250&&mv<12){const r=c.getBoundingClientRect();map.easeTo({zoom:map.getZoom()-1,around:map.unproject([mid[0]-r.left,mid[1]-r.top]),duration:300})}mid=null}},{passive:true});})();
 </script>
-<div id="ver" style="position:fixed;right:6px;bottom:2px;z-index:99;font:600 10px system-ui,sans-serif;color:rgba(255,255,255,.55);pointer-events:none;letter-spacing:.02em">17 Dec 00:29</div>
+<div id="ver" style="position:fixed;right:6px;bottom:2px;z-index:99;font:600 10px system-ui,sans-serif;color:rgba(255,255,255,.55);pointer-events:none;letter-spacing:.02em">17 Dec 11:13</div>
