@@ -158,11 +158,11 @@ const cumOf=l=>{l.cum=[0];for(let k=1;k<l.pts.length;k++)l.cum.push(l.cum[k-1]+h
 function roadFC(){const f=[];TRIPS.forEach(t=>t.legs.forEach(l=>{if(l.mode==='road')f.push({type:'Feature',properties:{c:t.col,t:t.name},geometry:{type:'LineString',coordinates:l.pts}})}));return{type:'FeatureCollection',features:f}}
 async function snapRoads(){let dirty=0;const push=()=>{if(dirty){dirty=0;const s=map.getSource('routes');if(s)s.setData(roadFC())}};
   for(const [ti,t] of TRIPS.entries())for(const [li,l] of t.legs.entries()){if(l.mode!=='road'||!l.wp||l.wp.length<2)continue;
-    const key='osrm1:'+l.wp.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(';');let c=null;try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
-    if(!c){try{const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+l.wp.map(p=>p[0].toFixed(5)+','+p[1].toFixed(5)).join(';')+'?overview=full&geometries=geojson');if(!r.ok)throw 0;const j=await r.json();c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;
-      if(c&&c.length>2){const st=Math.max(1,Math.ceil(c.length/600));c=c.filter((q,k)=>k%st===0||k===c.length-1).map(q=>[+q[0].toFixed(5),+q[1].toFixed(5)]);try{localStorage.setItem(key,JSON.stringify(c))}catch(e){}}else c=null}catch(e){c=null}await new Promise(r=>setTimeout(r,350))}
-    if(c&&!(PLAY.on&&PLAY.ti===ti&&PLAY.li===li)){c[0]=l.wp[0];c[c.length-1]=l.wp.at(-1);l.pts=c;cumOf(l);dirty=1;if(dirty&&li%4===0)push()}}
-  push()}
+    const key='osrm2:'+l.wp.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(';');let c=null,dk=0;try{const o=JSON.parse(localStorage.getItem(key)||'null');if(o&&o.c){c=o.c;dk=o.d}}catch(e){}
+    if(!c){try{const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+l.wp.map(p=>p[0].toFixed(5)+','+p[1].toFixed(5)).join(';')+'?overview=full&geometries=geojson');if(!r.ok)throw 0;const j=await r.json();c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;dk=j.routes&&j.routes[0]?j.routes[0].distance/1000:0;
+      if(c&&c.length>2){const st=Math.max(1,Math.ceil(c.length/600));c=c.filter((q,k)=>k%st===0||k===c.length-1).map(q=>[+q[0].toFixed(5),+q[1].toFixed(5)]);try{localStorage.setItem(key,JSON.stringify({c,d:dk}))}catch(e){}}else c=null}catch(e){c=null}await new Promise(r=>setTimeout(r,350))}
+    if(c&&!(PLAY.on&&PLAY.ti===ti&&PLAY.li===li)){c[0]=l.wp[0];c[c.length-1]=l.wp.at(-1);l.pts=c;cumOf(l);if(dk)l.rkm=dk;dirty=1;if(dirty&&li%4===0)push()}}
+  push();if(typeof heroStats==='function')heroStats()}
 /* stop dots + names (HTML markers keep the glowing pulse) */
 const MK=[];
 function addDots(){const hm=document.createElement('div');hm.className='dot home';hm.title='Hyderabad';new maplibregl.Marker({element:hm}).setLngLat(HP).addTo(map);
@@ -412,9 +412,11 @@ $('cPhotos').onclick=e=>{e.stopPropagation();phOpen()};
 let YEAR=(/^#(\d{4})$/.exec(location.hash)||[])[1]||'all';const YEARS=[...new Set(TRIPS.map(t=>String(t.start.getFullYear())))].sort();if(YEAR!=='all'&&!YEARS.includes(YEAR))YEAR='all';
 const inYear=t=>YEAR==='all'||String(t.start.getFullYear())===YEAR;
 function heroShow(on){$('hero').classList.toggle('off',!on)}
+/* km = real road distance (OpenStreetMap routing) of every road and boat leg; until routing answers, the drawn road length */
+function heroStats(){const ts=TRIPS.filter(inYear),places=new Set(),states=new Set();let km=0,real=true;ts.forEach(t=>{t.stops.forEach(s=>{places.add(s.place);if(s.state)states.add(s.state)});t.legs.forEach(l=>{if(l.mode==='road'){km+=l.rkm||l.km;if(!l.rkm)real=false}else if(l.mode==='boat')km+=l.km})});
+  const r=km>=1000?Math.round(km/10)*10:Math.round(km);$('hstats').innerHTML='';[[places.size,places.size===1?'place':'places'],[states.size,states.size===1?'state':'states'],[r.toLocaleString('en-IN'),real?'km on the road':'km, about']].forEach(([n,l])=>{const d=document.createElement('div'),b=document.createElement('strong');b.textContent=n;d.appendChild(b);d.appendChild(document.createTextNode(l));$('hstats').appendChild(d)})}
 function renderHero(){const ts=TRIPS.filter(inYear);$('htitle').textContent=YEAR==='all'?'Every road so far':YEAR+' on the road';
-  const places=new Set(),states=new Set();let km=0;ts.forEach(t=>{t.stops.forEach(s=>{places.add(s.place);if(s.state)states.add(s.state)});t.legs.forEach(l=>{if(l.mode==='road')km+=l.km})});
-  const r=km>=1000?Math.round(km/100)*100:Math.round(km/10)*10;$('hstats').innerHTML='';[[places.size,'places'],[states.size,'states'],[r.toLocaleString('en-IN'),'km, about']].forEach(([n,l])=>{const d=document.createElement('div'),b=document.createElement('strong');b.textContent=n;d.appendChild(b);d.appendChild(document.createTextNode(l));$('hstats').appendChild(d)});
+  heroStats();
   const y=$('years');y.textContent='';if(YEARS.length>1)['all'].concat(YEARS).forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v==='all'?'All years':v;b.setAttribute('aria-pressed',String(v===YEAR));b.onclick=()=>setYear(v);y.appendChild(b)});
   const c=$('tchips');c.textContent='';TRIPS.forEach((t,ti)=>{if(!inYear(t))return;const b=document.createElement('button');b.type='button';const d=document.createElement('span');d.className='tdot';d.style.background=t.col;b.appendChild(d);b.appendChild(document.createTextNode(t.name));b.onclick=()=>{stopPlay();heroShow(false);fitTrip(ti);showCard(ti,0)};c.appendChild(b)});
   applyYear()}
@@ -422,11 +424,13 @@ function applyYear(){const names=TRIPS.filter(inYear).map(t=>t.name),f=YEAR==='a
   let k=0;TRIPS.forEach(t=>t.stops.forEach(()=>{const m=MK[k++];if(m)m.getElement().style.display=inYear(t)?'':'none'}));
   [...$('tl').querySelectorAll('.d')].forEach((b,i)=>b.style.opacity=inYear(TRIPS[i])?1:.25)}
 function setYear(v){YEAR=v;try{history.replaceState(null,'',v==='all'?location.pathname+location.search:'#'+v)}catch(e){}stopPlay();renderHero();
-  const b=new maplibregl.LngLatBounds();TRIPS.filter(inYear).forEach(t=>t.legs.forEach(l=>l.pts.forEach(p=>b.extend(p))));if(!b.isEmpty())map.fitBounds(b,{padding:{top:80,bottom:innerWidth>760?140:340,left:innerWidth>760?520:30,right:40},pitch:0,bearing:0,duration:1200})}
+  homeFit(1200)}
+/* frame the trips beside the home panel (to its right on a computer, above it on a phone) */
+function homeFit(ms){const b=new maplibregl.LngLatBounds();TRIPS.filter(inYear).forEach(t=>t.legs.forEach(l=>l.pts.forEach(p=>b.extend(p))));if(b.isEmpty())return;const w=innerWidth>760,hb=$('hero').getBoundingClientRect();map.fitBounds(b,{padding:{top:w?80:120,bottom:w?90:Math.min(innerHeight*.6,innerHeight-hb.top+20),left:w?Math.min(innerWidth*.5,hb.right+30):30,right:w?50:30},pitch:0,bearing:0,duration:ms})}
 map.on('style.load',applyYear);
 $('heroPlay').onclick=()=>{const ti=TRIPS.findIndex(inYear);if(ti<0)return;PLAY.ti=ti;PLAY.li=0;PLAY.km=0;PLAY.hold=0;CUR={ti,si:-1};BIKE.hh=null;heroShow(false);startPlay()};
 $('hClose').onclick=()=>heroShow(false);
-{const ab=$('allBtn').onclick;$('allBtn').onclick=()=>{ab();heroShow(true)}}
+$('allBtn').onclick=()=>{stopPlay();$('card').classList.add('off');setTL(-1);heroShow(true);homeFit(1200)};
 $('cClose').addEventListener('click',()=>{if(!PLAY.on)heroShow(true)});
 /* record the ride as a video (the map, vehicles and routes; with sound if it is on) */
 const REC={on:false};
@@ -436,5 +440,5 @@ $('recBtn').onclick=()=>{if(REC.on){recStop();return}const cv=map.getCanvas();if
   const mime=['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';const ch=[];let mr;try{mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:8e6}:undefined)}catch(e){note('Could not start recording here.',4000);return}
   mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};mr.onstop=()=>{const bl=new Blob(ch,{type:mr.mimeType||'video/webm'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='charan-ride-'+(YEAR==='all'?'all':YEAR)+(/mp4/.test(bl.type)?'.mp4':'.webm');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);note('Video saved to your downloads.',4000)};
   REC.mr=mr;REC.on=true;mr.start(1000);$('recBtn').classList.add('on');$('recBtn').querySelector('span').textContent='Stop recording';$('heroPlay').onclick()};
-renderHero();
+renderHero();homeFit(0);
 </script>
