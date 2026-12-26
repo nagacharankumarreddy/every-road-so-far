@@ -385,7 +385,7 @@ function buildTL(){const tl=$('tl');tl.querySelectorAll('.d,.tn,.yr').forEach(e=
 function setTL(ti){[...$('tl').querySelectorAll('.d')].forEach(b=>b.classList.toggle('on',+b.dataset.ti===ti))}
 function fitTrip(ti){const b=new maplibregl.LngLatBounds();TRIPS[ti].legs.forEach(l=>l.pts.forEach(p=>b.extend(p)));map.fitBounds(b,{padding:{top:90,bottom:90,left:40,right:innerWidth>760?420:40},pitch:30,duration:1400})}
 buildTL();
-$('allBtn').onclick=()=>{SEL=-1;renderHero();stopPlay();$('card').classList.add('off');setTL(-1);map.flyTo({center:[79,21.5],zoom:4,pitch:0,bearing:0})};
+$('allBtn').onclick=()=>{SEL=-1;PLAY.uz=null;renderHero();stopPlay();$('card').classList.add('off');setTL(-1);map.flyTo({center:[79,21.5],zoom:4,pitch:0,bearing:0})};
 
 /* ---------- ride ---------- */
 const PLAY={on:false,ti:0,li:0,km:0,hold:0,last:0,bear:0};
@@ -448,15 +448,20 @@ function tick(now){if(PLAY.on)map.triggerRepaint();if(!PLAY.on)return;const dt=M
   if(PLAY.turn||air)PLAY.bear+=off*Math.min(1,dt*1.1);
   const z=l.mode==='walk'?13.2:l.mode==='boat'?12.6:air?Math.max(5.2,8.6-Math.log2(1+total/200)):10.6;
   /* if this whole stretch fits on screen, hold the map still and let only the vehicle move */
-  const lk=PLAY.ti+':'+PLAY.li;if(PLAY.camLeg!==lk){PLAY.camLeg=lk;PLAY.still=false;try{map.setPadding({top:0,bottom:0,left:0,right:0});const b=new maplibregl.LngLatBounds();l.pts.forEach(q=>b.extend(q));const ph=innerWidth<=760,cam=map.cameraForBounds(b,{padding:{top:ph?190:150,bottom:ph?110:120,left:ph?40:80,right:ph?40:80},bearing:0});
+  if(PLAY.uz!=null){/* zoomed out by the person: keep their zoom and angle, move the map only when the vehicle nears the edge */
+    const pt=map.project(p),W=innerWidth,H=innerHeight;if(pt.x<W*.15||pt.x>W*.85||pt.y<H*.2||pt.y>H*.82)map.easeTo({center:p,zoom:PLAY.uz,padding:{top:0,bottom:0,left:0,right:0},duration:700});PLAY.camLeg=null}
+  else{  const lk=PLAY.ti+':'+PLAY.li;if(PLAY.camLeg!==lk){PLAY.camLeg=lk;PLAY.still=false;try{map.setPadding({top:0,bottom:0,left:0,right:0});const b=new maplibregl.LngLatBounds();l.pts.forEach(q=>b.extend(q));const ph=innerWidth<=760,cam=map.cameraForBounds(b,{padding:{top:ph?190:150,bottom:ph?110:120,left:ph?40:80,right:ph?40:80},bearing:0});
     if(cam&&cam.zoom>=Math.min(z-1.2,7.6)){PLAY.still=true;map.easeTo({center:cam.center,zoom:Math.min(cam.zoom,z+1.5),bearing:0,pitch:air?20:40,padding:{top:0,bottom:0,left:0,right:0},duration:1100})}}catch(e){}}
-  if(!PLAY.still)map.jumpTo({center:p,padding:{top:Math.round(innerHeight*(innerWidth<=760?.42:.32)),bottom:0,left:0,right:0},bearing:PLAY.bear/toR,pitch:air&&l.mode!=='boat'&&l.mode!=='walk'?35:62,zoom:map.getZoom()+(z-map.getZoom())*Math.min(1,dt*2)});
+  if(!PLAY.still)map.jumpTo({center:p,padding:{top:Math.round(innerHeight*(innerWidth<=760?.42:.32)),bottom:0,left:0,right:0},bearing:PLAY.bear/toR,pitch:air&&l.mode!=='boat'&&l.mode!=='walk'?35:62,zoom:map.getZoom()+(z-map.getZoom())*Math.min(1,dt*2)});}
   setTL(PLAY.ti);$('when').firstChild.textContent=MON[t.start.getMonth()]+' '+yrTxt(t.start.getFullYear());$('when').lastChild.textContent=l.lbl?l.lbl:l.to>=0?(l.mode==='boat'?'boat to ':l.mode==='walk'?'walking to ':'to ')+t.stops[l.to].place:l.back?(l.mode==='boat'?'boat back to ':l.mode==='walk'?'walking back to ':'back to ')+l.back:'heading home';
   if((now|0)%3===0)doneTrail();map.triggerRepaint();requestAnimationFrame(tick)}
 /* Google-Maps-style gestures: all MapLibre handlers on, plus two-finger tap to zoom out; any touch on the map pauses the ride */
 ['dragPan','scrollZoom','boxZoom','dragRotate','keyboard','doubleClickZoom','touchZoomRotate','touchPitch'].forEach(h=>{try{map[h].enable()}catch(e){}});
 try{map.touchZoomRotate.enableRotation()}catch(e){}
 ['dragstart','rotatestart','pitchstart','wheel','touchstart','boxzoomstart'].forEach(ev=>map.on(ev,e=>{if(PLAY.on&&e&&e.originalEvent)stopPlay()}));
+/* remember a zoom the person chose; the ride keeps it until they zoom back in close, pick another trip or press All trips */
+['wheel','touchstart','dblclick','boxzoomstart'].forEach(ev=>map.on(ev,e=>{if(e&&e.originalEvent)PLAY.ug=Date.now()}));map.getCanvasContainer().addEventListener('touchstart',()=>PLAY.ug=Date.now(),{passive:true});
+map.on('zoomend',e=>{if((e&&e.originalEvent)||(PLAY.ug&&Date.now()-PLAY.ug<4000)){const zz=map.getZoom();PLAY.uz=zz<9.5?zz:null}});
 (function(){const c=map.getCanvasContainer();let t0=0,n=0,mv=0,mid=null;
   c.addEventListener('touchstart',e=>{if(e.touches.length===2){t0=performance.now();mv=0;const [a,b]=e.touches;mid=[(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]}},{passive:true});
   c.addEventListener('touchmove',e=>{if(e.touches.length===2&&mid){const [a,b]=e.touches;mv+=Math.hypot((a.clientX+b.clientX)/2-mid[0],(a.clientY+b.clientY)/2-mid[1]);mid=[(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]}},{passive:true});
@@ -554,7 +559,7 @@ function setYear(v){SEL=-1;YEAR=v;try{history.replaceState(null,'',v==='all'?loc
 /* frame the trips beside the home panel (to its right on a computer, above it on a phone) */
 function homeFit(ms){try{map.setPadding({top:0,bottom:0,left:0,right:0})}catch(e){}const b=new maplibregl.LngLatBounds();TRIPS.filter(inYear).forEach(t=>t.legs.forEach(l=>l.pts.forEach(p=>b.extend(p))));if(b.isEmpty())return;const w=innerWidth>760,hb=$('hero').getBoundingClientRect();map.fitBounds(b,{padding:{top:w?80:120,bottom:w?90:Math.min(innerHeight*.6,innerHeight-hb.top+20),left:w?Math.min(innerWidth*.5,hb.right+30):30,right:w?50:30},pitch:0,bearing:0,duration:ms})}
 map.on('style.load',applyYear);
-$('heroPlay').onclick=()=>{if(SEL>=0){playTrip(SEL);return}PLAY.only=null;const ti=TRIPS.findIndex(inYear);if(ti<0)return;PLAY.ti=ti;PLAY.li=0;PLAY.km=0;PLAY.hold=0;CUR={ti,si:-1};BIKE.hh=null;heroShow(false);startPlay()};
+$('heroPlay').onclick=()=>{PLAY.uz=null;if(SEL>=0){playTrip(SEL);return}PLAY.only=null;const ti=TRIPS.findIndex(inYear);if(ti<0)return;PLAY.ti=ti;PLAY.li=0;PLAY.km=0;PLAY.hold=0;CUR={ti,si:-1};BIKE.hh=null;heroShow(false);startPlay()};
 $('hClose').onclick=()=>heroShow(false);
 $('allBtn').onclick=()=>{stopPlay();$('card').classList.add('off');setTL(-1);heroShow(true);homeFit(1200)};
 $('cClose').addEventListener('click',()=>{if(!PLAY.on)heroShow(true)});
@@ -609,7 +614,7 @@ $('shareBtn').onclick=async e=>{e.stopPropagation();const ti=CUR.ti;if(ti<0)retu
   try{if(navigator.share){await navigator.share({title:t.name+' · Charan',text:'Ride along: '+t.name,url});return}}catch(err){if(err&&err.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);note('Trip link copied: '+url,4000)}catch(err){prompt('Copy this trip link',url)}};
 PLAY.only=null;
-function playTrip(ti){if(ti<0)return;if(!inYear(TRIPS[ti])){YEAR='all';renderHero()}PLAY.only=ti;PLAY.ti=ti;PLAY.li=0;PLAY.km=0;PLAY.hold=0;CUR={ti,si:-1};BIKE.hh=null;heroShow(false);$('card').classList.add('off');startPlay()}
+function playTrip(ti){if(ti<0)return;PLAY.uz=null;if(!inYear(TRIPS[ti])){YEAR='all';renderHero()}PLAY.only=ti;PLAY.ti=ti;PLAY.li=0;PLAY.km=0;PLAY.hold=0;CUR={ti,si:-1};BIKE.hh=null;heroShow(false);$('card').classList.add('off');startPlay()}
 (function(){const m=/[#&]trip=([a-z0-9-]+)/.exec(location.hash);if(!m)return;const ti=TRIPS.findIndex(t=>tSlug(t)===m[1]);if(ti<0)return;heroShow(false);fitTrip(ti);note('▶ '+TRIPS[ti].name+' · tap anywhere for sound',4000);setTimeout(()=>playTrip(ti),1600)})();
 $('reelBtn').onclick=e=>{e.stopPropagation();if(CUR.ti<0)return;startRec('reel',CUR.ti)};
 

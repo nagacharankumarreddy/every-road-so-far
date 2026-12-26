@@ -1656,8 +1656,8 @@
       "trip": "South India loop · Dec 2026",
       "place": "Dhanushkodi",
       "state": "Tamil Nadu",
-      "lat": 9.152,
-      "lng": 79.444,
+      "lat": 9.1793,
+      "lng": 79.4176,
       "from": "2026-12-21",
       "to": "2026-12-21",
       "kind": "beach",
@@ -1704,5 +1704,5 @@
       "photos": []
     }
   ],
-  "rev": 1798246721611
+  "rev": 1798247031058
 }
