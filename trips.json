@@ -1585,7 +1585,124 @@
         }
       ],
       "vehicle": "van"
+    },
+    {
+      "id": "sl1",
+      "trip": "South India loop · Dec 2026",
+      "place": "IIIT Sri City",
+      "state": "Andhra Pradesh",
+      "lat": 13.5535,
+      "lng": 80.027,
+      "from": "2026-12-18",
+      "to": "2026-12-18",
+      "kind": "city",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl2",
+      "trip": "South India loop · Dec 2026",
+      "place": "Mahabalipuram",
+      "state": "Tamil Nadu",
+      "lat": 12.6208,
+      "lng": 80.1945,
+      "from": "2026-12-19",
+      "to": "2026-12-19",
+      "kind": "temple",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl3",
+      "trip": "South India loop · Dec 2026",
+      "place": "Puducherry",
+      "state": "Puducherry",
+      "lat": 11.9416,
+      "lng": 79.8083,
+      "from": "2026-12-19",
+      "to": "2026-12-20",
+      "kind": "beach",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl4",
+      "trip": "South India loop · Dec 2026",
+      "place": "Thanjavur",
+      "state": "Tamil Nadu",
+      "lat": 10.7828,
+      "lng": 79.1318,
+      "from": "2026-12-20",
+      "to": "2026-12-20",
+      "kind": "temple",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl5",
+      "trip": "South India loop · Dec 2026",
+      "place": "Rameswaram",
+      "state": "Tamil Nadu",
+      "lat": 9.2876,
+      "lng": 79.3129,
+      "from": "2026-12-21",
+      "to": "2026-12-22",
+      "kind": "temple",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl6",
+      "trip": "South India loop · Dec 2026",
+      "place": "Dhanushkodi",
+      "state": "Tamil Nadu",
+      "lat": 9.152,
+      "lng": 79.444,
+      "from": "2026-12-21",
+      "to": "2026-12-21",
+      "kind": "beach",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl7",
+      "trip": "South India loop · Dec 2026",
+      "place": "Madurai",
+      "state": "Tamil Nadu",
+      "lat": 9.9195,
+      "lng": 78.1193,
+      "from": "2026-12-22",
+      "to": "2026-12-22",
+      "kind": "temple",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl8",
+      "trip": "South India loop · Dec 2026",
+      "place": "Coonoor",
+      "state": "Tamil Nadu",
+      "lat": 11.353,
+      "lng": 76.7959,
+      "from": "2026-12-23",
+      "to": "2026-12-23",
+      "kind": "hill",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl9",
+      "trip": "South India loop · Dec 2026",
+      "place": "Ooty",
+      "state": "Tamil Nadu",
+      "lat": 11.4102,
+      "lng": 76.695,
+      "from": "2026-12-23",
+      "to": "2026-12-25",
+      "kind": "hill",
+      "note": "",
+      "photos": []
     }
   ],
-  "rev": 1797512129060
+  "rev": 1798246721611
 }
