@@ -1597,7 +1597,24 @@
       "to": "2026-12-18",
       "kind": "city",
       "note": "",
-      "photos": []
+      "photos": [],
+      "via": [
+        {
+          "place": "Nagarjuna Sagar",
+          "lat": 16.5755,
+          "lng": 79.312
+        },
+        {
+          "place": "Vinukonda",
+          "lat": 16.053,
+          "lng": 79.739
+        },
+        {
+          "place": "Nellore",
+          "lat": 14.4426,
+          "lng": 79.9865
+        }
+      ]
     },
     {
       "id": "sl2",
@@ -1610,7 +1627,19 @@
       "to": "2026-12-19",
       "kind": "temple",
       "note": "",
-      "photos": []
+      "photos": [],
+      "via": [
+        {
+          "place": "Sriperumbudur",
+          "lat": 12.9673,
+          "lng": 79.9419
+        },
+        {
+          "place": "Chengalpattu",
+          "lat": 12.6921,
+          "lng": 79.9707
+        }
+      ]
     },
     {
       "id": "sl3",
@@ -1636,7 +1665,24 @@
       "to": "2026-12-20",
       "kind": "temple",
       "note": "",
-      "photos": []
+      "photos": [],
+      "via": [
+        {
+          "place": "Cuddalore",
+          "lat": 11.748,
+          "lng": 79.7714
+        },
+        {
+          "place": "Chidambaram",
+          "lat": 11.3993,
+          "lng": 79.6936
+        },
+        {
+          "place": "Kumbakonam",
+          "lat": 10.9617,
+          "lng": 79.3881
+        }
+      ]
     },
     {
       "id": "sl5",
@@ -1649,7 +1695,19 @@
       "to": "2026-12-22",
       "kind": "temple",
       "note": "",
-      "photos": []
+      "photos": [],
+      "via": [
+        {
+          "place": "Pattukkottai",
+          "lat": 10.423,
+          "lng": 79.319
+        },
+        {
+          "place": "Ramanathapuram",
+          "lat": 9.3639,
+          "lng": 78.8395
+        }
+      ]
     },
     {
       "id": "sl6",
@@ -1675,7 +1733,24 @@
       "to": "2026-12-22",
       "kind": "temple",
       "note": "",
-      "photos": []
+      "photos": [],
+      "via": [
+        {
+          "place": "Pamban",
+          "lat": 9.277,
+          "lng": 79.214
+        },
+        {
+          "place": "Ramanathapuram",
+          "lat": 9.3639,
+          "lng": 78.8395
+        },
+        {
+          "place": "Paramakudi",
+          "lat": 9.544,
+          "lng": 78.591
+        }
+      ]
     },
     {
       "id": "sl8",
@@ -1688,7 +1763,34 @@
       "to": "2026-12-23",
       "kind": "hill",
       "note": "",
-      "photos": []
+      "photos": [],
+      "via": [
+        {
+          "place": "Dindigul",
+          "lat": 10.3624,
+          "lng": 77.9695
+        },
+        {
+          "place": "Palani",
+          "lat": 10.45,
+          "lng": 77.52
+        },
+        {
+          "place": "Pollachi",
+          "lat": 10.6589,
+          "lng": 77.0089
+        },
+        {
+          "place": "Coimbatore",
+          "lat": 11.0168,
+          "lng": 76.9558
+        },
+        {
+          "place": "Mettupalayam",
+          "lat": 11.2999,
+          "lng": 76.9346
+        }
+      ]
     },
     {
       "id": "sl9",
@@ -1701,8 +1803,212 @@
       "to": "2026-12-25",
       "kind": "hill",
       "note": "",
+      "photos": [],
+      "via": [
+        {
+          "place": "Ketti",
+          "lat": 11.383,
+          "lng": 76.733
+        }
+      ]
+    },
+    {
+      "id": "sl10",
+      "trip": "South India loop · Dec 2026",
+      "place": "Pine Forest, Ooty",
+      "state": "Tamil Nadu",
+      "lat": 11.4072,
+      "lng": 76.6535,
+      "from": "2026-12-24",
+      "to": "2026-12-24",
+      "kind": "hill",
+      "note": "",
       "photos": []
+    },
+    {
+      "id": "sl11",
+      "trip": "South India loop · Dec 2026",
+      "place": "Pykara Falls",
+      "state": "Tamil Nadu",
+      "lat": 11.4565,
+      "lng": 76.6008,
+      "from": "2026-12-24",
+      "to": "2026-12-24",
+      "kind": "fall",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl12",
+      "trip": "South India loop · Dec 2026",
+      "place": "Needle Rock viewpoint",
+      "state": "Tamil Nadu",
+      "lat": 11.4995,
+      "lng": 76.529,
+      "from": "2026-12-24",
+      "to": "2026-12-24",
+      "kind": "hill",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl13",
+      "trip": "South India loop · Dec 2026",
+      "place": "Mudumalai Tiger Reserve",
+      "state": "Tamil Nadu",
+      "lat": 11.573,
+      "lng": 76.552,
+      "from": "2026-12-26",
+      "to": "2026-12-26",
+      "kind": "forest",
+      "note": "",
+      "photos": [],
+      "via": [
+        {
+          "place": "Gudalur",
+          "lat": 11.503,
+          "lng": 76.491
+        }
+      ]
+    },
+    {
+      "id": "sl14",
+      "trip": "South India loop · Dec 2026",
+      "place": "Bandipur",
+      "state": "Karnataka",
+      "lat": 11.667,
+      "lng": 76.633,
+      "from": "2026-12-26",
+      "to": "2026-12-26",
+      "kind": "forest",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl15",
+      "trip": "South India loop · Dec 2026",
+      "place": "Mysore Palace",
+      "state": "Karnataka",
+      "lat": 12.3052,
+      "lng": 76.6552,
+      "from": "2026-12-26",
+      "to": "2026-12-26",
+      "kind": "palace",
+      "note": "",
+      "photos": [],
+      "via": [
+        {
+          "place": "Gundlupet",
+          "lat": 11.81,
+          "lng": 76.69
+        }
+      ]
+    },
+    {
+      "id": "sl16",
+      "trip": "South India loop · Dec 2026",
+      "place": "St. Joseph's Cathedral, Mysuru",
+      "state": "Karnataka",
+      "lat": 12.3209,
+      "lng": 76.6584,
+      "from": "2026-12-26",
+      "to": "2026-12-26",
+      "kind": "church",
+      "note": "",
+      "photos": []
+    },
+    {
+      "id": "sl17",
+      "trip": "South India loop · Dec 2026",
+      "place": "Bengaluru",
+      "state": "Karnataka",
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "from": "2026-12-26",
+      "to": "2026-12-26",
+      "kind": "city",
+      "note": "",
+      "photos": [],
+      "via": [
+        {
+          "place": "Mandya",
+          "lat": 12.5223,
+          "lng": 76.897
+        },
+        {
+          "place": "Ramanagara",
+          "lat": 12.715,
+          "lng": 77.281
+        }
+      ]
+    },
+    {
+      "id": "sl18",
+      "trip": "South India loop · Dec 2026",
+      "place": "Horsley Hills",
+      "state": "Andhra Pradesh",
+      "lat": 13.66,
+      "lng": 78.399,
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "kind": "hill",
+      "note": "",
+      "photos": [],
+      "viaOut": [
+        {
+          "place": "Kadiri",
+          "lat": 14.112,
+          "lng": 78.159
+        },
+        {
+          "place": "Pulivendula",
+          "lat": 14.4222,
+          "lng": 78.2263
+        },
+        {
+          "place": "Jammalamadugu",
+          "lat": 14.8467,
+          "lng": 78.388
+        },
+        {
+          "place": "Koilakuntla",
+          "lat": 15.235,
+          "lng": 78.3165
+        },
+        {
+          "place": "Banaganapalle",
+          "lat": 15.317,
+          "lng": 78.226
+        },
+        {
+          "place": "Bethamcherla",
+          "lat": 15.451,
+          "lng": 78.148
+        },
+        {
+          "place": "Kurnool",
+          "lat": 15.8281,
+          "lng": 78.0373
+        }
+      ],
+      "via": [
+        {
+          "place": "Vijayapura",
+          "lat": 13.293,
+          "lng": 77.799
+        },
+        {
+          "place": "Chintamani",
+          "lat": 13.4,
+          "lng": 78.057
+        },
+        {
+          "place": "Madanapalle",
+          "lat": 13.5503,
+          "lng": 78.5029
+        }
+      ]
     }
   ],
-  "rev": 1798247031058
+  "rev": 1798550000451
 }
